@@ -809,3 +809,77 @@ Asked for before Phase 4: is the 30-question set still a fair ruler?
 - Re-score P1/C1/E2a on it, to see which gains generalise.
 - **Grounded score** next to the answer score in `run_eval` and `compare`, plus sign-test p-values in `compare`.
 - A **closed-book run** (no retrieval): which questions gpt-4.1-mini answers from memory alone. A correct answer on those questions doesn't prove retrieval worked.
+
+## Held-out test set — built, and test-set use #1: Phases 1–3 (2026-12-03)
+
+**The set:** 42 questions (`eval/holdout/questions_test.jsonl`, sha256 `cc67970f341a…`), written by a
+separate agent that saw only a seeded random corpus sample (v1's Reddit/Wikipedia docs excluded),
+never the dev set, notes, code or results. `check_gold` 42/42. Mix: rulebook 10, LARC 7,
+Wikipedia 12, Reddit 13. 35 answerable · 3 partial · 2 false premise · 2 unanswerable. Committed
+(`ba6ca48`) before any system ran on it. Rules: `eval/holdout/README.md`. I have not read the
+questions, and only aggregate results are used below.
+
+**Tooling added:** grounded score in `run_eval`; sign-test p-values and an answer table in
+`compare`; `closed_book.py`. 110 tests pass.
+
+### Closed-book (no retrieval, gpt-4.1-mini)
+| set | score from memory | correct from memory |
+|---|---|---|
+| dev (v1) | 42% | 7: q01, q03, q07, q13, q16, q17, q20 |
+| test | 35% | 8 |
+
+q16 and q17, the Phase 3 LARC wins, are both known from memory. Phase 3 still answered them
+from the retrieved row (graded faithful), but a correctness score alone couldn't have shown
+that. On q11 and q12 the closed-book model scores *better* than RAG (partial vs wrong):
+the grounded prompt turns what it knows into "not in the sources".
+
+### Phases 1–3 on the test set (each phase's winner, unchanged)
+| | P1 baseline | P2 hybrid | P3 chunking |
+|---|---|---|---|
+| hit@5 (40 q with evidence) | 68% | 72% | 68% |
+| MRR@10 | 0.60 | 0.57 | 0.58 |
+| ranks better / worse vs P1 | – | 10 / 9 (p=1.00) | 9 / 11 (p=0.82) |
+| answer score | 68% | 75% | 76% |
+| grounded score | 67% | 74% | 74% |
+| answers up / down vs P1 | – | 8 / 5 (p=0.58) | 8 / 4 (p=0.39) |
+| tokens in top 5 | 2,007 | 2,128 | 1,583 |
+| front-page slots | 13 | 17 | 2 |
+
+By primary source (hit@5, P1 / P2 / P3; n = 7–13 per source, so one question is 8–14 points):
+
+| source | test | dev |
+|---|---|---|
+| rulebook | 67 / 89 / 78% (MRR 0.60 / 0.51 / **0.74**) | 25 / 38 / 62% |
+| LARC | 33 / 50 / 33% | 40 / 60 / **100%** |
+| Wikipedia | **100 / 75 / 83%** | 100 / 100 / 100% |
+| Reddit | 54 / 69 / 62% | 67 / 67 / 67% |
+
+### What this says
+1. **The dev-set retrieval gains don't generalise as a whole.** Dev hit@5 went 57 → 64 → 79%. On the test
+   set it goes 68 → 72 → 68%, and no comparison comes close to significance. The answer score rises
+   68 → 75 → 76%, in the same direction as dev but within noise (p = 0.39–0.58).
+2. **Why dev overstated it:** v1 was written after the Phase 0 findings, so it is rich in exactly the
+   failures we then designed against: rule numbers, LARC rows, and evidence on cover pages. Every
+   variant was also picked on it. Test questions are random draws, and P1 already scores 68% on them,
+   against 57% on dev.
+3. **What does generalise:**
+   - Phase 3 reads 21% fewer tokens (2,007 → 1,583) at equal accuracy.
+   - Front-page crowding is gone (13 → 2 slots).
+   - Rulebook ranking is better (MRR 0.60 → 0.74).
+   - Hybrid search helps Reddit (hit@5 54 → 69%).
+4. **Regressions the dev set could not see:**
+   - Hybrid search costs Wikipedia lookups (100 → 75%). Dev's 6 Wikipedia questions were all at 100%
+     in every phase, so dev had no signal here.
+   - The LARC row chunks that took dev LARC from 40% to 100% do nothing on the test set (33%).
+   - These are 7–13 questions per source: directions, not results. **Per the test-set rule, they are
+     not investigated by reading test questions.** If they matter, they get new *dev* questions.
+5. **The dev set is too small to make decisions with.** At 28 questions, only one-sided splits like
+   12/1 reach significance. A source with 5–6 questions has no power at all.
+
+### Decision
+- Keep Phase 3 as the default pipeline: equal or better accuracy with 21% less context. Retract the
+  "64 → 79% hit@5" claim as a general result; it is a dev-set number.
+- Before Phase 4, the dev set needs more power. Proposed: grow it with blind questions drawn the same
+  way, from a new sample, so dev decisions stop resting on 28 questions.
+
+Cost of this step: test runs $0.98 (3 full evals + closed-book), dev closed-book $0.07.
