@@ -1,0 +1,123 @@
+doc_id: larc:2016B
+title: ITTF List of Authorised Racket Coverings 2016B
+char_start: 28185
+
+004 2 Stars                  In
+005 3 Stars                  In
+006 Super 3                 In
+007 5 Stars                  In
+008 Aggressor              In
+009 Allrounder              In
+010 Elite Control           In
+011 Rebirth                Out
+012 Radiant                  In
+013 Firearms              Out
+014 Mantlet             Anti
+International                In
+Scirocco                       In
+SS 800                         In
+Typhoon                       In
+XA 900                         In
+47) LKT
+001 Rapid Speed           In
+002 Rapid Power           In
+003 Rapid Sound          In
+004 Rapid Soft              In
+Recoil                           In
+Torrent E.G.S.               In
+158) LOKI
+002 GTX                     In
+003 TIII Paragon       In
+004 N80                     In
+48) METEOR
+575                          Long
+71-1                       Long
+71-2                         Out
+845                          Long
+8512                        Long
+9012                        Long
+49) MILKY WAY
+001 Apollo                    In
+002 Sun                       In
+003 Moon                     In
+004 Moon Speed           In
+007 Big Dipper              In
+010 Qing                  Long
+011 Uranus Poly         Out
+955                          Long
+Earth                           In
+Jupiter                         In
+Mars                            In
+Mercury                       In
+Neptune                   Long
+Pluto                          Out
+Saturn                         In
+Venus                          In
+50) MIZUNO
+005 Booster HP           Out
+006 Opti                       In
+007 Rookie                   In
+008 GF T48                  In
+009 GF T45                  In
+010 GF T40                  In
+011 TH-0.35                 In
+012 GF Pro                   In
+013 Q3                        In
+014 Q4                        In
+015 GF R                    In
+Booster EV                 Out
+Booster SA                 Out
+Polaris                       Out
+Unison                         In
+142) MYESTROº
+001 m500                    In
+002 m300                    In
+51) NB ENEBE
+ó                                In
+óó                              In
+óóó                           In
+Pro                              In
+91) NEOTTEC
+001 Hinomi                  In
+002 Iken                    In
+003 Katana                   In
+004 Tokkan               Long
+005 Maxima                 In
+006 Enkei                     In
+94) NEXY
+001 Demian                  In
+002 Kairos                  Out
+003 Chaos                Long
+004 Elpis                      In
+005 Karis                     In
+53) NIMATSU
+002 Zerberus            Long
+Hurricane                     In
+Pegasus                       In
+Scorpion                      In
+Spinfighter óóó           In
+XX5                             In
+54) NITTAKU
+001 Moristo RS             In
+002 Renanos Bright       In
+003 Specialist Hibiki    Out
+004 Narucross 44       Out
+005 Annsort                 In
+006 Hammond FA Speed Out
+007 Hammond Pro ß     In
+008 Renanos BS           In
+009 Renanos Hold         In
+011 Narucross GS         In
+012 Learner                  In
+013 Wallest              Long
+015 Fastarc G-1            In
+016 Fastarc S-1            In
+017 Galze                     In
+018 Royallarge           Out
+019 Retora                 In
+020 Flyatt                    In
+021 Pimple Slide       Out
+022 Revspin                 In
+023 Jewellarge           Out
+024 P 12                      In
+025 Fas

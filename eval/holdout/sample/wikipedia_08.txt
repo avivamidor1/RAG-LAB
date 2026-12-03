@@ -1,0 +1,53 @@
+doc_id: wikipedia:62571098
+title: Table tennis at the 2019 SEA Games – Women's singles
+char_start: 0
+
+The women's singles competition of the table tennis events at the 2019 SEA Games was held from 8 to 10 December at the Subic Bay Exhibition & Convention Center in Subic Bay Freeport Zone, Zambales, Philippines.
+
+## Schedule
+All times are Philippines Time (UTC+08:00).
+Date Time Round8 December 2019 14:00 Preliminaries9 December 2019 10:00 Preliminaries10 December 2019 10:00 Semifinals14:00 Finals
+
+#### Group 1
+PlayerPldWLGFGAPFPAPoints Feng Tianwei 2 2 0 8 1 100 66 4 Mai Hoang My Trang 2 1 1 5 2 92 90 3 Tee Xin 2 0 2 1 8 64 100 2
+
+8 Dec 14:00Name1234567Match Tee Xin 5113991 Mai Hoang My Trang 1191111114Report
+
+9 Dec 10:00Name1234567Match Feng Tianwei 1111812114 Mai Hoang My Trang 92111071Report
+
+9 Dec 16:00Name1234567Match Feng Tianwei 111111144 Tee Xin 753120Report
+
+#### Group 2
+PlayerPldWLGFGAPFPAPoints Suthasini Sawettabut 2 2 0 8 1 99 434 Rose Jean Fadol 2 1 1 5 4 78 67 3 Soe Yanadar 2 0 2 0 8 21 88 2
+
+8 Dec 14:00Name1234567Match Rose Jean Fadol 111111114 Soe Yanadar 14430Report
+
+9 Dec 10:00Name1234567Match Suthasini Sawettabut 111111114 Soe Yanadar 32310Report
+
+9 Dec 16:00Name1234567Match Suthasini Sawettabut 11111111114 Rose Jean Fadol 6139331Report
+
+#### Group 3
+PlayerPldWLGFGAPFPAPoints Nanthana Komwong 2 2 0 8 2 106 61 4 Tran Mai Ngoc 2 1 1 4 5 72 83 3 Jannah Romero 2 0 2 3 8 82 116 2
+
+8 Dec 14:40Name1234567Match Jannah Romero 81110551 Tran Mai Ngoc 1191211114Report
+
+9 Dec 10:40Name1234567Match Nanthana Komwong 111111114 Tran Mai Ngoc 56340Report
+
+9 Dec 16:40Name1234567Match Nanthana Komwong 11111199114 Jannah Romero 635111172Report
+
+#### Group 4
+PlayerPldWLGFGAPFPAPoints Lin Ye 2 2 0 8 0 88 31 4 Alice Chang Sian 3 1 1 4 4 64 75 3 Win Naing Naing 3 0 2 0 8 42 88 2
+
+8 Dec 14:40Name1234567Match Alice Chang Sian 111111114 Win Naing Naing 77890Report
+
+9 Dec 10:40Name1234567Match Lin Ye 111111114 Win Naing Naing 23420Report
+
+9 Dec 16:40Name1234567Match Lin Ye 111111114 Alice Chang Sian 83450Report
+
+#### Semifinals
+10 Dec 10:00Name1234567Match Feng Tianwei 738111111114 Nanthana Komwong 11111134443Report
+
+10 Dec 10:40Name1234567Match Lin Ye 11611211114 Suthasini Sawettabut 711811852Report
+
+#### Gold-medal match
+10 Dec 14:00Name1234567Match Feng Tianwei 1110001 Lin Ye 6110004 (Win by Retired)Report

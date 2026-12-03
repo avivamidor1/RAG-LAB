@@ -1,0 +1,130 @@
+doc_id: larc:2018B
+title: ITTF List of Authorised Racket Coverings 2018B
+char_start: 17158
+
+007 Anti Special         Anti
+008 A - B - S             Anti
+009 Fighter               Long
+010 Inferno Classic   Long
+011 Desperado         Long
+012 Terminator           Out
+013 Allround Premium Long
+014 Killer                   Out
+015 Number 1          Long
+016 Viper                 Long
+017 Buffalo                Anti
+018 Power Attack       Anti
+019 Viper Soft          Long
+020 Aggressor            Out
+021 Bison                  Anti
+022 Gangster            Long
+023 K.O.                    Out
+024 Django
+        Anti
+025 Rhino                  Anti
+026 Nugget                Out
+027 Desperado 2       Long
+028 Tarantula             Anti
+029 K.O. Pro              Out
+030 Pistol 2                Out
+031 Domination
+       Speed Soft            In
+032 Trouble Maker    Long
+033 A-B-S 2             Anti
+034 Explosion          Out
+035 Allround
+       Premium 2      Long
+Diamant                     Out
+Domination                  In
+Leopard                     Out
+Pistol                         Out
+Tornado Ultra             Out
+107) DUNLOP
+080 Evolution Max        In
+090 Revolution Max       In
+100 Revolution Max II   In
+156) EAKENT
+001 Eiwaz                    In
+003 Rad                       In
+152) EASTFIELD
+001 A-Soft                   In
+002 A-Pro                     In
+143) EFFORTER
+007 Diadem
+        Anti
+008 Number 8              In
+011 Tank Half Long      Out
+012 Torpedo               Out
+013 Hunter
+014 Jewel
+015 Melody
+139) FÖERSTER
+001 H-OF2                              In
+002 OFF4JET                In
+003 ***                       In
+27) FRIENDSHIP
+001 R.I.T.C. 729 - 5      In
+002 R.I.T.C. 755 - 2  Long
+004 R.I.T.C. 729 - 08    In
+005 729 105              Out
+006 729 Battle              In
+007 729 Battle II          In
+008 729 Origin             In
+009 729 Aurora             In
+010 Presto Speed          In
+011 Presto Spin            In
+012 Bloom Power          In
+013 Bloom Spin            In
+014 Pando                  In
+015 Visnatura            In
+016 729 Battle III     In
+729 Focus                    In
+729 Focus II                 In
+729 Focus III                In
+729 High Point              In
+R.I.T.C. 563                Out
+R.I.T.C. 563-1             Out
+R.I.T.C. 729                  In
+R.I.T.C. 729-2               In
+R.I.T.C. 729-3               In
+R.I.T.C. 729-40H           In
+R.I.T.C. 729-40S           In
+R.I.T.C. 729 Cream       In
+R.I.T.C. 729 Dr. Evil     Out
+R.I.T.C. 729 Faster        In
+R.I.T.C. 729 GeoSpin     In
+R.I.T.C. 729 GeoSpin Tacky In
+R.I.T.C. 729 Higher       In
+R.I.T.C. 729 SP             In
+R.I.T.C. 729 SST           In
+R.I.T.C. 755              Long
+R.I.T.C. 799                Out
+R.I.T.C. 802                Out
+R.I.T.C. 802-1             Out
+R.I.T.C. 802-40           Out
+R.I.T.C. 804               Anti
+R.I.T.C. 837              Long
+R.I.T.C. 2000 Tack-Speed   In
+Sky-Wing                     In
+Super 729 FX               In
+Top Point                      In
+167) G.YAP
+001 Vulpe                 Long
+002 Thunder                 In
+003 Cyclone                 In
+004 Energy                   In
+005 Storm                    In
+28) GAMBLER
+001 Wraith                   In
+002 Shadow                 In
+003 Reflectoid              In
+004 Sevens                  In
+005 Big Gun                 In
+006 Burst                     In
+007 Zero High Gravity     In
+008 GXS                    Out
+009 GXM                    Out
+010 GXL                   Long
+011 X3 Diamond           In
+012 Vintage               Out
+013 Nine 

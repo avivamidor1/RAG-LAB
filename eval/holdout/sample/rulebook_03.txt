@@ -1,0 +1,72 @@
+doc_id: rulebook:2023
+title: ITTF Handbook / Statutes 2023
+char_start: 324334
+
+Sample or data. If WADA has not provided prior notice to the laboratory or Anti-
+Doping Organization before taking possession of a Sample or data, it shall provide
+such notice to the laboratory and each Anti-Doping Organization whose Samples or
+data have been taken by WADA within a reasonable time after taking possession.
+After analysis and any investigation of a seized Sample or data, WADA may direct
+another Anti-Doping Organization with authority to test the Athlete to assume Results
+Management responsibility for the Sample or data if a potential anti-doping rule
+violation is discovered.32
+ARTICLE 5.7
+RESULTS MANAGEMENT: RESPONSIBILITY, INITIAL REVIEW,
+NOTICE AND PROVISIONAL SUSPENSIONS
+Results Management under these Anti-Doping Rules establishes a process designed to
+resolve anti-doping rule violation matters in a fair, expeditious and efficient manner.
+5.7.1  Responsibility for Conducting Results Management
+Except as otherwise provided in Articles 5.6.6, 5.6.8 and Code Article 5.7.1,
+Results Management shall be the responsibility of, and shall be governed by,
+the procedural rules of the Anti-Doping Organization that initiated and directed
+Sample collection (or, if no Sample collection is involved, the Anti-Doping
+Organization which first provides notice to an Athlete or other Person of a
+potential anti-doping rule violation and then diligently pursues that anti-doping
+rule violation).
+In circumstances where the rules of a National Anti-Doping Organization do
+not give the National Anti-Doping Organization authority over an Athlete or
+other Person who is not a national, resident, license holder, or member of a
+sport organization of that country, or the National Anti-Doping Organization
+declines to exercise such authority, Results Management shall be conducted
+32  [Comment to Article 5.6.8: Resistance or refusal to WADA taking physical possession of Samples or data could constitute Tampering,
+Complicity or an act of non-compliance as provided in the International Standard for Code Compliance by Signatories, and could also
+constitute a violation of the International Standard for Laboratories. Where necessary, the laboratory and/or the Anti-Doping
+Organization shall assist WADA in ensuring that the seized Sample or data are not delayed in exiting the applicable country.
+WADA would not, of course, unilaterally take possession of Samples or analytical data without good cause related to a potential anti-
+doping rule violation, non-compliance by a Signatory or doping activities by another Person. However, the decision as to whether good
+cause exists is for WADA to make in its discretion and shall not be subject to challenge. In particular, whether there is good cause or
+not shall not be a defence against an anti-doping rule violation or its Consequences.]
+
+5: ITTF Anti-Doping Rules
+by the applicable International Federation or by a third party with authority over
+the Athlete or other Person as directed by the rules of the applicable
+International Federation.
+In the event the Major Event Organization assumes only limited Results
+Management responsibility relating to a Sample initiated and taken during an
+Event conducted by a Major Event Organization, or an anti-doping rule
+violation occurring during such Event, the case shall be referred by the Major
+Event Organization to the applicable International Federation for completion
+of Results Management.
+Results Management in relation to a potential whereabouts failure (a filing
+failure or a missed test) shall be administered by ITTF or the National Anti-
+Doping Organization with whom the Athlete in question files whereabouts
+information, as provided in the International Standard for Results
+Management. If ITTF determines a filing failure or a missed test, it shall submit
+that information to WADA through ADAMS, where it will be made available to
+other relevant Anti-Doping Organizations.
+Other circumstances in which ITTF shall take responsibility for conducting
+Results Management in respect of anti-doping rule violations involving Athletes
+and other Persons under its authority shall be determined by reference to and in
+accordance with Article 7 of the Code.
+WADA may direct ITTF to conduct Results Management in particular
+circumstances. If ITTF refuses to conduct Results Management within a
+reasonable deadline set by WADA, such refusal shall be considered an act of
+non-compliance, and WADA may direct another Anti-Doping Organization with
+authority over the Athlete or other Person, that is willing to do so, to take
+Results Management responsibility in place of ITTF or, if there is no such Anti-
+Doping Organization, any other Anti-Doping Organization that is willing to do
+so. In such case, ITTF shall reimburse the costs and attorney's fees of
+conducting Results Management to the other Anti-Doping Organization
+designated by WADA, and a failure to reimburse costs and attorney's fees
+shall be considered an act of non-compliance.
+Review and Notification Regarding Potential Ant

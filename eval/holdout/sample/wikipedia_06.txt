@@ -1,0 +1,41 @@
+doc_id: wikipedia:57004295
+title: 2005 World Table Tennis Championships – Mixed doubles
+char_start: 0
+
+The 2005 World Table Tennis Championships mixed doubles was the 48th edition of the mixed doubles championship.
+
+Wang Liqin and Guo Yue defeated Liu Guozheng and Bai Yang in the final by four sets to three.
+
+## Seeds
+CHN Wang Hao / CHN Wang Nan (quarterfinals)
+CHN Wang Liqin / CHN Guo Yue (champions)
+CHN Chen Qi / CHN Zhang Yining (fourth round)
+CHN Liu Guozheng / CHN Bai Yang (semifinals)
+CHN Hao Shuai / CHN Niu Jianfeng (quarterfinals)
+KOR Ryu Seung-min / KOR Kim Hye-hyun (third round)
+HKG Cheung Yuk / HKG Tie Ya Na (third round)
+AUT Werner Schlager / AUT Liu Jia (quarterfinals)
+HKG Ko Lai Chak / HKG Zhang Rui (fourth round)
+CHN Qiu Yike / CHN Cao Zhen (semifinals)
+HKG Leung Chu Yan / HKG Song Ah Sim (fourth round)
+CHN Yan Sen / CHN Guo Yan (semifinals)
+KOR Oh Sang-eun / KOR Lee Hyang-mi (fourth round)
+ROU Adrian Crișan / ROU Otilia Bădescu (third round)
+HKG Li Ching / HKG Lau Sui Fei (fourth round)
+TPE Chuang Chih-yuan / TPE Huang Yi-hua (third round)
+RUS Alexei Smirnov / RUS Svetlana Ganina (second round)
+NED Danny Heister / NED Li Jiao (third round)
+GER Zoltan Fejer-Konnerth / GER Nicole Struse (fourth round)
+ITA Yang Min / ITA Nicoletta Stefanova (fourth round)
+GER Christian Süß / GER Kristin Silbereisen (second round)
+GER Bastian Steger / GER Elke Wosik (second round)
+HUN Peter Fazekas / HUN Krisztina Tóth (third round)
+RUS Fedor Kuzmin / RUS Irina Palina (first round)
+DOM Lin Ju / DOM Wu Xue (third round)
+HUN Ferenc Pazsy / HUN Georgina Póta (first round)
+USA Ilija Lupulesku / USA Gao Jun (third round)
+PRK Pak Won-chol / PRK Kim Hyang-mi (third round)
+SIN Cai Xiaoli / SIN Li Jiawei (third round)
+JPN Seiya Kishikawa / JPN Ai Fujinuma (quarterfinals)
+JPN Ryusuke Sakamoto / JPN Ai Fukuhara (third round)
+KOR Lee Jung-woo / KOR Moon Hyun-jung (third round)

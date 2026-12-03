@@ -1,0 +1,38 @@
+doc_id: wikipedia:71989509
+title: Table tennis at the 2023 Pan American Games
+char_start: 0
+
+Table tennis competitions at the 2023 Pan American Games in Santiago, Chile are scheduled to be held between October 29 and November 5, 2023 at the Olympic Training Center located at Ñuñoa.
+
+Seven medal events are scheduled to be contested, two singles events, three doubles events and two team events.
+
+## Qualification system
+A total of 88 athletes will qualify to compete (44 men and 44 women). Each nation may enter a maximum of 6 athletes (three per gender). In each gender there will be a total of 12 teams qualified, with one team per event reserved for the host nation Chile. Six places will be allocated for singles events (by gender) to athletes that have obtained the best results at the qualification tournament for singles events of the Pan American Games. Athletes qualified through various qualifying events.
+
+The top two teams (for men and women) at the 2022 Pan American Championships, the top two teams (not already qualified) from the Caribbean, Central America, South America and the top team from North America, and the two best teams from the Special qualification event will each qualify a team. As stated earlier, Chile also qualified a team in each event. The last 6 spots will be awarded to individuals, with a maximum of two per nation.
+
+## Participating nations
+A total of 19 countries qualified athletes.
+
+ARG
+BAR
+BRA
+CAN
+CHI
+COL
+CUB
+DOM
+ECU
+ESA
+GUY
+EAI
+MEX
+PAR
+PER
+PUR
+TTO
+USA
+VEN
+
+### Medalists
+Men's singles Hugo Calderano Andy Pereira Eugene Wang Marcos Madrid Men's doubles CUB Jorge CamposAndy Pereira BRA Hugo CalderanoVitor Ishiy ARG Horacio CifuentesGastón Alto CHI Gustavo GómezNicolás Burgos Men's team BRA Hugo CalderanoVitor IshiyEric Jouti CAN Eugene WangEdward LySiméon Martin ARG Gastón AltoHoracio CifuentesSantiago Lorenzo USA Jishan LiangNandan NareshSiddhartha Naresh Adriana Díaz Bruna Takahashi Zhang Mo Lily Zhang Women's doubles USA Amy WangRachel Sung BRA Giulia TakahashiBruna Takahashi CHI Paulina VegaDaniela Ortega PUR Adriana DíazMelanie Díaz Women's team USA Lily ZhangAmy WangRachel Sung PUR Adriana DiazMelanie DiazBrianna Burgos BRA Bruna TakahashiGiulia TakahashiBruna Alexandre CHI Paulina VegaDaniela OrtegaZhiying Zeng CUB Daniela FonsecaJorge Campos BRA Bruna TakahashiVitor Ishiy CHI Paulina VegaNicolás Burgos CAN Eugene WangZhang Mo

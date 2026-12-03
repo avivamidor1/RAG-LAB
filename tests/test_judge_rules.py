@@ -45,3 +45,16 @@ def test_rule_leaves_other_answer_types_to_the_llm(answerability):
 def test_rule_does_not_fire_when_llm_already_said_wrong():
     _, rule = apply_rules({"answerability": "answerable"}, "The sources do not contain this.", v("wrong"))
     assert rule is None
+
+
+def test_closed_book_runs_offline_and_sends_no_sources():
+    from rag_lab.common.llm import FakeLLM
+    from rag_lab.eval.closed_book import NO_SOURCES, answer_and_judge, build_messages, summary
+
+    msgs = build_messages("Who won?")
+    assert len(msgs) == 2 and msgs[1]["content"] == "Who won?"  # the question only: no sources block
+    q = {"id": "q1", "type": "t", "answerability": "answerable", "question": "Who won?",
+         "answer": "X", "notes": ""}
+    row = answer_and_judge(FakeLLM(), q, "gpt-4.1-mini", "gpt-4.1")
+    assert row["correctness"] in ("correct", "partial", "wrong")
+    assert "Closed-book check" in summary([row], "x.jsonl") and "no sources" in NO_SOURCES

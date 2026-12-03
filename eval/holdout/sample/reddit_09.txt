@@ -1,0 +1,91 @@
+doc_id: reddit:1p13xlf
+title: Confused about side spin
+char_start: 0
+
+# Confused about side spin
+When someone returns a pendulum serve (right handed) with a chop, what direction is the ball spinning when it reaches me? 
+
+My understanding is:
+- On my serve: ball spins clockwise
+- On opponents return: ball spins anti clockwise 
+
+Is that correct? If so, should I contact the ball on the left side (same as my serve)?
+
+Now when I return the ball, what direction is the ball spinning?
+
+I get confused on which side to contact the ball with side spin. Sometimes it seems I have to alternate sides, sometimes it sticks to one side.
+
+[comment, score 4] I would put a flat bat on it to see where it's going. Difficult to explain over text. Some people keep serving the same serves. You can take advantage of this and experiment.
+
+[comment, score 3] if they chop with the spin it will be the same spin on it initially. If they chop down and adjust their racket to account for the spin it will be underspin + the opposite spin it was initially.
+
+[comment, score 3] It’s hard to explain over text because I think people get the POV’s mixed up. It might not even necessarily help your play to understand everything down to the most mechanical level but I can break it down somewhat
+
+Essentially, there’s your POV, and then there is the “absolute” spin of the ball. If both people have inverted rubber and you serve a flat backspin and the other person chops, the ABSOLUTE spin of the ball is reversing, and then it’s coming back to you as backspin, you can chop again. Which once again flips the absolute spin of the ball is flipped again so the other person also receives backspin
+
+Check this short video: https://youtu.be/2qVtbT-Yb0o?si=nLrQ3KAeJqvNyhi3
+
+So to imagine what’s happening with a side spin you just flip the axis mentally for a chop rally sideways and I think it’s easy to understand
+
+It’s why so many inverted players get super thrown off by anti spin or even those cheap no spinhouse paddles US companies tend to have. They don’t grip the ball so from your POV the spin is coming back flipped every time with a flat hit, because the ABSOLUTE spin of the ball isn’t changing. If give backspin and they flat hit it back, now it’s topspin to you because the ball is spinning in the same direction you sent it out.
+
+The spin remaining the same from your POV is contingent on the properties of inverted rubber. Understanding the property helped me, but I suspect the best ball “feel” players like Koki Niwa or Truls are doing it more instinctively than material science haha
+
+[comment, score 2] This feels near impossible to explain over text, find a partner that can practice this scenario with you and develop your own intuition imo
+
+Or post a video of you playing
+
+[comment, score 2] Could you try describing it? 😆 I don’t really have a partner to experiment this with me.
+
+[comment, score 2] You'll get a backspin ball into your backhand side back
+
+[comment, score 2] If they chop it it has mostly (or only) backspin. Treat it like a push. The safest way is to push back. You can loop it, but only if you’re ready
+
+[comment, score 2] when your oponent serves a pendulum serve(right hand), the ball will bounce towards your right upon contact(on a flat bat), so you want to contact the ball on the right side
+
+[comment, score 2] Push it back in the middle of the table and see where the ball drifts.  
+Rule of thumb, when you put sidespin that would make the ball bounce towards your right, then on opponent return you get a ball that would bounce towards your right again.  
+Obviously, spin is never pure, and affected by how the opponent touches it. Plus deception and all that.
+
+[comment, score 2] Same answer. I know this can be tricky especially with heavy backspin. I'm struggling with that for years
+
+[comment, score 1] Interesting, don’t they have to chop the ball from their right side to counter the spin? If they chop from the other side, the ball would just fly off. 
+
+My assumption is that they do contact the ball on their right side. But in this case, I’m not sure what kind of spin the ball has when it reaches me.
+
+[comment, score 1] Honestly I don't care.
+
+If they chop it , imma loop it!
+
+[comment, score 1] Yeah this is exactly the way to test it. Whenever I see people asking about what spin is on any kind of ball they’re getting consistently, I always wonder why they don’t just let the ball hit their totally vertical racket and see what happens. I’ve sacrificed probably about 20 service points in the last few years just to see exactly what the spin was, and how strong it is. 
+
+Of course, if you’re playing a skilled player and they watch you do that, they’ll just give you similar variations to throw off your calibration and it almost doesn’t matter 😅
+
+[comment, score 1] Either is possible. A common example is when a topspin ball is incoming, let's say you can either chop the ball or counterattack.
+
+From your perspective: If you chop a topspin ball, it will still have topspin. If you counterattack a topspin ball, it will have underspin.
+
+From your opponent's perspective: If you chop a topspin ball, they will have to receive an underspin ball. If you counterattack a topspin ball they will have to receive a topspin ball.
+
+When your opponent does something to reverse the direction of *your* spin, they mirrored your action.
+When you opponent does something to continue the direction of *your* spin, they either did the exact same thing you did (no mirroring) or something different.
+
+[comment, score 1] The opposite direction of how the racket hits the ball
+
+[comment, score 1] What if it pops up high? I’d love to attack that ball with my backhand if possible. But I’m afraid it’ll fly off my racket if I contact it since it has side spin.
+
+[comment, score 1] Wow this is the most helpful and intuitive answer I’ve ever heard on this topic. Thank you! So it seems my initial understanding was correct, in that the absolute spin of the ball is reversed.
+
+In that case, if I were to return the ball with another chop - I presume that the spin is reversed again (so clockwise now). Side spin doesn’t last forever, but assuming it does - it would just keep reversing on every return.
+
+[comment, score 1] That’s a great rule of thumb and aligns with the spin directions I observed.
+
+[comment, score 1] Trying to mentally image this is doing a number on my brain.
+
+Basically, they have 2 options (simplifying) when returning sidespin:
+
+1) They move their racket in the same direction as the spin while hitting it over. This will either nullify or keep the same spin on the ball depending on how much they moved the racket.
+
+2) They just angle their racket to account for the kick of the spin and hit it over. This will reverse the spin that was on the ball as the side of the ball spinning into the rubber gets propelled off the racket with more force than the side that was spinning away.
+
+It's kinda complicated and awkward and not super intuitive. You can test the second one by spinning a ball onto a stationary bat (just lay it d

@@ -30,9 +30,8 @@ from rag_lab.common.corpus import corpus_fingerprint, load_documents
 from rag_lab.common.llm import make_llm
 from rag_lab.eval.judge import JUDGE_MODEL, JUDGE_PROMPT_VERSION, apply_rules, judge
 from rag_lab.eval.metrics import KS, build_gold, context_tokens, mean, score_question
+from rag_lab.eval.stats import GRADE_POINTS, grounded_points
 from rag_lab.phases import load_pipeline
-
-GRADE_POINTS = {"correct": 1.0, "partial": 0.5, "wrong": 0.0}
 
 
 def git_commit() -> str | None:
@@ -123,9 +122,12 @@ def answer_and_judge(pipeline, judge_llm, q: dict, judge_model: str) -> dict:
 
 def generation_summary(runs: list[list[dict]], retrieval_rows: list[dict], top_k: int) -> str:
     scores = [mean(GRADE_POINTS[a["verdict"]["correctness"]] for a in run) for run in runs]
+    grounded = [mean(grounded_points(a["verdict"]) for a in run) for run in runs]
     lines = [f"## Generation ({len(runs)} run(s) x {len(runs[0])} questions)", "",
              f"- Answer score (correct=1, partial=0.5): **{fmt(statistics.mean(scores))}** "
-             f"(per run: {', '.join(fmt(s) for s in scores)})"]
+             f"(per run: {', '.join(fmt(s) for s in scores)})",
+             f"- Grounded answer score (points only for answers the judge found fully faithful to the "
+             f"sources; right-from-memory counts 0): **{fmt(statistics.mean(grounded))}**"]
     for dim in ("correctness", "faithfulness", "citations"):
         c = Counter(a["verdict"][dim] for run in runs for a in run)
         total = sum(c.values())

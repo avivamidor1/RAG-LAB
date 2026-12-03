@@ -1,0 +1,75 @@
+doc_id: rulebook:2020
+title: ITTF Handbook / Statutes 2020
+char_start: 332083
+
+An Anti-Doping Organisation having a right to appeal a decision received pursuant
+to Article 5.14.2.1 may, within fifteen (15) days of receipt, request a copy of the full
+case file pertaining to the decision.
+Public Disclosure
+5.14.3.1  The identity of any Athlete or other Person who is asserted by ITTF to have committed
+an anti-doping rule violation may be Publicly Disclosed by ITTF only after notice has
+been provided to the Athlete or other Person in accordance with Articles 5.7.3 through
+5.7.7, and simultaneously to WADA and the National Anti-Doping Organisation of the
+Athlete or other Person in accordance with Article 5.14.1.2.
+5.14.3.2 No later than twenty (20) days after it has been determined in a final appellate
+decision under Articles 5.13.2.1 or 5.13.2.2, or such appeal has been waived, or a
+hearing in accordance with Article 5.8 has been waived, or the assertion of an anti-
+doping rule violation has not been timely challenged, ITTF must Publicly Report the
+disposition of the matter, including the sport, the anti-doping rule violated, the name
+of the Athlete or other Person committing the violation, the Prohibited Substance or
+
+5: ITTF Anti-Doping Rules
+Prohibited Method involved (if any) and the Consequences imposed.  ITTF must also
+Publicly Report within twenty (20) days the results of final appeal decisions
+concerning anti-doping rule violations, including the information described above.
+5.14.3.3  In any case where it is determined, after a hearing or appeal, that the Athlete or other
+Person did not commit an anti-doping rule violation, the decision may be Publicly
+Disclosed only with the consent of the Athlete or other Person who is the subject of
+the decision.  ITTF shall use reasonable efforts to obtain such consent.  If consent is
+obtained, ITTF shall Publicly Disclose the decision in its entirety or in such redacted
+form as the Athlete or other Person may approve.
+Publication shall be accomplished at a minimum by placing the required information
+on ITTF’s website or publishing it through other means and leaving the information
+up for the longer of one (1) month or the duration of any period of Ineligibility.
+Neither ITTF, nor its National Associations, nor any official of either body, shall
+publicly comment on the specific facts of any pending case (as opposed to general
+description of process and science) except in response to public comments attributed
+to the Athlete or other Person against whom an anti-doping rule violation is asserted,
+or their representatives.
+5.14.3.6   The mandatory Public Reporting required in 5.14.3.2 shall not be required where the
+Athlete or other Person who has been found to have committed an anti-doping rule
+violation is a Minor.  Any optional Public Reporting in a case involving a Minor shall
+be proportionate to the facts and circumstances of the case.
+Statistical Reporting
+ITTF shall publish at least annually a general statistical report of its Doping Control
+activities with a copy to WADA.  ITTF may also publish reports showing the name of
+each Athlete tested and the date of each Testing.
+Doping Control Information Clearinghouse
+To facilitate coordinated Test Distribution Planning and to avoid unnecessary
+duplication in Testing by the various Anti-Doping Organisations, ITTF shall report all In-
+Competition and Out-of-Competition tests on such Athletes to the WADA clearinghouse,
+using ADAMS, as soon as possible after such tests have been conducted.  This
+information will be made accessible, where appropriate and in accordance with the
+applicable rules, to the Athlete, the Athlete's National Anti-Doping Organisation and any
+other Anti-Doping Organisations with Testing authority over the Athlete.
+Data Privacy
+ITTF may collect, store, process or disclose personal information relating to Athletes
+and other Persons where necessary and appropriate to conduct their anti-doping
+
+5: ITTF Anti-Doping Rules
+activities under the Code, the International Standards (including specifically the
+International Standard for the Protection of Privacy and Personal Information) and
+these Anti-Doping Rules.
+5.14.6.2  Any Participant who submits information including personal data to any Person in
+accordance with these Anti-Doping Rules shall be deemed to have agreed, pursuant
+to applicable data protection laws and otherwise, that such information may be
+collected, processed, disclosed and used by such Person for the purposes of the
+implementation of these Rules, in accordance with the International Standard for the
+Protection of Privacy and Personal Information and otherwise as required to
+implement these Anti-Doping Rules.
+5.15
+APPLICATION AND RECOGNITION OF DECISIONS
+Subject to the right to appeal provided in Article 5.13, the Testing, and hearing results
+or other final adjudications of any Signatory to the Code which are consistent with the
+Code and are within that Signatory’s authority shall be applicable worldwide and shall
+be recognised and respected by ITTF and its National

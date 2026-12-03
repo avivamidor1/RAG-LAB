@@ -1,0 +1,77 @@
+doc_id: wikipedia:29049971
+title: Table tennis at the 2010 Commonwealth Games – Men's team
+char_start: 0
+
+The Men's team competition began on 4 October 2010. There were a total of 25 teams.
+
+### Group 1
+TeamPtsPldWLGWGL SIN 633090 SRI 532164 GGY 431246 MDV 330309
+
+4 October
+Singapore SIN 3–0 GGY GuernseySri Lanka SRI 3–0 MDV Maldives
+
+5 October
+Singapore SIN 3–0 SRI Sri LankaGuernsey GGY 3–0 MDV Maldives
+
+6 October
+Sri Lanka SRI 3–1 GGY GuernseySingapore SIN 3–0 MDV Maldives
+
+### Group 2
+TeamPtsPldWLGWGL IND 422060 GUY 321133 VAN 220206 DMA Withdrawn
+
+4 October
+India IND 3–0 VAN Vanuatu
+
+5 October
+India IND 3–0 GUY Guyana
+
+6 October
+Guyana GUY 3–0 VAN Vanuatu
+
+### Group 3
+TeamPtsPldWLGWGL ENG 633090 WAL 532163 MRI 431236 TAN 330309
+
+4 October
+England ENG 3–0 MRI MauritiusWales WAL 3–0 TAN Tanzania
+
+5 October
+England ENG 3–0 WAL WalesMauritius MRI 3–0 TAN Tanzania
+
+6 October
+Wales WAL 3–0 MRI MauritiusEngland ENG 3–0 TAN Tanzania
+
+### Group 4
+TeamPtsPldWLGWGL NGR 633090 SCO 532163 UGA 431237 KEN 330319
+
+4 October
+Nigeria NGR 3–0 KEN KenyaScotland SCO 3–0 UGA Uganda
+
+5 October
+Nigeria NGR 3–0 SCO ScotlandUganda UGA 3–1 KEN Kenya
+
+6 October
+Scotland SCO 3–0 KEN KenyaNigeria NGR 3–0 UGA Uganda
+
+### Group 5
+TeamPtsPldWLGWGL AUS 8440120 RSA 743193 GHA 642266 MAW 5413311 KIR 4404212
+
+4 October
+South Africa RSA 3–0 GHA GhanaAustralia AUS 3–0 MAW MalawiSouth Africa RSA 3–0 MAW MalawiGhana GHA 3–0 KIR Kiribati
+
+5 October
+Australia AUS 3–0 KIR KiribatiGhana GHA 3–0 MAW MalawiAustralia AUS 3–0 RSA South AfricaMalawi MAW 3–2 KIR Kiribati
+
+6 October
+Australia AUS 3–0 GHA GhanaSouth Africa RSA 3–0 KIR Kiribati
+
+### Group 6
+TeamPtsPldWLGWGL MAS 8440122 CAN 7431113 JAM 642266 VIN 5413310 LCA 4404112
+
+4 October
+Canada CAN 3–0 VIN Saint Vincent and the GrenadinesMalaysia MAS 3–0 LCA Saint LuciaMalaysia MAS 3–0 VIN Saint Vincent and the GrenadinesJamaica JAM 3–0 LCA Saint Lucia
+
+5 October
+Canada CAN 3–0 JAM JamaicaSaint Vincent and the Grenadines VIN 3–1 LCA Saint LuciaMalaysia MAS 3–2 CAN CanadaJamaica JAM 3–0 VIN Saint Vincent and the Grenadines
+
+6 October
+Canada CAN 3–0 LCA Saint LuciaMalaysia MAS 3–0 JAM Jamaica

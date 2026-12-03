@@ -1,0 +1,60 @@
+doc_id: rulebook:2021
+title: ITTF Handbook / Statutes 2021
+char_start: 412949
+
+that members of the hearing panel or individuals otherwise involved in the decision of the
+hearing panel, are not involved in the investigation of, or decisions to proceed with, the case.
+Out-of-Competition: Any period which is not In-Competition.
+Participant: Any Athlete or Athlete Support Person.
+Person: A natural Person or an organization or other entity.
+Possession: The actual, physical Possession, or the constructive Possession (which shall
+be found only if the Person has exclusive control or intends to exercise control over the
+Prohibited Substance or Prohibited Method or the premises in which a Prohibited Substance
+or Prohibited Method exists); provided, however, that if the Person does not have exclusive
+control over the Prohibited Substance or Prohibited Method or the premises in which a
+Prohibited Substance or Prohibited Method exists, constructive Possession shall only be
+
+5: ITTF Anti-Doping Rules
+found if the Person knew about the presence of the Prohibited Substance or Prohibited
+Method and intended to exercise control over it. Provided, however, there shall be no anti-
+doping rule violation based solely on Possession if, prior to receiving notification of any kind
+that the Person has committed an anti-doping rule violation, the Person has taken concrete
+action demonstrating that the Person never intended to have Possession and has
+renounced Possession by explicitly declaring it to an Anti-Doping Organization.
+Notwithstanding anything to the contrary in this definition, the purchase (including by any
+electronic or other means) of a Prohibited Substance or Prohibited Method constitutes
+Possession by the Person who makes the purchase.80
+Prohibited List: The List identifying the Prohibited Substances and Prohibited Methods.
+Prohibited Method: Any method so described on the Prohibited List.
+Prohibited Substance: Any substance, or class of substances, so described on the
+Prohibited List.
+Protected Person: An Athlete or other natural Person who at the time of the anti-doping rule
+violation: (i) has not reached the age of sixteen (16) years; (ii) has not reached the age of
+eighteen (18) years and is not included in any Registered Testing Pool and has never
+competed in any International Event in an open category; or (iii) for reasons other than age
+has been determined to lack legal capacity under applicable national legislation.81
+Provisional Hearing: For purposes of Article 5.7.4.3, an expedited abbreviated hearing
+occurring prior to a hearing under Article 5.8 that provides the Athlete with notice and an
+opportunity to be heard in either written or oral form.82
+Provisional Suspension: See Consequences of Anti-Doping Rule Violations above.
+Publicly Disclose: See Consequences of Anti-Doping Rule Violations above.
+Recreational Athlete: A natural Person who is so defined by the relevant National Anti-
+Doping Organization; provided, however, the term shall not include any Person who, within
+the five (5) years prior to committing any anti-doping rule violation, has been an
+International-Level Athlete (as defined by each International Federation consistent with the
+International Standard for Testing and Investigations) or National-Level Athlete (as defined
+by each National Anti-Doping Organization consistent with the International Standard for
+80  [Comment to Possession: Under this definition, anabolic steroids found in an Athlete's car would constitute a violation unless the
+Athlete establishes that someone else used the car; in that event, ITTF must establish that, even though the Athlete did not have
+exclusive control over the car, the Athlete knew about the anabolic steroids and intended to have control over them. Similarly, in the
+example of anabolic steroids found in a home medicine cabinet under the joint control of an Athlete and spouse, ITTF must establish
+that the Athlete knew the anabolic steroids were in the cabinet and that the Athlete intended to exercise control over them. The act of
+purchasing a Prohibited Substance alone constitutes Possession, even where, for example, the product does not arrive, is received
+by someone else, or is sent to a third-party address.]
+81  [Comment to Protected Person: The Code treats Protected Persons differently than other Athletes or Persons in certain circumstances
+based on the understanding that, below a certain age or intellectual capacity, an Athlete or other Person may not possess the mental
+capacity to understand and appreciate the prohibitions against conduct contained in the Code. This would include, for example, a
+Paralympic Athlete with a documented lack of legal capacity due to an intellectual impairment. The term “open category” is meant to
+exclude competition that is limited to junior or age group categories.]
+82  [Comment to Provisional Hearing: A Provisional Hearing is only a preliminary proceeding which may not involve a full review of the
+facts of the case. Following a Provisional Hearing, the Athlete remains entitled to a subsequent full hea

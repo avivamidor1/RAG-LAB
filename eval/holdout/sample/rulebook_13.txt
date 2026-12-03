@@ -1,0 +1,66 @@
+doc_id: rulebook:2018
+title: ITTF Handbook / Statutes 2018
+char_start: 206716
+
+Organisation promptly, with reasons.  The Athlete and the National Anti-Doping
+Organisation shall have 21 days from such notification to refer the matter to WADA
+for review in accordance with Article 5.4.4.6.  If the matter is referred to WADA for
+review, the TUE granted by the National Anti-Doping Organisation remains valid for
+national-level Competition and Out-of-Competition Testing (but is not valid for
+international-level Competition) pending WADA’s decision.  If the matter is not
+referred to WADA for review, the TUE becomes invalid for any purpose when the
+21-day review deadline expires.
+[Comment to Article 5.4.4.2.1:  Further to Articles 5.5.6 and 5.7.1(a) of the International Standard for
+Therapeutic Use Exemptions, ITTF may publish a notice on its website http://www.ittf.com/anti-doping/ that
+will automatically recognise TUE decisions (or categories of such decisions, e.g. as to particular substances or
+
+methods) made by National Anti-Doping Organisations. If an Athlete's TUE falls into a category of
+automatically recognised TUEs, then he or she does not need to apply to ITTF for recognition of that TUE.
+If ITTF refuses to recognise a TUE granted by a National Anti-Doping Organisation only because medical
+records or other information are missing that are needed to demonstrate satisfaction with the criteria in the
+International Standard for Therapeutic Use Exemptions, the matter should not be referred to WADA.  Instead,
+the file should be completed and re-submitted to ITTF.]
+5.4.4.2.2   If the Athlete does not already have a TUE granted by his or her National Anti-
+Doping Organisation for the substance or method in question, the Athlete must
+apply directly to ITTF for a TUE in accordance with the process set out in the
+International Standard for Therapeutic Use Exemptions using the form posted on
+http://www.ittf.com/anti-doping/. If ITTF denies the Athlete’s application, it must
+notify the Athlete promptly, with reasons.  If ITTF grants the Athlete’s application, it
+shall notify not only the Athlete but also his or her National Anti-Doping
+Organisation.  If the National Anti-Doping Organisation considers that the TUE
+does not meet the criteria set out in the International Standard for Therapeutic Use
+Exemptions, it has 21 days from such notification to refer the matter to WADA for
+review in accordance with Article 5.4.4.6.  If the National Anti-Doping Organisation
+refers the matter to WADA for review in accordance with Article 5.4.4.6, the TUE
+granted by ITTF remains valid for international-level Competition and Out-of-
+Competition Testing (but is not valid for national-level Competition) pending
+WADA’s decision.  If the National Anti-Doping Organisation does not refer the
+matter to WADA for review, the TUE granted by ITTF becomes valid for national-
+level Competition as well when the 21-day review deadline expires.
+[Comment to Article 5.4.4.2:  ITTF may agree with a National Anti-Doping Organisation that the National Anti-
+Doping Organisation will consider TUE applications on behalf of ITTF.]
+If ITTF chooses to test an Athlete who is not an International-Level Athlete, ITTF
+shall recognise a TUE granted to that Athlete by his or her National Anti-Doping
+Organisation.  If ITTF chooses to test an Athlete who is not an International-Level or
+a National-Level Athlete, ITTF shall permit that Athlete to apply for a retroactive
+TUE for any Prohibited Substance or Prohibited Method he or she is using for
+therapeutic reasons.
+An application to ITTF to grant or recognise a TUE must be made as soon as the
+need arises and in any event (save in emergency or exceptional situations or where
+Article 4.3 of the International Standard for Therapeutic Use Exemptions applies) at
+least 30 days before the Athlete’s next Competition.  The ITTF Executive Committee
+shall appoint a panel to consider applications to grant or recognise a TUE (the "TUE
+Committee").  The TUE Committee shall promptly evaluate and decide upon the
+application in accordance with the relevant provisions of International Standard for
+Therapeutic Use Exemptions and the specific protocols posted on the ITTF website.
+Its decision shall be the final decision of ITTF and shall be reported to WADA and
+other relevant Anti-Doping Organisations, including the Athlete's National Anti-
+
+Doping Organisation, through ADAMS, in accordance with the International
+Standard for Therapeutic Use Exemptions.
+[Comment to Article 5.4.4.4:  The submission of false or misleadingly incomplete information in support of a
+TUE application (including but not limited to the failure to advise of the unsuccessful outcome of a prior
+application to another Anti-Doping Organisation for such a TUE) may result in a charge of Tampering or
+Attempted Tampering under Article 2.5.
+An Athlete should not assume that his or her application to grant or recognise a TUE (or for renewal of a TUE)
+will be granted.  Any Use or Possession or administration of a Prohibited Substance or Prohibited Method

@@ -1,0 +1,85 @@
+doc_id: rulebook:2026
+title: ITTF Handbook / Statutes 2026
+char_start: 550668
+
+8.25.3.5 their independence or impartiality could reasonably be disputed (as
+determined by the ITTF Tribunal Chair).
+8.25.4 Upon their appointment to a Hearing Panel, each Hearing Panel member shall
+within reasonable time provide a written declaration to the parties, disclosing
+any facts or circumstances they know that may lead to their independence or
+impartiality being doubted legitimately. If any such facts or circumstances arise
+after the written declaration was made, the Hearing Panel member must
+provide an updated declaration to the parties. The Hearing Panel members’
+declarations shall be supplied to the parties.
+8.26 OBJECTION TO A HEARING PANEL MEMBER
+8.26.1 Any party to the proceedings may object to the appointment of an ITTF Tribunal
+member to the Hearing Panel by notifying the ITTF Tribunal Chair the facts or
+circumstances giving rise to the objection within seven days of:
+8.26.1.1 receiving the written declaration specified in R.8.25.4, or
+8.26.1.2 otherwise being aware of the facts or circumstances leading to the objection.
+8.26.2 A failure to make an objection according to R8.26.1 shall be deemed a waiver
+of that objection.
+8.26.3 The ITTF Tribunal Chair shall rule on any objection made according to R8.26.1
+and their ruling is final and not subject to any appeal.
+8.27 REPLACEMENT OF A HEARING PANEL MEMBER
+8.27.1 If for any reason a Hearing Panel member is unable or unwilling to hear or
+continue hearing or to decide the proceeding, the ITTF Tribunal Chair may at
+
+their sole discretion appoint another ITTF Tribunal member to replace that
+member in that proceeding.
+8.28 POWERS OF THE HEARING PANEL
+8.28.1 The Hearing Panel (and in urgent cases, prior to the formation of the Hearing
+Panel, the ITTF Tribunal Chair) has all powers necessary for, and incidental to,
+the discharge of its responsibilities, including the power, whether on the
+application of a party or on its own motion:
+8.28.1.1 to order that certain dispositive issues be determined before any other
+issues in the proceedings;
+8.28.1.2 to rule finally on its own jurisdiction;
+8.28.1.3 to determine the proceedings either in a preliminary decision or a decision
+on the merits;
+8.28.1.4 to determine whether the hearing (or any part thereof) should be conducted
+orally (whether in-person or remotely) or in writing;
+8.28.1.5 to expedite or adjourn, postpone or suspend its proceedings, upon such
+terms as it will determine;
+8.28.1.6 to extend or reduce any time limit specified in any regulation or by the ITTF
+Tribunal, except any appeal deadline or limitation period;
+8.28.1.7 to consolidate the proceedings with other substantially similar or related
+proceedings and/or order that such proceedings be held concurrently;
+8.28.1.8 to appoint independent experts to assist or advise it on specific issues, with
+the costs of such experts to be borne as directed by the Hearing Panel;
+8.28.1.9 to order any party to make any property, document or other thing in its
+possession or under its control available for inspection by the ITTF Tribunal
+or any other party;
+8.28.1.10 to allow third parties to intervene or be joined in the proceedings, to make
+all appropriate procedural directions in relation to such intervention or
+joinder, and thereafter to make a single final decision or separate decisions
+in respect of all parties;
+8.28.1.11 to impose interim relief or other provision measures as it deems fit prior to
+its final determination;
+8.28.1.12 to determine the manner in which it shall deliberate in order to make any
+determination related to the proceedings;
+8.28.1.13 to make any other procedural direction or take any procedural step which it
+considers to be appropriate in pursuit of the efficient and proportionate
+management of the proceedings or any matter pending before it; and
+8.28.1.14 to impose costs orders.
+8.29 CONDUCT OF PROCEEDINGS
+
+8.29.1 As soon as practicable after the Hearing Panel has been convened to determine
+a matter, the Hearing Panel Chair will issue directions to the parties regarding
+the procedure and timetable to be followed in the proceedings. The directions
+will:
+8.29.1.1 specify whether the hearing will be conducted orally or in writing;
+8.29.1.2 fix the date, time and venue of the hearing, if the hearing is to be conducted
+orally;
+8.29.1.3 specify the schedule to exchange additional written submissions and
+evidence before the hearing; and
+8.29.1.4 make any appropriate order relating to the disclosure of relevant documents
+and/or other materials in the possession or control of any party.
+8.29.2 If the Hearing Panel Chair deems appropriate, they may hear from the parties
+(whether in person, by telephone or video-conference, or any other generally
+acceptable electronic communication means) prior to issuing the directions
+pursuant to R8.29.1.
+8.30 HEARINGS
+8.30.1 Where a hearing is directed, the Hearing Panel Chair direct, at their sole
+discretion, to hold the hearing in person, by telephone or videoconference.
+8.30.2 All hearings will be

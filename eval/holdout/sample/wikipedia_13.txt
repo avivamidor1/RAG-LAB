@@ -1,0 +1,43 @@
+doc_id: wikipedia:54140279
+title: 2017 World Table Tennis Championships – Women's doubles
+char_start: 0
+
+The 2017 World Table Tennis Championships women's doubles was the 53rd edition of the women's doubles championship. Liu Shiwen and Zhu Yuling were the defending champions but decided not to play together this year.
+
+Ding Ning and Liu defeated Chen Meng and Zhu 9–11, 11–8, 11–13, 11–8, 11–6, 6–11, 11–9 in the final.
+
+## Seeds
+Matches were best of 5 games in qualification and best of 7 games in the 64-player sized main draw.
+
+SWE Matilda Ekholm / HUN Georgina Póta (first round)
+HKG Doo Hoi Kem / HKG Lee Ho Ching (quarterfinals)
+CHN Chen Meng / CHN Zhu Yuling (final)
+CHN Ding Ning / CHN Liu Shiwen (champions)
+KOR Lee Zi-on / KOR Yang Ha-eun (first round)
+TPE Chen Szu-yu / TPE Cheng I-ching (quarterfinals)
+NED Li Jie / POL Li Qian (third round)
+JPN Hina Hayata / JPN Mima Ito (semifinals)
+RUS Polina Mikhailova / RUS Olga Vorobeva (first round)
+GER Petrissa Solja / GER Sabine Winter (third round)
+SIN Feng Tianwei / SIN Yu Mengyu (semifinals)
+HUN Dóra Madarász / HUN Szandra Pergel (third round)
+IND Manika Batra / IND Mouma Das (quarterfinals)
+POL Katarzyna Grzybowska / POL Natalia Partyka (second round)
+GER Chantal Mantz / GER Wan Yuan (second round)
+GER Nina Mittelham / GER Kristin Silbereisen (second round)
+HKG Ng Wing Nam / HKG Soo Wai Yam Minnie (third round)
+RUS Yana Noskova / RUS Mariia Tailakova (second round)
+EGY Yousra Abdel Razek / EGY Dina Meshref (second round)
+SVN Alex Galič / SUI Rachel Moret (third round)
+PUR Adriana Díaz / PUR Melanie Díaz (first round)
+ROU Daniela Dodean / ROU Elizabeta Samara (second round)
+CHI Katherine Low / CHI Paulina Vega (first round)
+LUX Sarah De Nutte / LUX Ni Xialian (second round)
+TPE Cheng Hsien-tzu / TPE Huang Yu-wen (second round)
+CZE Hana Matelová / CZE Kateřina Tomanovska (second round)
+JPN Miu Hirano / JPN Kasumi Ishikawa (third round)
+KOR Kim Kyungah / KOR Suh Hyo-won (second round)
+ROU Adina Diaconu / ROU Bernadette Szőcs (second round)
+CMR Sarah Hanffou / NGA Olufunke Oshonaike (first round)
+ESP Galia Dvorak / ESP María Xiao (second round)
+THA Tamolwan Khetkhuan / THA Nanthana Komwong (second round)

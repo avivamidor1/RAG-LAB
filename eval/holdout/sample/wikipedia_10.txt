@@ -1,0 +1,85 @@
+doc_id: wikipedia:36875966
+title: Table tennis at the 2012 Summer Paralympics – Men's individual – Class 7
+char_start: 0
+
+The Men's individual table tennis - Class 7 tournament at the 2012 Summer Paralympics in London took place from 30 August to 2 September 2012 at ExCeL Exhibition Centre. Classes 6–10 were for athletes with a physical impairment who competed from a standing position; the lower the number, the greater the impact the impairment was on an athlete's ability to compete.
+
+In the preliminary stage, athletes competed in six groups of three. Winners of each group qualified for the knock-out stages.
+
+## Results
+All times are local (BST/UTC+1)
+
+### Preliminary round
+Qualified for the knock-out stages
+
+#### Group A
+Athlete Won Lost Gamesdiff Pointsdiff Mykhaylo Popov 2 0 +6 +34 Paul Karabardak 1 1 0 0 Kim Young-sung 0 2 -6 -34
+
+30 August, 17:20
+Mykhaylo Popov 11 11 11 Kim Young-sung 6 5 4
+
+31 August, 09:40
+Kim Young-sung 6 3 8 Paul Karabardak 11 11 11
+
+1 September, 09:00
+Mykhaylo Popov 11 11 11 Paul Karabardak 8 3 6
+
+#### Group B
+Athlete Won Lost Gamesdiff Pointsdiff Will Bayley 2 0 +6 +24 Liao Keli 1 1 -1 +2 Yuttana Namsaga 0 2 -5 -26
+
+30 August, 17:20
+Will Bayley 11 11 11 Yuttana Namsaga 9 7 2
+
+31 August, 09:40
+Yuttana Namsaga 4 6 11 7 Liao Keli 11 11 6 11
+
+1 September, 09:00
+Will Bayley 11 11 11 Liao Keli 9 7 8
+
+#### Group C
+Athlete Won Lost Gamesdiff Pointsdiff Maksym Nikolenko 2 0 +6 +20 Ben Despineux 1 1 0 +2 Cristián Dettoni 0 2 0 -22
+
+30 August, 17:20
+Maksym Nikolenko 11 11 12 Cristián Dettoni 7 7 10
+
+31 August, 10:20
+Cristián Dettoni 10 11 3 7 Ben Despineux 12 9 11 11
+
+1 September, 09:00
+Maksym Nikolenko 12 11 11 Ben Despineux 10 8 6
+
+#### Group D
+Athlete Won Lost Gamesdiff Pointsdiff Jordi Morales 2 0 +5 +13 Thorsten Schwinn 1 1 -1 +2 Kevin Dourbecker 0 2 -4 -15
+
+30 August, 17:20
+Thorsten Schwinn 11 8 11 11 Kevin Dourbecker 4 11 7 8
+
+31 August, 10:20
+Kevin Dourbecker 8 11 7 8 Jordi Morales 11 5 11 11
+
+1 September, 09:00
+Thorsten Schwinn 9 8 7 Jordi Morales 11 11 11
+
+#### Group E
+Athlete Won Lost Gamesdiff Pointsdiff Jochen Wollmert 2 0 +5 +20 Sayed Youssef 1 1 -1 -6 Zbynek Lambert 0 2 -4 -14
+
+30 August, 18:00
+Jochen Wollmert 11 11 11 11 Zbynek Lambert 13 9 7 9
+
+31 August, 10:20
+Zbynek Lambert 6 7 11 11 Sayed Youssef 11 11 8 13
+
+1 September, 09:40
+Jochen Wollmert 11 11 11 Sayed Youssef 8 9 2
+
+#### Group F
+Athlete Won Lost Gamesdiff Pointsdiff Stephane Messi 2 0 +6 +36 Daniel Horut 1 1 0 +1 Davide Scazzieri 0 2 -6 -37
+
+30 August, 18:00
+Stephane Messi 11 11 11 Davide Scazzieri 4 2 4
+
+31 August, 10:20
+Davide Scazzieri 6 8 5 Daniel Horut 11 11 11
+
+1 September, 09:40
+Stephane Messi 11 11 11 Daniel Horut 6 6 8

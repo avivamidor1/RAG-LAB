@@ -1,0 +1,67 @@
+doc_id: reddit:1h05uvi
+title: Table Tennis Robot (black friday)
+char_start: 0
+
+# Table Tennis Robot (black friday)
+Hey guys, I'm thinking about getting a TT robot for christmas for myself. The MOST my budget would be is <$500, there's a low end tt robot on amazon right now for 175 + a net, the 'zxmoto ping pong robot machine with 36 different spin balls'.
+
+is the low end zxmoto worth getting? does anyone know how it compares to the ones in the 300-500 range? 
+
+Any feedback would be greatly appreciated :)
+
+[comment, score 6] I got the Pongbot Nova S pro, I'm very happy with it, and it's within your budget. It can execute topspin and backspin in the same drill, if you turn the head it can do sidespin, hit anywhere on the table, do serves if you program a drill manually.
+
+[comment, score 3] I second this. Nova S pro is probably the minimum for a decent drill
+
+[comment, score 2] I have to mention that I have not recieved my Pongbot yet but i did research a couple a days ago before ordering it.  
+  
+My current robot is a HP-07 which is very similar to S201.
+
+The big difference with pongbot is that you can program drills with an app. For example a Falkenberg drill. Look at this video [https://www.youtube.com/watch?v=3QnbbAZpA-Q](https://www.youtube.com/watch?v=3QnbbAZpA-Q)  
+The best S201 can do is to oscillate side to side and shot balls at a set frequenzy.   
+Also pongbot can switch between top spin and underspin in the same drill. Which is not the case for S201.
+
+The most annyoing thing with my current robot is that the height-angle of the head is adjusted manually. But with pongbot that is a adjusted with the controller or app. It can be set within the drill. But cannot programmed to move up or down between balls in a drill.
+
+Sidespin is only adjustmed manually by rotating the head by hand, both for S201 and pongbot Nova S Pro. Not a big deal for me. 
+
+When you program a custom drill with pongbot it illustrates in the app where the ball will bounce, on your side or on both sides if you want to practice serve return.
+
+[comment, score 2] Thank you so much for this review, I think this tells me everything I needed to know :)
+
+[comment, score 1] S201
+
+[comment, score 1] https://a.co/d/9JzKpA6
+
+[comment, score 1] I agree and right now you can get 5% discount on the black friday prices, with the code serviceguy. It's provided by Craig Bryant , thettserviceguy on Instagram.
+
+[comment, score 1] this looks like a great deal!
+
+[comment, score 1] Do any of you know how this Suz S201 mentioned by the guy right under you compares to pongbot? (is pongbot considered the most established robot brand?)
+
+[comment, score 1] Yes.  359 is low. Westchester NY club uses S201 and is always connected on 1 table
+
+[comment, score 1] https://pongbotstore.com/aff/118/
+
+PONGBOT nova s pro. Use this code for a 5% discount:
+
+JMTT5
+
+[comment, score 1] Thanks, although I'm fairly certain they are still cheaper through amazon prime. 
+
+[https://www.amazon.com/PONGBOT-Pre-saved-Customize-Frequency-Intensity/dp/B0CTXY6NVQ](https://www.amazon.com/PONGBOT-Pre-saved-Customize-Frequency-Intensity/dp/B0CTXY6NVQ)
+
+[comment, score 1] I think you’re right! The Omni is still cheaper to go direct from the website and use the coupon code though. Good luck you won’t regret it!
+
+[comment, score 1] What?
+
+[comment, score 1] Hey bro, if youre in the US. Im selling my Joola infinity robot. Search for it on Facebook marketplace. Shipping is like 40$. It's better than all the cheapos robots out there 
+Selling for 250$
+
+[comment, score 1] VR table tennis with realistic physics, as an alternative to a robot at that price.
+
+[comment, score 1] VR table tennis with realistic technique and physics, as an alternative to a robot at that price.
+
+[comment, score 1] Lol
+
+[comment, score 0] I’d almost say with that budget, a Meta Quest 3 or 3s, with Eleven Table Tennis and a SolidSlime adapter might be a viable alternative for improving skill.

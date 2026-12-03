@@ -1,0 +1,27 @@
+doc_id: wikipedia:57383068
+title: 1959 World Table Tennis Championships – Women's team
+char_start: 0
+
+The 1959 World Table Tennis Championships – Corbillon Cup (women's team) was the 18th edition of the women's team championship.
+
+Japan won the gold medal, South Korea won the silver medal and China won the bronze medal.
+
+## Medalists
+JPN Fujie EguchiKimiyo MatsuzakiTaeko NambaKazuko Yamaizumi KOR Cho Kyung-ChaChoi Kyung-jaHwang Yool-jaLee Chong-Hi CHN Chiu Chung-HuiSun Mei-yingYei Pei-chun
+
+### Group 1
+Pos Team P W L Pts1 CHN China 8 8 0 82 ENG England 8 7 1 73 SWE Sweden 8 5 3 54 GDR East Germany 8 4 4 44 NED Netherlands 8 4 4 46 DEN Denmark 8 2 6 26 SWI Switzerland 8 26 26 SPA Spain 8 2 6 28 USA United States 8 17 1
+
+### Group 2
+Pos Team P W L Pts1 KOR South Korea 7 7 0 72 TCH Czechoslovakia 7 6 1 63 ROM Romania 7 5 2 54 POL Poland 7 4 3 45 IRE Ireland 7 3 4 36 WAL Wales 7 25 27 GRE Greece 7 1 6 18 NOR Norway 7 07 0
+
+### Group 3
+Pos Team P W L Pts1 JPN Japan 8 8 0 82 HUN Hungary 8 7 1 73 FRA France 8 6 2 64 FRG West Germany 8 5 3 55 BEL Belgium 8 4 4 46 NZL New Zealand 8 3 5 37 AUT Austria 8 26 28 ITA Italy 8 1 7 18 CAN Canada 8 0 8 0
+
+### Final group
+Pos Team P W L Pts1 JPN Japan 2 2 0 22 KOR South Korea 21 1 13 CHN China 2 0 20
+
+## Final Group Matches
+JPN Japan 3 CHN China 0 Score Namba bt Yei Pei-chun 21–9 21–18 Matsuzaki bt Sun Mei-ying 21–13 21–13 Matsuzaki & Eguchi bt Sun Mei-ying & Chiu Chung-Hui 21–11 21–8
+KOR South Korea 3 CHN China 0 Score Choe Kyong Ja bt Yei Pei Chun 13–21 21–18 22–20 Cho Kyung-Cha bt Chiu Chung-Hui 21–13 21–14 Cho Kyung-Cha & Choe Kyong Ja bt Sun Mei-ying & Chiu Chung-Hui 21–23 21–10 21–16
+JPN Japan 3 KOR South Korea 2 Score Namba lost to Cho Kyung-Cha 18–21 16–21 Namba bt Choe Kyong Ja 19–21 21–16 21–15Matsuzaki bt Choe Kyong Ja 21–9 21–11Matsuzaki lost to Cho Kyung-Cha 21–18 19–21 16–21 Matsuzaki & Eguchi bt Cho Kyung-Cha & Choe Kyong Ja 21–10 21–17

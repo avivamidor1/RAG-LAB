@@ -1,0 +1,54 @@
+doc_id: reddit:13mgouv
+title: Blocking heavy topspins
+char_start: 0
+
+# Blocking heavy topspins
+Background: Low intermediate Cpen player with a mix of TPB (blocking) and RPB (opening and/or finishing points). No coaching (learnt mostly everything through internet cause almost noone plays penhold where I live). All-round style with focus on placement (I rarely open the rally)
+
+Problem: Recently I'm struggling against my club mate's heavy topspin 3rd ball attack. My block would either go long or become an easy ball for him to kill. 
+I'm thinking of some solutions but still would like to hear your thoughts on this, cause I think quite a few people would have similar problems.
+
+- Technique-wise: I have the tendency to take the ball early. But TPB requires working the racquet angle to some great extent so that causes some delay when moving my racquet to where the ball is (normally to my far left, which is quite challenging for my arm and elbow). Thing is I don't want to fully switch to RPB, but maybe I should try to counter with RPB at least in slow topspin. My friend told me to take a step back while blocking but I find it difficult for slow top spin where the ball does not land at the end of the table.
+
+- Equipment-wise: I'm using YEO, which is a nice blade but has some uncomfortable vibration when blocking heavy topspin balls. I used Battle 2 but recently switched to Hybrid MK and found it easier to play in most areas, but short game is still weird for me (maybe that's why I keep feeding my club mate easy 3rd balls haha). Blocking is much more consistent with Hybrid MK but blocking heavy topspin is still somehow challenging. Changing equipment is the last thing I would do at the moment, but I'm open to suggestions 🙂 Something pure wood, TPB friendly with less vibration but still good for topspining.
+
+[comment, score 6] Regardless of grip.
+
+If the topspin is heavy you kind of have two options if you just want to block.
+
+Take it early with an active block where you push forward and over the ball.  If you don't do this the angle is very tight and difficult to get right. It doesn't take much movement to make this easier.
+
+Take it passively later (as your friend suggests), it's much easier to get the angle right as it will bleed speed and spin and you will be taking it lower so the angle can be more open.
+
+On a side note, how good is your footwork? From playing a few beginner pen grip players, it's apparent to me that they often have compromised footwork because the grip allows them to play through the transition without moving. It's something you have to train out of them.
+
+The difference between pen grip players who overcome this tendency and those that don't is huge, especially when collecting wider balls on defence, suddenly things like reaching backhands are no longer an issue.
+
+[comment, score 3] I had the same issue while training this week. The other player always hit the ball with a high and very spinny loop. In a match, I would usually just backhand counter these very easily by just driving forward with a closed angle, but this was an exercise, so I needed to just block for him to continue the pattern. 
+
+What I realized is that I could prevent this mega spinny ball by just pushing softer. The more aggressive I did my push, the more spin he got. So I started giving him almost dead pushes, and the topspin was diminished by a lot. I don't know if this is applicable to your opponent, but you could try it out next time you play them.
+
+Another tip you might find useful for a block is to think about the contact. If you look at the ball from the front like a clock, the most spin would be a line from the 12 to the 6 o'clock. If you try to block the ball directly on the 12 o'clock, then you will experience the most spin. With TPB, you could try angling your racket more towards the 10-11 o'clock region. That way, you won't need to close the angle as much.
+
+[comment, score 3] There is no solution for this problem, you need a lot of practice
+
+[comment, score 2] Contact early when ball is still rising and spin is still not developed much yet.
+
+Taking a step back is a bad choice.
+
+Changing equipment can only help you that much, but never solve the main issue, that is your poor skill.
+
+[comment, score 2] Footwork is not very good. Sometimes when I do drills with higher level club mates I get some chance to practice, but not very often. 
+
+Back to the main topic. When I take the ball early and actively push it, it goes long 9 out of 10 times. I guess that's because it's hard to push 'over' the ball with TPB. Maybe I really should use RPB more for active blocking.
+Thanks for your suggestions 👍
+
+[comment, score 2] You don't have to active block nessacary, if your friend is around your level he will not be super safe, then a passiv blocks with good placement is enough and probably easier if your blocks always go to long just close the racket a bit more. I think your fire might just tbe better than you which is why you are struggling since you are not used to the quality in the ball, but you should get used to it if you playmore vs his topspins. Just change your angle and take the ball early if it is a heavy topspin ball. And play around placement if active blocks are to unsafe a slow block where he has to move can do wonders vs intermediate playere.
+
+[comment, score 2] I play a guy at work that has the same problem with my topspin.  What I keep trying to tell him is that he needs to try and take the ball earlier off the bounce before the ball has a chance to rise to the height where it's basically uncontrollable or can only be "saved" back on the table (this is the easy kill type I believe you are referencing).  If he's late on the ball and it gets too high / too much to his side (as opposed to contacting the ball in front of him), he basically loses all control of it.
+
+So yeah, that's pretty much it, take it early.  If the incoming ball is slow, but with heavy spin, you need to add a touch of forward speed or it can easily clip the net.  If the incoming ball has good pace and good spin already, try to borrow the power and direct it back without adding too much speed.
+
+It's also key that you actually try to **direct** the ball somewhere.  Too many players try to block like they are scared of the ball, basically by lightly touching it and then shrinking away from it - this is very bad for control because you get low ball feeling and you can't adjust to variations in the shot from your opponent (because you have no feeling).  While there is a certain type of soft block that can kill most of the spin on an incoming loop, it's more of a specialized shot and not a general block like what you want to do.
+
+[comment, score 1] Agreed but it's not always easy to contact early as my opponent's placement is varied, not to mention the loops are both spinny and quite fast. Even if I managed to place my racquet at the right place and right time, the angle wouldn't be good enough.

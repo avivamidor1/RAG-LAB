@@ -1,0 +1,65 @@
+doc_id: wikipedia:61070782
+title: 2019 ITTF Team World Cup
+char_start: 0
+
+The 2019 ITTF Team World Cup (also known as the ZEN-NOH 2019 ITTF Team World Cup for sponsorship reasons) was a table tennis competition that took place in Tokyo, Japan, from 6 to 10 November 2019. It was the 12th edition of the ITTF-sanctioned event, and also served as one of the test events for the 2020 Summer Olympics.
+
+China won both events, defeating South Korea in the men's team final and Japan in the women's team final.
+
+## Medallists
+Men's team CHN Fan ZhendongXu XinLin GaoyuanMa LongLiang Jingkun KOR Jang Woo-jinLee Sang-suJung Young-sikLim Jong-hoonCho Dae-seong TPE Lin Yun-juChen Chien-anLiao Cheng-tingPeng Wang-weiWang Tai-wei JPN Tomokazu HarimotoKoki NiwaJun MizutaniMaharu YoshimuraTakuya JinWomen's team CHN Chen MengLiu ShiwenSun YingshaWang ManyuDing Ning JPN Mima ItoKasumi IshikawaMiu HiranoHitomi Sato TPE Cheng I-chingChen Szu-yuCheng Hsien-tzuLiu Hsing-yinSu Pei-ling KOR Suh Hyo-wonJeon Ji-heeChoi Hyo-jooYang Ha-eunShin Yu-bin
+
+## Qualification
+The host nation Japan, and each of the current continental team champions qualified for both the men's and women's events, with additional places awarded to the highest-placed teams at the 2018 World Team Championships that had not already qualified through continental events.
+
+Men
+
+EventBerthsQualifiedHost1 JPN 2018 African Championships1 NGR 2018 Oceania Championships1 AUS 2018 Pan American Championships2 BRA USA 2019 European Championships1 GER 2019 Asian Championships1 CHN 2018 World Team Championships5 AUT TPE ENG KOR SWE TOTAL 12
+
+Women
+
+EventBerthsQualifiedHost1 JPN 2018 African Championships1 EGY 2018 Oceania Championships1 VAN 2018 Pan American Championships2 BRA USA 2019 European Championships1 ROU 2019 Asian Championships1 CHN 2018 World Team Championships5 AUT TPE HKG KOR UKR TOTAL 12
+
+Notes
+
+### Seeding
+Teams were seeded based on the latest ITTF World Team Ranking.
+
+### Group stage
+The group stage took place on 6 and 7 November.
+
+#### Group A
+PosTeamPldWLMWMLPtsQualification1 CHN 220604Advance to knockout stage2 TPE 2113433 NGR 202162
+
+#### Group B
+PosTeamPldWLMWMLPtsQualification1 ENG 220614Advance to knockout stage2 JPN 2114433 AUT 202162
+
+#### Group C
+PosTeamPldWLMWMLPtsQualification1 GER 220604Advance to knockout stage2 BRA 2113333 AUS 202062
+
+#### Group D
+PosTeamPldWLMWMLPtsQualification1 KOR 220614Advance to knockout stage2 USA 2114533 SWE 202262
+
+### Knockout stage
+The knockout stage took place from 7 to 10 November.
+
+### Seeding
+Teams were seeded based on the latest ITTF World Team Ranking.
+
+### Group stage
+The group stage took place on 6 and 7 November.
+
+#### Group A
+PosTeamPldWLMWMLPtsQualification1 CHN 220604Advance to knockout stage2 UKR 2113433 EGY 202162
+
+#### Group B
+PosTeamPldWLMWMLPtsQualification1 JPN 220604Advance to knockout stage2 USA 2113133 AUT 202162
+
+#### Group C
+PosTeamPldWLMWMLPtsQualification1 TPE 220614Advance to knockout stage2 ROU 2114333 VAN 202062
+
+#### Group D
+PosTeamPldWLMWMLPtsQualification1 KOR 220604Advance to knockout stage2 HKG 2113333 BRA 202062
+
+### Knockout stage
+The knockout stage took place from 8 to 10 November.

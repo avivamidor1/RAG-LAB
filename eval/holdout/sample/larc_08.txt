@@ -1,0 +1,120 @@
+doc_id: larc:2017A
+title: ITTF List of Authorised Racket Coverings 2017A
+char_start: 7127
+
+LARC (LIST AUTHORISED RACKET COVERINGS) N° 2017A  |  1 APR 2017 - 30 SEP 2017
+
+025 Rozena                In
+026 Lagnus                In
+027 Spryer                 In
+028 Dignics 05           In
+029 Dignics 80           In
+Addoy                          In
+Bryce                           In
+Bryce FX                      In
+Bryce Speed                 In
+Bryce Speed FX            In
+Catapult                       In
+Cermet                        In
+Challenger Attack       Out
+Driver                     In [R]
+Ekrips                          In
+Feint AG                   Long
+Feint Long II             Long
+Feint Long III            Long
+Feint-Ox                   Long
+Feint-Soft                 Long
+Flarestorm                 Out
+Flextra                         In
+Large 44 DX               Out
+Magnitude                Long
+Morim                          In
+Orthodox-DX,103        Out
+Pan Asia                       In
+Raystorm                   Out
+Relop Attack             Long
+Sapphira                      In
+Solcion                         In
+Speedy-P.O.               Out
+Sriver EL                      In
+Sriver FX                      In
+Sriver G2                     In
+Sriver G2 FX                 In
+Sriver L                        In
+Sriver S                       In
+Stayer                          In
+Super Anti                 Anti
+Tackifire-C                    In
+Tackifire-D                    In
+Tackifire SP                  In
+Tackiness-C                  In
+Tackiness-C II               In
+Tackiness-D                  In
+Wakaba                        In
+West Will                    Out
+Yuki                             In
+15) CARREFOUR
+Top Life                      In
+16) CHAMPION
+001 V 7                        In
+002 V 5                        In
+Hexa                            In
+Khan                            In
+17) CORNILLEAU
+001 ó                          In
+002 óó                       In
+003 óóó                 In
+004 óóóó                In
+005 óóóóó             In
+006 óóóóóó             In
+007 Performa 1             In
+008 Performa 2             In
+009 Pilot Advance         In
+010 Pilot Power             In
+013 Drive Style             In
+014 Drive Control          In
+015 Start Up‘                In
+016 Pulse Racer            In
+017 Pulse Rider             In
+018 Target Ultim           In
+019 Target Sound          In
+020 Target Force           In
+021 Target Pro GT         In
+022 Pilot Fast                In
+023 Pilot Sound Power        In
+024 Drive Speed           In
+025 Drive Spin              In
+026 Drive Intens        In
+027 Pilot Pulse           In
+028 Start' Up Evo       In
+18) CRACK
+Master                         In
+SP                               In
+Twister                         In
+99) CTT
+001 National Pride         In
+002 National Strike       In
+003 National Pogo     Long
+004 National Hero         In
+19) DARKER
+001 Turbo 70                In
+002 Jayro                 Long
+003 Leone                    In
+004 Crea                    Out
+005 Anessis                  In
+Provine                        In
+Spalbird                       In
+20) DAWEI
+388A                            In
+388A-4                         In
+388C-1                     Out
+388D                       Long
+388D-1                   Long
+Inspirit                         In
+Saviga                        In
+Saviga V                  Long
+118) DER-
+MATERIALSPEZIALIST
+001 Nightmare           Anti
+002 Beast                  Anti
+003 Undertaker         L

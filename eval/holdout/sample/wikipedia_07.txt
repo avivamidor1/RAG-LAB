@@ -1,0 +1,70 @@
+doc_id: wikipedia:49463550
+title: 2016 World Team Table Tennis Championships – Women's team
+char_start: 0
+
+The women's team tournament of the 2016 World Team Table Tennis Championships was held from 28 February to 6 March 2016.
+
+All times are local (UTC+8)
+
+## Championship division
+The top three teams of each group advanced.
+
+#### Group A
+TeamPldWLGWGLPts CHN 55015010 TPE 5411269 ROU 5321078 HUN 523797 ESP 5145126 MAS 5050155
+
+#### Group B
+TeamPldWLGWGLPts JPN 5411339 PRK 5411249 GER 5411279 CZE 5238107 THA 5144136 BRA 5053155
+
+#### Group C
+TeamPldWLGWGLPts SIN 55015610 NED 53213108 UKR 5321388 BLR 5239127 POL 5148136 FRA 5146146
+
+#### Group D
+TeamPldWLGWGLPts HKG 55015310 KOR 5411359 AUT 5321088 RUS 5239117 USA 5144126 SWE 5053155
+
+### Knockout stage
+The group winners of Groups C and D were drawn, as well as the second and third placed teams. Same for the fourth, fifth and sixth placed teams.
+
+#### Group E
+TeamPldWLGWGLPts SRB 55015110 ENG 5411369 BEL 523797 TUR 5237117 CAN 5239106 NZL 5050155 SRBENGCANBELTURNZL SRB 3–13–03–03–03–0 ENG —3–13–13–13–0 CAN ——3–12–33–0 BEL ———3–03–0 TUR ————3–0 NZL —————
+
+#### Group F
+TeamPldWLGWGLPts EGY 55015410 SUI 5411299 SVK 53210118 LTU 51411136 MEX 5149146 ITA 5148146 SVKEGYLTUITASUIMEX SVK 0–33–23–11–33–2 EGY —3–23–23–03–0 LTU ——3–12–32–3 ITA ———1–33–2 SUI ————3–2 MEX —————
+
+#### Group G
+TeamPldWLGWGLPts IND 55015110 CRO 5411269 PUR 5321288 COL 5239107 POR 5144126 NGA 5050155 CROINDNGAPURCOLPOR CRO 0–33–03–23–13–0 IND —3–03–13–03–0 NGA ——0–30–30–3 PUR ———3–23–0 COL ————3–1 POR —————
+
+#### Group H
+TeamPldWLGWGLPts LUX 55015110 VIE 5411268 SVN 5321078 GRE 5238117 BUL 5146146 CHI 5053155 LUXSVNGREVIECHIBUL LUX 3–03–13–03–03–0 SVN —3–01–33–13–0 GRE ——1–33–03–2 VIE ———3–03–1 CHI ————2–3 BUL —————
+
+### Knockout stage
+The group winners, as well as the second and third placed teams were drawn. Same for the fourth, fifth and sixth placed teams.
+
+#### Group I
+TeamPldWLGWGLPts INA 5411469 WAL 5321178 NOR 53211108 MAC 5321098 FIN 5238137 LAO 5056155 INAMACWALFINNORLAO INA 3–03–12–33–13–1 MAC —3–13–11–33–1 WAL ——3–03–13–0 FIN ———1–33–2 NOR ————3–2 LAO —————
+
+#### Group J
+TeamPldWLGWGLPts AUS 55015110 UZB 5411279 EST 52310127 CGO 52310127 NEP 5146136 ALG 5145136 AUSUZBESTCGOALGNEP AUS 3–03–13–03–03–0 UZB —3–23–23–03–0 EST ——3–23–11–3 CGO ———3–13–2 ALG ————3–1 NEP —————
+
+#### Group K
+TeamPldWLGWGLPts IRN 55015010 PHI 5411239 VEN 532968 SRI 5236107 PAK 5144126 ETH 5050155 VENIRNPHISRIPAKETH VEN 0–30–33–03–03–0 IRN —3–03–03–03–0 PHI ——3–03–03–0 SRI ———3–13–0 PAK ————3–0 ETH —————
+
+#### Group L
+TeamPldWLGWGLPts AZE 55015310 ARG 5411279 KAZ 5321188 GUA 5239127 LAT 5147136 MGL 5053155 ARGKAZGUAMGLLATAZE ARG 3–13–13–03–20–3 KAZ —3–13–13–01–3 GUA ——3–13–21–3 MGL ———1–30–3 LAT ————1–3 AZE —————
+
+### Knockout stage
+The group winners, the second and third placed teams were drawn. Same for the fourth, fifth and sixth placed teams.
+
+#### Places 61–72
+69th place bracket
+
+#### Places 49–60
+57th place bracket
+
+#### Group M
+TeamPldWLGWGLPts MRI 321855 Kosovo 321875 LIB 321765 MDV 303493 MDVKOSMRILIB MDV 2–31–31–3 Kosovo —3–22–3 MRI ——3–1 LIB ———
+
+#### Group N
+TeamPldWLGWGLPts TKM 330926 RSA 321745 QAT 312564 FIJ 303093 RSAQATFIJTKM RSA 3–13–01–3 QAT —3–01–3 FIJ ——0–3 TKM ———
+
+#### Places 73–80
+77th place bracket

@@ -1,0 +1,73 @@
+doc_id: rulebook:2021
+title: ITTF Handbook / Statutes 2021
+char_start: 325320
+
+doping rule violation will be Disqualified as provided in Article 5.10.10.54
+If ITTF establishes that an Athlete or other Person committed an additional
+anti-doping rule violation prior to notification, and that the additional violation
+occurred twelve (12) months or more before or after the first-noticed violation,
+then the period of Ineligibility for the additional violation shall be calculated as
+if the additional violation were a stand-alone first violation and this period of
+Ineligibility is served consecutively, rather than concurrently, with the period of
+Ineligibility imposed for the earlier-noticed violation. Where this Article
+5.10.9.3.2 applies, the violations taken together shall constitute a single
+violation for purposes of Article 5.10.9.1.
+If ITTF establishes that an Athlete or other Person committed a violation of
+Article 5.2.5 in connection with the Doping Control process for an underlying
+asserted anti-doping rule violation, the violation of Article 5.2.5 shall be treated
+as a stand-alone first violation and the period of Ineligibility for such violation
+shall be served consecutively, rather than concurrently, with the period of
+Ineligibility, if any, imposed for the underlying anti-doping rule violation. Where
+this Article 5.10.9.3.3 is applied, the violations taken together shall constitute
+a single violation for purposes of Article 5.10.9.1.
+If ITTF establishes that a Person has committed a second or third anti-doping
+rule violation during a period of Ineligibility, the periods of Ineligibility for the
+multiple violations shall run consecutively, rather than concurrently.
+Multiple Anti-Doping Rule Violations during Ten (10) Year Period
+For purposes of Article 5.10.9, each anti-doping rule violation must take place
+within the same ten (10) year period in order to be considered multiple violations.
+Disqualification of Results in Competitions Subsequent to Sample Collection
+or Commission of an Anti-Doping Rule Violation
+In addition to the automatic Disqualification of the results in the Competition
+which produced the positive Sample under Article 5.9, all other competitive
+results of the Athlete obtained from the date a positive Sample was collected
+(whether In-Competition or Out-of-Competition), or other anti-doping rule
+violation occurred, through the commencement of any Provisional Suspension
+or Ineligibility period, shall, unless fairness requires otherwise, be Disqualified
+with all of the resulting Consequences including forfeiture of any medals,
+points and prizes.55
+Forfeited Prize Money
+If ITTF recovers prize money forfeited as a result of an anti-doping rule
+violation, it shall take reasonable measures to allocate and distribute this prize
+54  [Comment to Article 5.10.9.3.1: The same rule applies where, after the imposition of a sanction, ITTF discovers facts involving an anti-
+doping rule violation that occurred prior to notification for a first anti-doping rule violation – e.g., ITTF shall impose a sanction based
+on the sanction that could have been imposed if the two (2) violations had been adjudicated at the same time, including the application
+of Aggravating Circumstances.]
+55  [Comment to Article 5.10.10: Nothing in these Anti-Doping Rules precludes clean Athletes or other Persons who have been damaged
+by the actions of a Person who has committed an anti-doping rule violation from pursuing any right which they would otherwise have
+to seek damages from such Person.]
+
+5: ITTF Anti-Doping Rules
+money to the Athletes who would have been entitled to it had the forfeiting
+Athlete not competed.56
+Financial Consequences
+Where an Athlete or other Person commits an anti-doping rule violation, ITTF
+may, in its discretion and subject to the principle of proportionality, elect to (a)
+recover from the Athlete or other Person costs associated with the anti-doping
+rule violation, regardless of the period of Ineligibility imposed and/or (b) fine
+the Athlete or other Person in an amount up to two thousand (2,000.00) U.S.
+Dollars, only in cases where the maximum period of Ineligibility otherwise
+applicable has already been imposed.
+The imposition of a financial sanction or the ITTF's recovery of costs shall not
+be considered a basis for reducing the Ineligibility or other sanction which
+would otherwise be applicable under these Anti-Doping Rules.
+Commencement of Ineligibility Period
+Where an Athlete is already serving a period of Ineligibility for an anti-doping
+rule violation, any new period of Ineligibility shall commence on the first day
+after the current period of Ineligibility has been served. Otherwise, except as
+provided below, the period of Ineligibility shall start on the date of the final
+hearing decision providing for Ineligibility or, if the hearing is waived or there
+is no hearing, on the date Ineligibility is accepted or otherwise imposed.
+Delays Not Attributable to the Athlete or other Person
+Where there have been substantial delays in the hearing process or other
+aspects of Dopi

@@ -1,0 +1,128 @@
+doc_id: larc:2018B
+title: ITTF List of Authorised Racket Coverings 2018B
+char_start: 10552
+
+388D                       Long
+388D-1                   Long
+Inspirit                         In
+Saviga                        In
+Saviga V                  Long
+189) DECATHLON
+PONGORI
+001 TTRB 100            In
+002 TTRB 100 Spin    In
+003 TTRB 500            In
+004 TTRB 500 Spin    In
+118) DER-
+MATERIALSPEZIALIST
+001 Nightmare           Anti
+002 Beast                  Anti
+003 Undertaker         Long
+004 L.S.D. Long Super
+       Defence            Long
+005 Spinparasite        Anti
+006 B.A.D. Best
+       Anti Defence       Anti
+007 Predator            Long
+008 Superwall           Long
+009 Hardcore                In
+010 Burnout               Out
+011 Tenacious Violence  In
+012 Breakout             Out
+013 Transformer         Anti
+014 Master-Anti         Anti
+015 Killing Defender      In
+016 Hellcat                 Out
+017 Rebellion            Long
+018 Diabolic               Anti
+019 Shockwave          Out
+020 Elimination Extra
+       Long                 Long
+021 Mega-Block         Anti
+022 Anti Speed          Anti
+023 Turtle Twister         In
+024 Outkill                 Out
+025 Kamikaze           Long
+026 Reflection            Anti
+027 Firestorm             Out
+028 Power Pipes         Out
+029 Elite Long       Long
+030 Scandal            Anti
+031 Störkraft          Anti
+032 Flashback         Out
+164) DERWIND
+001 Stolz                     In
+002 Rayhe                    In
+003 Stellar                 In
+131) DIANCHI
+003 Dianchi                  In
+149)DINGO SWISS
+001 Ding Yi                Out
+002 Zik Zak              Long
+21) DONIC
+001 Coppa JO Platin      In
+002 Vario Gold              In
+003 Alligator Def       Long
+006 Baracuda               In
+008 Baxster LB           Out
+010 Vario Big Slam        In
+011 Acuda S1               In
+012 Acuda S2               In
+013 Acuda S3               In
+014 Coppa X1               In
+015 Coppa X2               In
+016 Coppa X3               In
+018 Traction MS           In
+019 Waldner Legend      In
+022 Alligator Anti       Anti
+023 Anti Classic         Anti
+024 Acuda S1 Turbo      In
+025 Bluefire M1            In
+026 Bluefire M2            In
+027 Bluefire M3            In
+029 Bluefire JP 01         In
+030 Bluefire JP 03         In
+031 Bluefire KR             In
+032 Bluefire M1 Turbo        In
+033 Bluefire JP 01 Turbo         In
+034 Bluefire JP 02         In
+035 Spike P1            Long
+036 Spike P2            Long
+038 Acuda Blue P1        In
+039 Acuda Blue P2        In
+040 Acuda Blue P3        In
+041 Desto F1 Plus         In
+042 Traction III             In
+043 Blues T1                In
+045 Acuda Blue P1
+       Turbo                     In
+046 Bluefire Big Slam     In
+047 Desto F4                 In
+048 Slice 40/CD             In
+049 Bluestorm Z1         In
+050 Bluestorm Z2         In
+051 Bluestorm Z3         In
+052 Bluestorm Z1 Turbo   In
+053 Bluestorm
+       Big Slam               In
+054 L-Meister 44     Out
+055 Blue Grip V1        In
+056 Blue Grip R1        In
+057 Bluestorm RSM   In
+ó                                In
+óó                             In
+óóó                          In
+Akkadi L2                 Long
+Akkadi Taichi               In
+Alpha-Slick                   In
+Baxster                      Out
+Coppa                          In
+Coppa JO Gold              In
+Coppa JO Silver            In
+Coppa Tagora               In
+Coppa Tenero               In
+Desto F1                      In
+Desto F2                      In
+Desto F3                      In
+Duo                             In
+Easy-S

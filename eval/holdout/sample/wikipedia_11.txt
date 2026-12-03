@@ -1,0 +1,29 @@
+doc_id: wikipedia:36416482
+title: Table tennis at the 1992 Summer Olympics – Men's doubles
+char_start: 0
+
+These are the results of the men's doubles competition, one of two events for male competitors in table tennis at the 1992 Summer Olympics in Barcelona.
+
+### Group A
+RankAthlete KORSWEAUT1 Kang Hee-Chanand Lee Chul-Seung 204110276X2–12–02 Erik Lindhand Jörgen Persson 113296931–2X2–03 Erich Amplatzand Ding Yi 020455840–20–2X
+
+### Group B
+RankAthlete CHNCROPRKPER1 Lü Linand Wang Tao 306114286X2–12–02–02 Zoran Primoracand Dragutin Šurbek 21521231161–2X2–02–03 Choi Gyong-Soband Li Gun-Sang 1224961070–20–2X2–04 Walter Nathanand Yair Nathan 0306741260–20–20–2X
+
+### Group C
+RankAthlete GERJPNFRACHI1 Steffen Fetznerand Jörg Roßkopf 306012899X2–02–02–02 Kōji Matsushitaand Hiroshi Shibutani 2142117820–2X2–02–03 Nicolas Chatelainand Patrick Chila 12241051100–20–2X2–04 Angusto G. Moralesand Marcos Núñez 0306671260–20–20–2X
+
+### Group D
+RankAthlete KORBELBRA1 Kim Taek-Sooand Yoo Nam-Kyu 20408450X2–02–02 Jean-Michel Saiveand Philippe Saive 112268650–2X2–03 Hugo Hoyamaand Claudio Kano 020447840–20–2X
+
+### Group E
+RankAthlete IOPSWEJPNIND1 Slobodan Grujićand Ilija Lupulesku 3061137120X2–12–02–02 Mikael Appelgrenand Jan-Ove Waldner 21521431151–2X2–02–03 Kinjiro Nakamuraand Takehiro Watanabe 1224991160–20–2X2–04 Kamlesh Mehtaand Sujay Ghorpade 0306981260–20–20–2X
+
+### Group F
+RankAthlete EUNPRKESPUSA1 Andrei Mazounovand Dmitry Mazunov 3061142116X2–12–02–02 Kim Jin-Myongand Kim Song-hui 21521441301–2X2–02–03 Roberto Casaresand José María Pales 12251181420–20–2X2–14 Jim Butlerand Sean Patrick O'Neill 03161291450–20–21–2X
+
+### Group G
+RankAthlete CHNGBRNGRCUB1 Ma Wengeand Yu Shentong 306114298X2–02–12–02 Alan Cookeand Carl Prean 21431361150–2X2–02–13 Oluyomi Bankoleand Segun Toriola 12341231391–20–2X2–04 Ruben Aradoand Santiago Roque 0316971460–21–20–2X
+
+### Group H
+RankAthlete FRAPOLNGRNZL1 Damien Éloiand Jean-Philippe Gatien 3061143119X2–12–02–02 Andrzej Grubbaand Leszek Kucharski 21521431071–2X2–02–03 Atanda Musaand Sule Olaleye 1224981120–20–2X2–04 Hagen John Bowerand Peter Jackson 0306801260–20–20–2X

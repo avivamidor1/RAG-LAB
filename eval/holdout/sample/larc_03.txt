@@ -1,0 +1,124 @@
+doc_id: larc:2018B
+title: ITTF List of Authorised Racket Coverings 2018B
+char_start: 19363
+
+R.I.T.C. 729                  In
+R.I.T.C. 729-2               In
+R.I.T.C. 729-3               In
+R.I.T.C. 729-40H           In
+R.I.T.C. 729-40S           In
+R.I.T.C. 729 Cream       In
+R.I.T.C. 729 Dr. Evil     Out
+R.I.T.C. 729 Faster        In
+R.I.T.C. 729 GeoSpin     In
+R.I.T.C. 729 GeoSpin Tacky In
+R.I.T.C. 729 Higher       In
+R.I.T.C. 729 SP             In
+R.I.T.C. 729 SST           In
+R.I.T.C. 755              Long
+R.I.T.C. 799                Out
+R.I.T.C. 802                Out
+R.I.T.C. 802-1             Out
+R.I.T.C. 802-40           Out
+R.I.T.C. 804               Anti
+R.I.T.C. 837              Long
+R.I.T.C. 2000 Tack-Speed   In
+Sky-Wing                     In
+Super 729 FX               In
+Top Point                      In
+167) G.YAP
+001 Vulpe                 Long
+002 Thunder                 In
+003 Cyclone                 In
+004 Energy                   In
+005 Storm                    In
+28) GAMBLER
+001 Wraith                   In
+002 Shadow                 In
+003 Reflectoid              In
+004 Sevens                  In
+005 Big Gun                 In
+006 Burst                     In
+007 Zero High Gravity     In
+008 GXS                    Out
+009 GXM                    Out
+010 GXL                   Long
+011 X3 Diamond           In
+012 Vintage               Out
+013 Nine Ultra Tack       In
+014 Mech-Tek Predator  In
+015 Volt-M                   In
+016 Volt-T                    In
+4 Kings                        In
+Aces                            In
+Outlaw                         In
+150) GDS
+001 Devastator             In
+002 Firework                In
+29) GEWO
+003 Reflexx                  In
+004 Thunderball ²         In
+005 Return                   In
+006 Flexxon                  In
+007 Nanoflex                In
+008 Return Pro             In
+009 Hype EL                 In
+010 Proton Neo             In
+011 Hype XT Pro           In
+012 Hype KR Pro
+       (Yoo Nam Kyu)      In
+015 Raver
+016 CS Powerspeed       In
+017 CS Powerspin         In
+018 Neoflexx                In
+019 Nexxus Pro            In
+020 Nexxus XT Pro       In
+Mega Flex Control         In
+Nano                            In
+Target airTEC                In
+30) GIANT DRAGON
+001 Taichi                     In
+002 Karate                   In
+003 Meteorite           Long
+004 Giant Long         Long
+005 Allround                 In
+006 Guard                 Anti
+007 Submarine             In
+008 Topenergy              In
+009 Superspin G3         In
+010 Superspin G4         In
+011 Superveloce V12    In
+012 Dragon Talon      Long
+013 Snowflake          Long
+014 Cropcircles         Long
+015 Blast                  Out
+016 612                     Out
+017 Attack Long        Long
+018 Commander           In
+019 Storm                    In
+020 Future                   In
+021 Soft Anti                In
+022 Peril Anti                In
+8228 A                       Out
+8228 B                         In
+Extspeed                      In
+Maxspin                       In
+Superspeed                  In
+Superspin                     In
+Superspin G2                In
+31) GKI
+001 Nano Sting         Long
+002 Euro Chelonz          In
+004 ChelonZ HybridZ    In
+005 HybridZ GX            In
+006 Hybridz Power        In
+Euro Jumbo                  In
+Euro Spintec                 In
+Euro XX                       In
+32) GLOBE
+001 Mo Wang            Long
+002 Mo Wang II       Long
+003 888 II                 Out
+004 Do                         In
+888                           Out
+889                           Out
