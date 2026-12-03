@@ -1207,3 +1207,125 @@ Answer score 76% → 82%; faithful 98%; retrieval p50 279 ms.
 - Same pattern as Phases 2–3: dev gains shrink on the blind test set. Phase 4 is still the
   best system measured on test (grounded 74% → 82%, best so far), and R1 stays adopted; the test
   set is not used to change that decision or to tune anything.
+
+## Phase 5 — Routing, metadata filtering & observability (plan, 2026-12-03, before any code)
+
+Roadmap revised: Phases 5–7 now build a production stack (LangGraph + Langfuse → Qdrant →
+FastAPI). See `ROADMAP.md`. This section is the Phase 5 plan, pending approval.
+
+### What dev v2 says before we build (measured on R1, free)
+- **Source filtering has almost no room left at hit@5.** An oracle filter on R1's top 20
+  (perfect routing, off-source chunks removed) brings **0** extra questions into the top 5.
+  Filtering to the gold *document* (perfect edition extraction) also brings 0. Before
+  reranking, it would have brought 2. Where filtering can still help:
+  - The 8 questions whose evidence isn't in R1's top 20: q13 (rulebook); n25, n27 (LARC);
+    q10, q29, n49, n50 (Reddit); n62 (Wikipedia). A filter applied *before* first-stage
+    retrieval changes the candidate pool, so it may reach them.
+  - Context precision: per question, R1's top 5 holds 0.38 off-source chunks for rulebook
+    questions, 0.28 for Reddit and 0.43 for Wikipedia, plus 1.46 wrong-edition chunks for
+    rulebook and 0.83 for LARC.
+- **Rewriting rulebook queries has a small ceiling on dev.** With R1, rulebook hit@5 is
+  already 92% (22/24); the only misses are q13 (>20) and n09 (rank 6). The +21–26 points seen
+  in Phase 4 were measured *without* a reranker, and transform + rerank (C) was never run.
+- **Traps are already handled.** Of the 7 traps (3 unanswerable, 4 false premise), R1
+  answers 6 correctly and 1 as partial (q29). Faithfulness is 99%.
+  - Of the 6 wrong answers to answerable questions, 4 are abstentions after a retrieval miss
+    (n20, n25, n50, n62). Only 2 assert something wrong (q13, n49).
+  - So the useful job of an evidence grader is to *retry retrieval* when evidence is
+    missing, not to abstain more.
+- **The reranker's score can't be the grader.** Median top-1 cross-encoder score:
+  answerable with evidence 5.9, answerable with a miss 4.5, traps 5.0. The ranges overlap
+  completely, so a score threshold is rejected before building it.
+- **Routing cues are ambiguous.**
+  - 9 Reddit questions mention rubbers or LARC.
+  - 8 Wikipedia questions contain a year that is not an edition.
+  - Only 2 of 92 questions are multi-source.
+- **Metadata is already in the index.** Every chunk has `source`. Rulebook and LARC chunks
+  have `edition` and `year`, and LARC rows have `group` (the supplier). Nothing needs
+  re-chunking.
+
+### Design: `phases/phase5_routing/` (imports Phases 3–4; changes nothing in them)
+- `state.py`: a typed `RAGState` (TypedDict) holding question, route, filters, queries,
+  candidates, retrieved, evidence grade, retry count, answer, and per-node timings and costs.
+- `backend.py`: a `SearchBackend` protocol with `dense(vec, k, filter)`, `sparse(text, k,
+  filter)` and `fetch(filter)`. `NumpyBackend` implements filters as boolean masks over the
+  Phase 3 arrays; Phase 6 adds `QdrantBackend` behind the same interface.
+- `router.py`: rules first, then an LLM.
+  - Rules (deterministic, free): rulebook editions 2018–2026, LARC editions like 2018B,
+    supplier names read from the index's LARC `group` values (not from eval questions).
+  - LLM: gpt-4.1-mini with a JSON schema returning source ∈ {rulebook, larc, wikipedia,
+    reddit, multi}, confidence and fields. Cached in sqlite like the Phase 4 transforms.
+  - No dev questions are used as few-shot examples, so the router isn't fitted to the eval.
+- `nodes.py`:
+  - `route`
+  - `rewrite` (multi-query, only when route = rulebook)
+  - `retrieve_rerank` (R1, with the filter)
+  - `structured_fetch` (when route = larc with a supplier and edition: all rows of that
+    supplier and edition, capped by tokens)
+  - `grade_evidence` (LLM: "do these chunks contain what the question asks?")
+  - `generate`
+  - `fallback` (an abstention with what *was* found)
+- `graph.py`: a LangGraph `StateGraph` with conditional edges. `grade_evidence` may loop back
+  to `retrieve_rerank` **once**, dropping the filter and adding the rewrite; then it generates
+  or falls back.
+- **Filter modes:** `hard` (search only the routed source and edition) and `union` (the
+  filtered pool is added to the unfiltered pool and the reranker decides). `union` can't lose
+  evidence to a misroute; `hard` can.
+- `tracing.py`: Langfuse spans per node with latency, route, filters, top scores, tokens and
+  cost (our own cost figures, passed in). It is a no-op unless Langfuse keys are set, and
+  off in evals unless asked for.
+  - **Default: self-hosted Langfuse in Docker.** Traces contain the questions, chunks and
+    answers.
+  - Langfuse Cloud would send those to a third party and needs an account you would create.
+- `pipeline.py`: `Phase5Pipeline` with `.retrieve()`, `.answer()` and `.last_timing`, so
+  `run_eval` and `compare` work unchanged. `run_eval` also records route, filters, retry
+  count and abstention per question.
+- **Tests:**
+  - All nodes off → exactly R1's top 20 for 92/92 questions.
+  - Router: rules, JSON parsing, cache.
+  - Filter masks.
+  - Graph edges and the retry bound, with a fake LLM.
+  - Structured-fetch cap.
+  - Tracing as a no-op.
+- **New dependencies:** `langgraph`, `langfuse` (exact versions pinned at build time after
+  checking their current docs), plus a `docker-compose.yml` with a `langfuse` profile.
+
+### Experiments (dev v2; reference R1; free unless marked)
+| id | what | cost |
+|---|---|---|
+| S0 | Graph with every node off = R1 (parity); overhead of LangGraph and of Langfuse tracing | free |
+| S1 | Router accuracy vs gold source (from `sources`) and edition extraction; rules only vs rules + LLM | ~$0.02 |
+| S2 | Filters: `hard` vs `union`, with the LLM router and with an oracle router (ceiling) | free |
+| S3 | Rulebook-only rewrite on top of the best of S2 | ~$0.01 (cached) |
+| S4 | Structured fetch for LARC supplier/edition questions (evidence recall@5 and tokens) | free |
+| S5 | Evidence grader + one retry, answer eval vs A1 | ~$0.80, **paid, asked first** |
+| — | Test-set use #3 for the final Phase 5 system | ~$0.35, asked first |
+
+### Hypotheses (pre-registered)
+| # | prediction | confidence |
+|---|---|---|
+| H1 | Router: rules + LLM label the gold source on ≥ 85/92 questions; most errors are Reddit equipment questions labelled LARC. Edition extracted exactly on ≥ 90% of questions that name one. Rules alone ≤ 75/92 | medium |
+| H2 | Filters: `hard` brings ≤ 3 of the 8 out-of-pool questions into the top 5 (q13, n25 and n27 are the candidates) and loses ≥ 1 question to a misroute. `union` is never worse than R1 by more than 1 question per source. Neither is significant against R1 at hit@5 (oracle ceiling: 0 within the top 20). Off-source chunks in the top 5 fall by ≥ 50% with `hard` | medium-high |
+| H3 | Rulebook-only rewrite on top of reranking changes ≤ 2 rulebook questions on dev (ceiling: q13, n09) and is not significant. Larc/Reddit are unchanged by construction. Not adopted on dev evidence; the Phase 4 transform gain was a pre-reranking effect | medium |
+| H4 | Structured fetch puts *all* evidence rows in context for ≥ 2 of n20, n23, n24 (evidence recall@5 = 1) for ≤ +400 tokens on those questions. n25 ("which rubbers were added between editions") stays unfixed: it is a set difference, not retrieval (text-to-SQL, Phase 9) | medium |
+| H5 | Grader + one retry recovers ≥ 2 of the 4 missed-evidence abstentions (n20, n25, n50, n62) and causes ≤ 1 new false abstention. Traps stay ≥ 6/7. Grounded score on dev +1 to +3 points, not significant. Adds ~0.6–1 s and ~$0.0005 per question | low-medium |
+| H6 | Infrastructure: with every node off, the LangGraph pipeline equals R1 on 92/92 and adds ≤ 5 ms p50; Langfuse tracing adds ≤ 10 ms p50 and changes no output. The full graph's p50 retrieval latency is 0.8–1.5 s (the router's LLM call dominates), breaking the < 1 s budget unless rules alone route confidently | medium-high |
+
+### Adoption rule (pre-registered)
+- **Infrastructure** (LangGraph, Langfuse, `SearchBackend`): adopted if parity is exact (S0)
+  and the overhead is within H6.
+- **Quality nodes** (filter, rewrite, structured fetch, grader): each is compared with R1 on
+  dev v2. A node is adopted if all of these hold:
+  - ranks better ≥ worse overall;
+  - the blind subset moves the same way;
+  - no source loses more than 1 question from the top 5;
+  - its targeted questions improve as predicted;
+  - p50 latency stays < 1.5 s.
+
+  Significance (p < 0.05) is reported but **not required** for these nodes, because their
+  ceiling on dev (0–4 questions each) is below what 92 questions can prove. That is weaker
+  than Phase 4's rule, and it is said here, before the results. Every adoption is labelled
+  "mechanism-justified, not significant" until test-set use #3.
+- **Risk of fitting to dev:** the targets (q13, n20, n25, …) were found on dev. The router,
+  rules and prompts may not mention them or any eval question. The held-out test set is the
+  only independent check.

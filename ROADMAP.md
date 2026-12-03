@@ -20,17 +20,65 @@ The rule: **no technique gets adopted without a number that justifies it.**
 |---|-------|-------------------|
 | 0 | Data & setup ✅ | Ingestion, parsing (HTML/PDF/JSON), cleaning, metadata, data exploration |
 | 1 | Naive baseline + eval harness ✅ | Fixed-size chunks → embed → exact search → top-k → LLM answer. Golden Q&A set, retrieval metrics (hit/recall@k, MRR), generation metrics (correctness, faithfulness, citations), LLM-as-judge pitfalls and calibration |
-| 2 | Hybrid search | BM25 (and how it scores), analyzers/tokenization for codes and names, dense vs lexical failure modes, fusion: RRF vs weighted score fusion |
+| 2 | Hybrid search ✅ | BM25 (and how it scores), analyzers/tokenization for codes and names, dense vs lexical failure modes, fusion: RRF vs weighted score fusion |
 | 3 | Chunking ✅ | Fixed vs recursive vs structure-aware (rule numbers, sections, comments), row-level tables, parent-child / small-to-big, contextual chunk headers, late chunking |
-| 4 | Reranking & query transformation | Cross-encoder rerankers, query rewriting, multi-query, HyDE, query decomposition |
-| 5 | Metadata & routing | Metadata filtering, self-query (extracting edition/year from the question), source routing, attribution |
-| 6 | Embeddings & indexing at scale | Comparing embedding models, dimensions & cost, Matryoshka, fine-tuning; HNSW vs IVF, quantization, vector DBs in Docker (pgvector / Qdrant), incremental updates |
-| 7 | Generation | Prompting with citations, context ordering ("lost in the middle"), abstaining, long-context vs RAG, prompt caching |
-| 8 | Advanced architectures | Agentic RAG (retrieval as a tool in a loop), GraphRAG / entity graphs, text-to-SQL for structured data (LARC), multimodal |
-| 9 | Production | Latency & cost budgets, caching, observability/tracing, evals in CI, access control, prompt injection through retrieved documents |
+| 4 | Reranking & query transformation ✅ | Cross-encoder rerankers, query rewriting, multi-query, HyDE, query decomposition |
+| 5 | Routing, metadata filtering & observability (LangGraph + Langfuse) | A typed LangGraph state machine replacing the hand-written pipeline: query router (source + edition/supplier extraction), metadata filters, conditional query rewriting, structured fetch for multi-row tables, an evidence grader with one corrective retry, and Langfuse traces per node (latency, scores, tokens, cost) |
+| 6 | Production search backend (Qdrant in Docker) | Moving from in-memory NumPy/BM25 to a containerized vector + sparse store: payload indexes and filtered HNSW, sparse BM25 vectors, server vs client-side fusion, HNSW recall vs exact search, quantization, persistence and incremental updates. Switch only after retrieval parity on dev v2 |
+| 7 | Production API & portfolio documentation (FastAPI + README) | A FastAPI service (`POST /ask`, `GET /health`) returning the answer, citations, applied filters and per-stage latency; model loading, concurrency and timeouts; a portfolio README with the architecture diagram, the Phase 1–7 benchmark table and the key findings |
+| 8 | Generation | Prompting with citations, context ordering ("lost in the middle"), abstaining, long-context vs RAG, prompt caching |
+| 9 | Advanced architectures | Multi-step agentic RAG, GraphRAG / entity graphs, text-to-SQL for structured data (LARC edition diffs), embedding-model comparison and fine-tuning, multimodal |
+| 10 | Production hardening | Evals in CI, latency & cost budgets, caching, access control, prompt injection through retrieved documents |
 
 _Renumbered 2026-12-01: evaluation was built into Phase 1, and the order now follows
 the Phase 1 failure modes (largest, cheapest fix first)._
+
+_Revised 2026-12-03 (after Phase 4): Phases 5–7 now turn `rag_lab` into an end-to-end
+production stack (LangGraph, Langfuse, Qdrant, FastAPI). The old Phase 6–9 topics moved to
+Phases 6, 8, 9 and 10. Phases 1–4 code, indexes and results stay as they are, for
+reproducibility: each new phase imports from the earlier ones and never edits them._
+
+## Production track (Phases 5–7): design decisions
+
+**Rules that carry over.** Each phase is measured on dev v2 against the previous winner (now
+R1: Phase 3 index + hybrid RRF + MiniLM rerank), using the same sign tests and the same
+"all / blind / per-source" reporting. Hypotheses are written before code, free retrieval
+experiments run before paid answer evals, and the held-out test set is used once per phase,
+only to confirm.
+
+**Phase 5 — LangGraph + Langfuse.** The graph is the pipeline, not a wrapper around it.
+With every node switched off it must return exactly R1's top 20 for all 92 dev questions, as
+Phase 4 did against Phase 3. Retrieval goes through a `SearchBackend` interface (dense search,
+sparse search and fetch-by-filter, each taking a metadata filter). Phase 5 implements it over
+the current NumPy/BM25 arrays with boolean masks, so Phase 6 only adds a second implementation.
+Langfuse is self-hosted in Docker by default: traces contain questions, chunks and answers, and
+nothing has to leave this machine. Tracing is off unless configured, and it never changes an
+output.
+
+**Phase 6 — Qdrant, not Postgres (recommendation).**
+
+| need | Qdrant | Postgres + pgvector + tsvector |
+|---|---|---|
+| BM25 parity with our Phase 2 index | Exact: our BM25 is already a sparse matrix of `idf · saturated tf` weights. Stored as sparse vectors and queried with a 0/1 vector over the query terms, the dot product *is* our BM25 score | Not available in core: `ts_rank` / `ts_rank_cd` have no IDF, so they are not BM25. It needs an extension (ParadeDB `pg_search` or similar), which adds a dependency and breaks parity |
+| Dense + sparse in one query | One point holds both vectors; the Query API prefetches from each and can fuse server-side | Two indexes and a SQL CTE to fuse; possible but hand-written |
+| Metadata filters (source, edition, supplier) | Payload indexes; the filter is applied inside the HNSW search, so recall does not drop for narrow filters | WHERE clauses; with HNSW the filter runs after the index scan (pgvector ≥ 0.8 iterative scans mitigate this) |
+| Fetch all rows of one LARC supplier/edition | Scroll with a payload filter | A plain SELECT (Postgres is better here) |
+| Tests without Docker | `qdrant-client` in-memory local mode | Needs a running server |
+| Operational fit | One container, built for this workload | Better if you already run Postgres or need joins/transactions |
+
+Qdrant fits a hybrid + filter workload over a static corpus, with exact BM25 parity. Fusion
+stays in our Python RRF at first (k=60, top 50 each), so the only thing that changes is the
+store. Server-side fusion is a separate, measured experiment. At 80k chunks × 384 dimensions,
+exact NumPy search already takes milliseconds: the point of Phase 6 is filters, persistence,
+updates and serving, not speed. Parity means the same top 20 (exact mode), and HNSW recall is
+measured against it. Postgres stays the better choice for the structured LARC diff questions
+(text-to-SQL, Phase 9).
+
+**Phase 7 — FastAPI + README.** The service loads the embedder and cross-encoder once and runs
+the Phase 5 graph. Each response carries the answer, citations, the route and filters applied,
+per-stage latency and the trace id. The README benchmark table is generated from `results/`,
+not typed by hand: hit@5, MRR, grounded score, faithfulness and p50 latency per phase, on dev v2
+and the held-out test set.
 
 ## Decision cheat-sheet (filled in as we go)
 
