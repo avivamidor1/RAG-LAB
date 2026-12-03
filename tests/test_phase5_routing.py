@@ -147,8 +147,10 @@ def test_llm_router_checks_editions_against_the_index_and_falls_back(index):
     r = Router("llm", vocab, lambda: llm).route("Is MX-K approved?")
     assert (r.source, r.editions, r.groups, r.by) == ("larc", ("2018B",), ("TIBHAR (supplier 12)",), "llm")
     assert r.cost_usd == 0.001  # 2019A isn't in the index: dropped, not searched for
-    broken = Router("llm", vocab, lambda: ScriptedLLM()).route("Which Tuttle rubbers are in LARC 2017A?")
-    assert broken.source == "larc" and broken.by.startswith("rules (llm failed")
+    cued = Router("llm", vocab, lambda: ScriptedLLM()).route("Which Tuttle rubbers are in LARC 2017A?")
+    assert (cued.source, cued.by) == ("larc", "rules")  # rules fired: the LLM is never called
+    broken = Router("llm", vocab, lambda: ScriptedLLM()).route("Is the Tuttle Spring rubber approved?")
+    assert broken.source is None and broken.by.startswith("rules (llm failed")
 
 
 def test_oracle_router_reads_gold_sources(tmp_path):

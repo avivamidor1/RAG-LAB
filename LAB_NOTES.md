@@ -1383,3 +1383,96 @@ Also:
   fine by hand, and the rerun with `HF_HUB_OFFLINE=1` (the models are cached) finished
   normally. The most likely cause is the model loader waiting on the Hugging Face Hub; not
   confirmed.
+
+## Phase 5 log — Retrieval experiments S1–S4 (2026-12-04, dev v2, $0.03)
+
+Reference R1 = `S0-parity` (identical to Phase 4 R1). Runs are in `results/phase5_routing/`.
+All runs used `HF_HUB_OFFLINE=1`.
+
+### S1 — Router accuracy (gold = the source type of the gold evidence; 2 questions are multi)
+| router | correct | wrong | unrouted | editions exact* | router p50 | cost |
+|---|---|---|---|---|---|---|
+| rules only | 33/92 | 1 (n30) | 58 | 22/22 | 0 ms | $0 |
+| LLM always (as first built) | 78/92 | 14 | 0 | 25/25 | 792 ms (wall p50 1087 ms) | $0.016 |
+| **rules first, then LLM** | **79/92** | 13 | 0 | 25/25 | 718 ms | $0.010 |
+
+\* on correctly routed rulebook/LARC questions that name an edition.
+
+- **The code differed from the plan, and was corrected after seeing S1.** The plan said
+  "rules first, then an LLM", but the first build always called the LLM and let it override
+  the rules. The rules were right on 33 of the 34 questions they fired on, and the LLM
+  overrode one of them wrongly (n29: LARC → multi). Rules-first matches the pre-registered
+  design and skips the LLM call on 37% of questions. It is still a change made after seeing
+  dev results, so it is recorded here.
+- **Errors:**
+  - 7 Reddit questions routed to Wikipedia (q10, q23, q24, q29, n46, n56, n58). Community
+    questions about players and history read like encyclopedia questions.
+  - 2 Wikipedia questions routed to rulebook (n32, n44: tournament formats).
+  - 1 Reddit question routed to LARC (q20).
+  - 1 rulebook question routed to Wikipedia (n16).
+  - 2 multi-source questions (n30, n62).
+
+### S2 — Metadata filters (rules-first LLM router; oracle = perfect routing, a ceiling)
+| run | hit@5 | MRR | ranks vs R1 (all) | blind | top 5 entered/left (rb, LARC, wiki, Reddit) | off-source slots/q in top 5 (rb, LARC, wiki, Reddit) | wrong-edition slots/q (rb, LARC) |
+|---|---|---|---|---|---|---|---|
+| R1 | 86% | 0.69 | — | — | — | 0.38, 0.22, 0.43, 0.28 | 1.46, 0.83 |
+| oracle + hard | 86% | 0.72 | 8/2 (p=0.11) | 6/2 | +1/−1, 0, 0, 0 | 0, 0, 0, 0 | 0, 0 |
+| oracle + union | 84% | 0.69 | 0/3 (p=0.25) | 0/3 | +0/−2, 0, 0, 0 | 0.38, 0.17, 0.43, 0.24 | 1.42, 0.78 |
+| LLM + hard | 78% | 0.64 | 9/11 (p=0.82) | 7/8 | +2/−1, 0, +0/−2, **+0/−6** | 0.21, 0, 0.48, **1.60** | 0.17, 0.56 |
+| LLM + union | 86% | 0.69 | 0/4 (p=0.12) | 0/4 | 0, 0, 0, 0 | 0.38, 0.17, 0.43, 0.28 | 1.46, 0.83 |
+
+- **Perfect routing would help, modestly:** q13 goes from outside the top 20 to rank 1,
+  n06 from 5 to 1, q03 from 3 to 2, and the top 5 holds no off-source or wrong-edition
+  chunks. It is still not significant (8/2).
+- **The real router cancels the benefit:**
+  - Each Reddit question routed to Wikipedia searches the wrong source entirely: 6 Reddit
+    questions lose their evidence from the top 5, and Reddit questions end up with 1.6
+    off-source chunks in their top 5.
+  - `hard` can't absorb router errors; `union` absorbs them but changes nothing.
+- None of the Reddit or Wikipedia misses beyond the top 20 (q10, q29, n49, n50, n62) is fixed
+  even by perfect routing. Their evidence isn't reachable by the first-stage search in its
+  own source either.
+
+### S3 — Rewrite rulebook-routed questions (multi-query, on R1)
+25 questions were rewritten. Ranks: 1 better / 2 worse (rulebook +1/−2 in the top 5); n09
+moved 6 → 5. Each rewrite adds ~1.6 s (query transform p50 1629 ms). No gain.
+
+### S4 — LARC structured fetch (whole supplier list for the routed edition, cap 40 rows)
+New rows reached the reranker for **1** question (n26: 13 rows); nothing changed in the top 5;
+evidence recall@5 is unchanged on n20, n23, n24 and n25.
+- **n20:** all 16 Tuttle 2017A rows were *already* in the 50-candidate pool. The reranker
+  ranks the Spring row below 5, so this is a ranking problem, not a recall one.
+- **n23, n24, n25:** Donic, TSP and Xiom have more than 40 rows in those editions, so nothing
+  was fetched (by design, to bound tokens).
+
+### Hypotheses
+| # | result | verdict |
+|---|---|---|
+| H1 | 79/92 (predicted ≥ 85). Most errors are Reddit→Wikipedia (7), not Reddit→LARC (1). Editions exact on 25/25; rules alone 33/92 (≤ 75 ✓) | ✗ on accuracy, ✓ on editions |
+| H2 | `hard` brought 1 of the 8 out-of-pool questions in (q13; ≤ 3 ✓) and lost questions to misroutes (6 Reddit; ✓). Not significant ✓. Off-source slots fell ≥ 50% only with perfect routing; with the real router they rose on Reddit. `union` with perfect routing lost 2 rulebook questions (> 1 ✗) | mostly ✓; the router, not the filter, is the limit |
+| H3 | 1/2, not significant, not adopted | ✓ |
+| H4 | 0 of n20, n23, n24 got all their evidence; fetch fired once | ✗ — the miss is ranking (n20) or supplier size (n23–n25) |
+| H6 (latency) | rules-first LLM router p50 718 ms → retrieval ≈ 1.0 s with the router (1.09 s when the LLM always ran) | ✓ (inside 0.8–1.5 s; over the 1 s budget) |
+
+### Adoption (pre-registered rule)
+- **Infrastructure** (LangGraph graph, `SearchBackend`, tracing hooks): **adopted**. Parity is
+  exact and the overhead is 0.7 ms.
+- **Filters, rewrite, structured fetch: not adopted.** LLM + hard is worse (9/11; Reddit
+  −6), LLM + union is worse in direction (0/4), rewrite is worse (1/2), and fetch has no
+  effect. The router stays in the graph and records its decision in every trace, but no
+  quality node uses it yet.
+- **Retrieval after S1–S4 is still exactly R1**, now running through the graph.
+- **Still to run: S5** (evidence grader + one retry, paid, ~$0.80). Its target is the 4
+  abstentions after missed evidence, and it doesn't depend on the router.
+
+### What this says
+- Routing helps only as much as the router is right. A wrong hard filter costs more than a
+  right one gains: one misroute removes the whole correct source, while a correct route only
+  removes noise the reranker was already mostly ignoring.
+- At this corpus size, the cross-encoder already does most of what metadata filtering would
+  do. Filtering pays for itself only with near-perfect routing, or as a precision tool where
+  the cue is explicit.
+- **Idea not tested, and it would be post-hoc:** apply the hard filter only when the
+  deterministic rules fire (33/34 precise: explicit "LARC 2018B" or "Handbook 2025" cues), and
+  never on the LLM's guesses. It is principled, but it was conceived after seeing S1–S2, so it
+  needs its own pre-registration and the test set to count.

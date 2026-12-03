@@ -4,7 +4,8 @@ Two layers:
   rules  Regexes and vocabularies read from the index itself (rulebook editions, LARC editions,
          LARC supplier names). Free and deterministic, but only fire on explicit cues ("LARC",
          "Handbook 2025", "on Reddit"). Most questions carry no cue, so rules leave them unrouted.
-  llm    gpt-4.1-mini labels the source with a JSON schema; editions and the supplier come from
+  llm    rules first; only when they don't fire, gpt-4.1-mini labels the source with a JSON
+         schema (S1, 2026-12-04: rules were right on 33/34 questions they fired on). Editions and the supplier come from
          both layers, checked against the index's vocabularies (an edition the index doesn't
          have is dropped, not searched for). Cached per question, like the Phase 4 transforms.
 
@@ -159,7 +160,7 @@ class Router:
         if self.mode == "oracle":
             return self._oracle_route(question)
         rules = rules_route(question, self.vocab)
-        if self.mode == "rules":
+        if self.mode == "rules" or rules.source:  # rules first: an explicit cue is trusted, no LLM call
             return rules
         try:
             out, latency, cost = self._llm_route(question)
