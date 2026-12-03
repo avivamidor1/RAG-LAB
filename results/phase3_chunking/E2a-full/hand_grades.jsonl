@@ -1,0 +1,30 @@
+{"id": "q01", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q02", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q03", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q04", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q05", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q06", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q07", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q08", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q09", "correctness": "wrong", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q10", "correctness": "partial", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q11", "correctness": "wrong", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q12", "correctness": "wrong", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q13", "correctness": "partial", "note": "agree partial: both facts right, but adds 'some pros use a slight spin in the toss' (from Reddit), which contradicts 'without imparting spin'", "grader": "claude (proposed, pending user review)"}
+{"id": "q14", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q15", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q16", "correctness": "correct", "note": "agree: LARC 2018B row retrieved at rank 1, answer exact", "grader": "claude (proposed, pending user review)"}
+{"id": "q17", "correctness": "correct", "note": "agree: pips-out, from the row chunk", "grader": "claude (proposed, pending user review)"}
+{"id": "q18", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q19", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q20", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q21", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q22", "correctness": "partial", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q23", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q24", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q25", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q26", "correctness": "correct", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q27", "correctness": "correct", "note": "same answer as C1, word for word; kept hand grade correct (judge says partial, as before)", "grader": "claude (proposed, pending user review)"}
+{"id": "q28", "correctness": "correct", "note": "agree: Ogimura + Cowan, both cited", "grader": "claude (proposed, pending user review)"}
+{"id": "q29", "correctness": "partial", "note": "grade unchanged from C1; agree with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q30", "correctness": "correct", "note": "agree: LARC rows retrieved, so it says hardness is not listed instead of quoting Reddit's 36 degrees", "grader": "claude (proposed, pending user review)"}

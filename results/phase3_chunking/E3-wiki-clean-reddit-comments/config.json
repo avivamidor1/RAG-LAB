@@ -1,0 +1,116 @@
+{
+  "args": {
+    "phase": "phase3_chunking",
+    "index_dir": "None",
+    "questions": "/Users/avivamidor/Desktop/projects/rag-lab/eval/questions_v1.jsonl",
+    "mode": "retrieval",
+    "runs": "1",
+    "workers": "6",
+    "judge_model": "gpt-4.1",
+    "fake_llm": "False",
+    "limit": "None",
+    "run_name": "E3-wiki-clean-reddit-comments",
+    "set": "['wikipedia=clean', 'reddit=comments']"
+  },
+  "pipeline": {
+    "pipeline": "phase3_chunking",
+    "index_dir": "/Users/avivamidor/Desktop/projects/rag-lab/data/indexes/phase3_chunking/hdr-rb_sections-larc_rows-rd_comments-wk_clean-t400",
+    "config": {
+      "name": "phase3_chunking",
+      "headers": true,
+      "rulebook": "sections",
+      "larc": "rows",
+      "reddit": "comments",
+      "wikipedia": "clean",
+      "max_tokens": 400,
+      "min_section_tokens": 30,
+      "window_tokens": 510,
+      "window_overlap": 64,
+      "split_overlap": 32,
+      "embed_model": "BAAI/bge-small-en-v1.5",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "retrieval": "hybrid_rrf",
+      "analyzer": "simple",
+      "bm25_k1": 1.2,
+      "bm25_b": 0.75,
+      "candidates": 50,
+      "rrf_k": 60,
+      "dense_weight": 0.5,
+      "top_k": 5,
+      "gen_model": "gpt-4.1-mini",
+      "temperature": 0.0,
+      "max_output_tokens": 800,
+      "variant": "hdr-rb_sections-larc_rows-rd_comments-wk_clean-t400"
+    },
+    "index_manifest": {
+      "index": "phase3_chunking/hdr-rb_sections-larc_rows-rd_comments-wk_clean-t400",
+      "created_at": "2026-12-02T14:36:14+00:00",
+      "config": {
+        "name": "phase3_chunking",
+        "headers": true,
+        "rulebook": "sections",
+        "larc": "rows",
+        "reddit": "comments",
+        "wikipedia": "clean",
+        "max_tokens": 400,
+        "min_section_tokens": 30,
+        "window_tokens": 510,
+        "window_overlap": 64,
+        "split_overlap": 32,
+        "embed_model": "BAAI/bge-small-en-v1.5",
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "retrieval": "hybrid_rrf",
+        "analyzer": "simple",
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "candidates": 50,
+        "rrf_k": 60,
+        "dense_weight": 0.5,
+        "top_k": 5,
+        "gen_model": "gpt-4.1-mini",
+        "temperature": 0.0,
+        "max_output_tokens": 800,
+        "variant": "hdr-rb_sections-larc_rows-rd_comments-wk_clean-t400"
+      },
+      "corpus_fingerprint": "e0ca796ae73b",
+      "n_docs": 35843,
+      "n_chunks": 93044,
+      "chunks_by_source": {
+        "rulebook": 3726,
+        "larc": 4594,
+        "wikipedia": 4508,
+        "reddit": 80216
+      },
+      "chunks_by_kind": {
+        "front_page": 12,
+        "section": 3718,
+        "larc_row": 4590,
+        "wikipedia": 4508,
+        "reddit": 80216
+      },
+      "tokens_per_chunk": {
+        "rulebook": 280.9,
+        "larc": 38.0,
+        "wikipedia": 255.9,
+        "reddit": 298.2
+      },
+      "embedded_over_model_limit": 0,
+      "bm25": {
+        "analyzer": "simple",
+        "k1": 1.2,
+        "b": 0.75,
+        "vocab_size": 144471
+      },
+      "seconds": {
+        "chunking": 31.9,
+        "embedding": 592.6,
+        "bm25": 5.7,
+        "total": 648.9
+      }
+    }
+  },
+  "corpus_fingerprint": "e0ca796ae73b",
+  "questions_sha256": "4c2e56ff4a80",
+  "git": "no-commits+dirty",
+  "judge_model": "gpt-4.1"
+}

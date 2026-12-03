@@ -1,0 +1,238 @@
+"""Evaluate any phase's pipeline on the question set. Same harness, same metrics, every phase.
+
+  # retrieval only: free, no API key, ~1 min
+  uv run python -m rag_lab.eval.run_eval --phase phase1_baseline --mode retrieval
+
+  # retrieval + generation (gpt-4.1-mini) + judge (gpt-4.1 + rules), ~$0.20 per run
+  uv run python -m rag_lab.eval.run_eval --phase phase1_baseline --mode full --runs 1
+
+  # whole pipeline offline with a fake LLM (tests the plumbing, costs nothing)
+  uv run python -m rag_lab.eval.run_eval --phase phase1_baseline --mode full --fake-llm
+
+  # override config fields for an experiment (phases with a config_cls)
+  uv run python -m rag_lab.eval.run_eval --phase phase2_hybrid --set retrieval=bm25 --set analyzer=simple
+
+Writes results/<phase>/<run_name>/: config.json, retrieval.jsonl, answers_run<N>.jsonl, summary.md
+"""
+
+import argparse
+import hashlib
+import json
+import statistics
+import subprocess
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+
+from rag_lab.common.config import DEFAULT_QUESTIONS, RESULTS_ROOT, ROOT
+from rag_lab.common.corpus import corpus_fingerprint, load_documents
+from rag_lab.common.llm import make_llm
+from rag_lab.eval.judge import JUDGE_MODEL, JUDGE_PROMPT_VERSION, apply_rules, judge
+from rag_lab.eval.metrics import KS, build_gold, context_tokens, mean, score_question
+from rag_lab.phases import load_pipeline
+
+GRADE_POINTS = {"correct": 1.0, "partial": 0.5, "wrong": 0.0}
+
+
+def git_commit() -> str | None:
+    try:
+        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+        dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
+        commit = out.stdout.strip() if out.returncode == 0 else "no-commits"
+        return commit + ("+dirty" if dirty.strip() else "")
+    except OSError:
+        return None
+
+
+def fmt(v, pct=True) -> str:
+    if v is None:
+        return "–"
+    return f"{100 * v:.0f}%" if pct else f"{v:.2f}"
+
+
+# ------------------------------------------------------------------ retrieval
+
+def eval_retrieval(pipeline, questions, golds) -> list[dict]:
+    rows = []
+    for q in questions:
+        retrieved = pipeline.retrieve(q["question"], max(KS))
+        gold = golds[q["id"]]
+        m = score_question(retrieved, gold)
+        rows.append({
+            "id": q["id"], "type": q["type"], "answerability": q["answerability"], "metrics": m,
+            "top": [{"rank": r.rank, "chunk_id": r.chunk.chunk_id, "source": r.chunk.source,
+                     "score": round(r.score, 4), "gold_doc": r.chunk.doc_id in gold.doc_ids,
+                     "tokens": context_tokens(r.chunk), "header": r.chunk.metadata.get("header", "")}
+                    for r in retrieved],
+        })
+    return rows
+
+
+def retrieval_summary(rows: list[dict], top_k: int) -> str:
+    ev = [r for r in rows if r["metrics"]["has_evidence"]]
+    docq = [r for r in rows if r["answerability"] != "unanswerable"]
+    multi = [r for r in ev if r["type"] in ("version_comparison", "version_diff", "multi_document")]
+    lines = [f"## Retrieval ({len(ev)} questions with locatable evidence; "
+             f"{len(rows) - len(ev)} excluded: {', '.join(r['id'] for r in rows if not r['metrics']['has_evidence'])})", ""]
+    lines.append("| metric | " + " | ".join(f"@{k}" for k in KS) + " |")
+    lines.append("|---|" + "---|" * len(KS))
+    for name, pool in (("evidence hit rate", ev), ("evidence recall", ev), ("doc hit rate", docq), ("doc recall", docq)):
+        key = name.replace(" hit rate", "_hit").replace(" recall", "_recall")
+        lines.append(f"| {name} | " + " | ".join(fmt(mean(r["metrics"][f"{key}@{k}"] for r in pool)) for k in KS) + " |")
+    lines += ["", f"- MRR@10 (evidence): **{fmt(mean(r['metrics']['rr@10'] for r in ev), pct=False)}**",
+              f"- Reddit share of top-5 chunks: **{fmt(mean(r['metrics']['reddit_share@5'] for r in rows))}**",
+              f"- Tokens the generator reads in the top 5 (mean per question): "
+              f"**{mean(r['metrics'].get('context_tokens@5', 0) for r in rows):.0f}**",
+              f"- Front-page chunks (rulebook/LARC cover, preamble) in the top 5: "
+              f"**{sum(r['metrics'].get('front_page@5', 0) for r in rows)}** of {5 * len(rows)} slots",
+              f"- Multi-document questions, evidence recall@{top_k}: "
+              + ", ".join(f"{r['id']} {fmt(r['metrics'][f'evidence_recall@{top_k}'])}" for r in multi), ""]
+    by_type = defaultdict(list)
+    for r in ev:
+        by_type[r["type"]].append(r)
+    lines += [f"### Evidence hit rate by question type", "",
+              f"| type | n | @1 | @{top_k} | @20 | first evidence rank per question |", "|---|---|---|---|---|---|"]
+    for t, rs in sorted(by_type.items()):
+        ranks = ", ".join(f"{r['id']}:{r['metrics']['first_evidence_rank'] or '>20'}" for r in rs)
+        lines.append(f"| {t} | {len(rs)} | {fmt(mean(r['metrics']['evidence_hit@1'] for r in rs))} | "
+                     f"{fmt(mean(r['metrics'][f'evidence_hit@{top_k}'] for r in rs))} | "
+                     f"{fmt(mean(r['metrics']['evidence_hit@20'] for r in rs))} | {ranks} |")
+    return "\n".join(lines)
+
+
+# ------------------------------------------------------------------ generation
+
+def answer_and_judge(pipeline, judge_llm, q: dict, judge_model: str) -> dict:
+    ans = pipeline.answer(q["question"])
+    sources_text = ans.messages[-1]["content"]
+    llm_verdict, jres = judge(judge_llm, q, ans.text, sources_text, model=judge_model)
+    verdict, rule = apply_rules(q, ans.text, llm_verdict)
+    return {
+        "id": q["id"], "type": q["type"], "answerability": q["answerability"],
+        "answer": ans.text, "cited": ans.cited_chunk_ids, "invalid_citations": ans.invalid_citations,
+        "retrieved": [r.chunk.chunk_id for r in ans.retrieved],
+        "gen": {"model": ans.llm.model, "in": ans.llm.input_tokens, "out": ans.llm.output_tokens,
+                "cost": ans.llm.cost_usd, "latency_s": ans.llm.latency_s},
+        "verdict": verdict.model_dump(),  # final grade: LLM judge + deterministic rules
+        "rule": rule, "llm_correctness": llm_verdict.correctness,
+        "judge": {"model": jres.model, "prompt": JUDGE_PROMPT_VERSION, "cost": jres.cost_usd},
+        "sources_text": sources_text,  # exactly what the generator saw: lets rejudge.py re-grade offline
+    }
+
+
+def generation_summary(runs: list[list[dict]], retrieval_rows: list[dict], top_k: int) -> str:
+    scores = [mean(GRADE_POINTS[a["verdict"]["correctness"]] for a in run) for run in runs]
+    lines = [f"## Generation ({len(runs)} run(s) x {len(runs[0])} questions)", "",
+             f"- Answer score (correct=1, partial=0.5): **{fmt(statistics.mean(scores))}** "
+             f"(per run: {', '.join(fmt(s) for s in scores)})"]
+    for dim in ("correctness", "faithfulness", "citations"):
+        c = Counter(a["verdict"][dim] for run in runs for a in run)
+        total = sum(c.values())
+        lines.append(f"- {dim}: " + ", ".join(f"{k} {fmt(v / total)}" for k, v in c.most_common()))
+    cost = sum(a["gen"]["cost"] + a["judge"]["cost"] for run in runs for a in run)
+    lat = sorted(a["gen"]["latency_s"] for run in runs for a in run)
+    overridden = [a["id"] for run in runs for a in run if a.get("rule")]
+    lines.append(f"- Rule overrides of the LLM judge: {len(overridden)}" + (f" ({', '.join(overridden)})" if overridden else ""))
+    lines.append(f"- Cost: ${cost:.3f} total (generation + judge). "
+                 f"Generation latency p50 {lat[len(lat) // 2]:.1f}s, max {lat[-1]:.1f}s")
+
+    by_type = defaultdict(list)
+    for run in runs:
+        for a in run:
+            by_type[a["type"]].append(GRADE_POINTS[a["verdict"]["correctness"]])
+    lines += ["", "### Answer score by question type", "", "| type | answers | score |", "|---|---|---|"]
+    lines += [f"| {t} | {len(v)} | {fmt(mean(v))} |" for t, v in sorted(by_type.items())]
+
+    # Where does each failure come from? Retrieval (evidence not in the top-k) or generation?
+    hit = {r["id"]: r["metrics"][f"evidence_hit@{top_k}"] for r in retrieval_rows if r["metrics"]["has_evidence"]}
+    grid = Counter()
+    for run in runs:
+        for a in run:
+            if a["id"] in hit:
+                grid[(hit[a["id"]], a["verdict"]["correctness"] == "correct")] += 1
+    lines += ["", f"### Retrieval vs generation (answers to questions with evidence, all runs)", "",
+              f"| | answer correct | answer not correct |", "|---|---|---|",
+              f"| evidence in top-{top_k} | {grid[(True, True)]} | {grid[(True, False)]} (generation problem) |",
+              f"| evidence not in top-{top_k} | {grid[(False, True)]} (correct anyway: check faithfulness) "
+              f"| {grid[(False, False)]} (retrieval problem) |"]
+
+    lines += ["", "### Per question (correctness in each run)", "", "| id | type | " +
+              " | ".join(f"run {i + 1}" for i in range(len(runs))) + " |", "|---|---|" + "---|" * len(runs)]
+    for i, a in enumerate(runs[0]):
+        lines.append(f"| {a['id']} | {a['type']} | " + " | ".join(run[i]["verdict"]["correctness"] for run in runs) + " |")
+    return "\n".join(lines)
+
+
+# ------------------------------------------------------------------ main
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--phase", default="phase1_baseline")
+    ap.add_argument("--index-dir", type=Path, help="override the phase's index (e.g. a smoke index)")
+    ap.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS)
+    ap.add_argument("--mode", choices=["retrieval", "full"], default="retrieval")
+    ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--judge-model", default=JUDGE_MODEL)
+    ap.add_argument("--fake-llm", action="store_true", help="offline fake LLM: tests plumbing, costs nothing")
+    ap.add_argument("--limit", type=int, help="only the first N questions")
+    ap.add_argument("--run-name", help="default: timestamp + mode")
+    ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
+                    help="override a config field of the phase (repeatable)")
+    args = ap.parse_args()
+
+    questions = [json.loads(l) for l in open(args.questions)][: args.limit]
+    kwargs = {"fake_llm": args.fake_llm}
+    if args.set:
+        bad = [s for s in args.set if "=" not in s]
+        if bad:
+            raise SystemExit(f"--set expects KEY=VALUE, got {bad}")
+        kwargs["overrides"] = dict(s.split("=", 1) for s in args.set)
+    if args.index_dir:
+        kwargs["index_dir"] = args.index_dir
+    pipeline = load_pipeline(args.phase, **kwargs)
+    desc = pipeline.describe()
+    top_k = desc["config"].get("top_k", 5)
+
+    run_name = args.run_name or datetime.now().strftime("%Y%m%d-%H%M%S") + f"-{args.mode}" + ("-fake" if args.fake_llm else "")
+    out = RESULTS_ROOT / args.phase / run_name
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "config.json").write_text(json.dumps({
+        "args": {k: str(v) for k, v in vars(args).items()}, "pipeline": desc,
+        "corpus_fingerprint": corpus_fingerprint(),
+        "questions_sha256": hashlib.sha256(args.questions.read_bytes()).hexdigest()[:12],
+        "git": git_commit(), "judge_model": args.judge_model,
+    }, indent=2, default=str))
+
+    docs = load_documents({s for q in questions for s in q["sources"]})
+    golds = {q["id"]: build_gold(q, docs) for q in questions}
+    retrieval_rows = eval_retrieval(pipeline, questions, golds)
+    with open(out / "retrieval.jsonl", "w") as f:
+        f.writelines(json.dumps(r) + "\n" for r in retrieval_rows)
+    summary = [f"# {args.phase} — {run_name}", "",
+               f"Index: `{desc['index_dir']}` ({desc['index_manifest']['n_chunks']:,} chunks, corpus "
+               f"`{desc['index_manifest']['corpus_fingerprint']}`) · questions: `{args.questions.name}` "
+               f"({len(questions)}) · git `{git_commit()}`", "",
+               retrieval_summary(retrieval_rows, top_k)]
+
+    if args.mode == "full":
+        judge_llm = make_llm(fake=args.fake_llm)
+        runs = []
+        for i in range(args.runs):
+            with ThreadPoolExecutor(args.workers) as pool:
+                run = list(pool.map(lambda q: answer_and_judge(pipeline, judge_llm, q, args.judge_model), questions))
+            runs.append(run)
+            with open(out / f"answers_run{i + 1}.jsonl", "w") as f:
+                f.writelines(json.dumps(a, ensure_ascii=False) + "\n" for a in run)
+            print(f"run {i + 1}/{args.runs} done")
+        summary += ["", generation_summary(runs, retrieval_rows, top_k)]
+
+    text = "\n".join(summary) + "\n"
+    (out / "summary.md").write_text(text)
+    print(text)
+    print(f"results: {out}")
+
+
+if __name__ == "__main__":
+    main()

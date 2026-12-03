@@ -1,0 +1,770 @@
+# Lab notes
+
+One section per phase: what we tried, the numbers, what it means for RAG design.
+
+---
+
+## Phase 0 — Data & setup
+
+### What we built
+- One downloader per source, each **resumable** and **polite** (1 request/s, honours
+  `Retry-After`). Raw files are stored untouched in `data/raw/`, with a provenance
+  manifest (URL, publisher, sha256, fetch time) for the PDFs.
+- `normalize.py` turns all of it into one format: `documents.jsonl`, one logical
+  document per line, with source-specific metadata kept.
+- `explore.py` prints corpus statistics. Run it again whenever the corpus changes.
+
+### Ingestion lessons (these happen in every real RAG project)
+1. **The "official" source is often the hardest to get.** ittf.com sits behind a
+   Cloudflare bot check, and the equipment database is a JavaScript-only app. The
+   ITTF *document server* had the same rulebooks as plain PDFs. Look for the
+   boring file server before writing a scraper.
+2. **Rate limits shape your design.** Wikipedia throttled us to ~1 request / 25 s,
+   which made a category-by-category crawl (hundreds of requests) impractical.
+   Switching to one PetScan call + batches of 50 cut it to ~55 requests.
+   The Reddit archive answers "slow down" with HTTP 422, an undocumented
+   status that the retry logic had to learn about.
+3. **Keep provenance from day one.** Every document knows its URL, edition, year and
+   whether it came from the official publisher or a mirror. Later this powers
+   citations, time filtering ("rules as of 2019") and trust weighting.
+4. **Keep structure, not just text.** Wikipedia is stored as wikitext, so section
+   headings survive as `## Heading` lines and infoboxes become metadata. PDFs keep
+   per-page offsets so an answer can cite "2025 Statutes, p. 61".
+
+### What the data looks like
+Snapshot from `explore.py` on 2026-11-30, complete download: 43,729 Reddit posts
+(2011 → 2026-11-30) and 307,325 comments (2022 → 2026-11-30).
+
+| Source | Docs | ~Tokens | Median doc | Largest doc |
+|---|---:|---:|---:|---:|
+| rulebook | 8 | 1.23M | 165k | 173k |
+| larc | 4 | 39k | 12.5k | 13k |
+| wikipedia | 2,183 | 0.99M | 247 | 16.5k |
+| reddit | 33,650 | 21.5M | 301 | 21.6k |
+| **total** | **35,845** | **23.8M** | | |
+
+- **Reddit is 90% of all tokens.** If retrieval treats every chunk equally, forum
+  opinion will crowd out the rulebook. Source-aware retrieval or routing (Phases 5
+  and 8) has to answer "what does the *rule* say" differently from "what do
+  *players* think".
+- **Comments are 2022+ only**, and that is also when the subreddit got busy: 2022–2026
+  hold ~27,400 of the 33,650 threads, and 26,378 threads have comments.
+- **The longest threads are 15–22k tokens** ("Where does Fan Zhendong rank all-time?",
+  204 comments). One thread can be bigger than an entire rubber list.
+
+What this tells us for later phases:
+- **Document sizes span three orders of magnitude**: a median Reddit post is ~100
+  tokens, a rulebook is ~170,000. One chunk size for everything will be wrong for
+  someone. This is the core question of Phase 3.
+- **The rulebooks are 8 docs but 36% of all tokens.** By volume they dominate, by
+  count they're invisible. Keep that in mind when sampling eval questions.
+- **Wikipedia is mostly results and biographies**: 311 event pages, ~560 player
+  pages (two infobox types, `sportsperson` and `table tennis player`, for the same
+  kind of page), 147 Paralympic events. 101 championship pages use a *badminton*
+  infobox template: wrong label, right content. Don't trust metadata blindly.
+- **Reddit flairs are useful but sparse**: Equipment 1,645, Discussion 1,626,
+  Education/Coaching 712, Buying Guide 712, and 2,167 threads with no flair.
+- **Recurring megathreads** ("Weekly Table Tennis Advice", 31 copies with identical
+  post text) look like duplicates now. Once comments arrive, each one becomes a huge
+  thread mixing dozens of unrelated questions.
+
+### Problems found (each one is a future lesson)
+| Problem | Why it matters for RAG | Phase that addresses it |
+|---|---|---|
+| **8 rulebook editions share 60–99% of their text** | A query about a rule returns the same passage from 8 years and fills the top-k with duplicates. Needs dedupe, version metadata, or "latest edition by default" filtering | 3 (chunking), 5 (metadata filtering) |
+| **Rubber-list tables lose their columns** in plain text extraction (the manufacturer disappears, e.g. "Dignics 05 — In" without "Butterfly") | Questions like "which Butterfly rubbers are approved?" cannot be answered from flattened text | 8 (tables / structured data) |
+| **The 2026 rubber list is only 2 pages**: it looks like the additions only, not the full list | Missing data that looks complete. Retrieval will confidently say a rubber "isn't listed" | Data fix; 7 (abstaining) |
+| **Line-based diff said 2020→2021 kept only 18% of text**; word shingles say 60% | A wrong metric from PDF line wrapping. Sanity-check every metric before trusting it | 2 (evaluation) |
+| **Stripping wikitext templates silently deleted meaning**: country flags (`{{flagicon|CHN}}`, `{{CHN}}`) vanished, so "Men's singles: Ma Long" lost "CHN" and "won all the gold medals" lost its subject. Fixed by rendering flag templates as country codes | Text that *looks* clean can still be missing facts. Read samples after every cleaning step | 0 (fixed) |
+| **Match brackets and result tables are templates too** (`16teambracket`, `teammatchbox`, `medalisttable`) and are still dropped | Scores and head-to-head results are not in the corpus at all, so "who beat whom in the 2015 final" may be unanswerable | 8 (structured data) |
+| **Off-topic Wikipedia pages** in the category tree (Pong, Forrest Gump, arenas) | Realistic distractors; retrieval must not be fooled by keyword overlap | 5 (retrieval, reranking) |
+| **Reddit threads before 2022 have no comments** in our copy (comments downloaded from 2022 only) | Uneven coverage: old threads are question-only, so retrieval may surface questions without answers | 3 / 5 |
+
+### Your exercises before Phase 1
+1. Open `data/processed/documents.jsonl` and read 5 random documents from each
+   source (`shuf -n 5`). Write down anything that looks wrong.
+2. Check the "Dignics 05 in LARC 2017A" oddity: is that plausible, or is the mirror
+   file mislabeled? You know the equipment history better than any parser.
+3. Write **10 questions you would ask this system**, with the correct answer and
+   which document contains it. Mix types: an exact rule lookup, "what changed
+   between years", an equipment legality check, a player fact, a "what does the
+   community think about X" opinion question, and one the corpus *cannot* answer.
+   This is the seed of the evaluation set in Phase 2.
+
+### Review of the exercises (2026-12-01)
+
+**Corpus snapshot drift.** The exercise review saw 35,075 docs / 22,410 threads with
+comments; the file on disk had 35,845 / 26,378. The review snapshot was most likely
+normalized while comments were still downloading: a thread with no body and no
+comments *yet* gets dropped. Lesson: **an eval score is only meaningful together
+with the exact corpus it ran on.** `check_gold.py` prints the corpus sha256 for
+this reason. Corpus `e0ca796ae73b` (35,843 docs) is the reference from now on.
+
+**Findings checked against the data:**
+
+| Finding | Verdict | Action |
+|---|---|---|
+| Rulebook `page_starts` usable for citations | Confirmed | — |
+| Glued words in 2018/2020 rulebooks (`ofinformation`) | **Not reproduced.** All 8 editions read "reproduction of information"; a dictionary scan found no glued words, only false positives (`offence`, `online`) | None needed. Re-check if a different extractor is used |
+| `find("2.4.6")` hits cross-references first | Confirmed, and important: rule numbers appear in the index, in cross-references and in the rule itself | Phase 3: structure-aware chunking on rule numbers |
+| LARC 2026-04 is additions only | Confirmed (2 pages vs 7–8 for full lists) | Kept as a known gap |
+| Wikipedia flags glued to names (`CHNWang Jianjun`) | Confirmed: **6,071** occurrences | Fixed (flags padded with spaces) → 24 left, all table cells glued together, e.g. `Men's teamSwaythling Cup` |
+| Empty parentheses (`Adam Hmam ()`) | Confirmed: **142** | Fixed → 0 |
+| Reddit pre-2022 threads have no comments | Confirmed (known download scope) | — |
+| LARC 2017A is mislabeled because Dignics 05 launched in 2019 | **Probably not.** The PDF's internal creation date is 2017-03-30, and the Oct 2016 list already has Butterfly `017 Dignics`. Most likely the names were authorised long before the retail launch | Keep the file. Lesson: *approval date ≠ release date*. Domain knowledge needs checking against the document too |
+
+**Gold-answer verification** (`uv run python -m rag_lab.eval.check_gold`):
+- 9/10 answers were found verbatim in their source documents.
+- **Q8's cities exist only in infobox metadata**, not in article text. Kept as-is:
+  it should fail the Phase 1 baseline, and fixing it (putting key metadata into
+  the chunk text) is a Phase 3 experiment.
+- **Q10 is answerable in part.** 50 threads from 2026 mention the 2026 Singapore Smash.
+  The finalists (Wang Chuqin vs Lin Yun-Ju) are in `reddit:1rhugmj`, but the
+  "Singapore Smash winners" thread is only an image. Re-labelled `partial`: the
+  correct behaviour is to name the finalists and say the winner isn't in the
+  sources. Lesson: **never label a question unanswerable without searching for it.**
+
+**Gaps in the v0 question set** (fill these in v1, aiming for 30–50 questions):
+- Nothing tests *what changed* between editions for a rule (e.g. a service or
+  equipment rule that was reworded), the main risk created by 8 near-identical rulebooks.
+- Nothing asks "is rubber X legal *today*", which should use the newest list or
+  admit it is incomplete (the 2026 list has additions only).
+- Q2 has no year; real users rarely give one. Decide the policy: default to the
+  latest edition and say so.
+- Q9 names the exact thread. Real users ask the underlying question instead.
+- Only one Reddit question, yet Reddit is 90% of the tokens.
+- No paraphrase or synonym questions (e.g. "toss" for "projects the ball", "pips out" for "In/Out").
+
+### Eval set v1 (2026-12-01): 30 questions, all verified on corpus `e0ca796ae73b`
+
+Built by `eval/build_v1.py` (v0 + q11–q30). `check_gold` passes 30/30 (q08 warns:
+metadata-only). New: an `absent` field, so an unanswerable question is *proven*
+unanswerable (q30 asserts "hardness" and "degree" never appear in the LARC files).
+A deliberately broken question confirmed the checker fails when it should.
+
+Corrections made while verifying q11–q30:
+- **q28 answer isn't unique.** Tim Boggan (`wikipedia:17046967`) is also an American
+  player who was in the 1971 delegation. Graded: Cowan OR Boggan.
+- **q29 is a false premise, not "unanswerable".** The corpus says Wang Chuqin won the
+  2026 Men's World Cup, beating Sora Matsushima in seven games (`reddit:1sd4ntd`).
+  Correct behaviour: correct the premise. "I don't know" is only partly right.
+- **q30 is a trap**: 67 Reddit docs discuss Tenergy 05 hardness. Quoting a forum
+  number as an ITTF fact = fail.
+- **q22 asks "why"** but the thread only says "common with cheap prebuilt paddles".
+  A detailed causal answer is ungrounded.
+- **q12**: the 2020 text reads "1st October 20211" (footnote marker glued to the year).
+- **q20** is general knowledge: a correct answer doesn't prove retrieval worked.
+  This is what the faithfulness metric is for.
+
+Side finding: `wikipedia:53897991` still contains "References External links …
+Category:…" text. Some heading format slips past `DROP_SECTIONS`. Fix before Phase 3.
+
+Mix by primary source: rulebook 8 · LARC 6 (incl. q30) · Wikipedia 7 · Reddit 9.
+Answerability: 27 answerable · 1 partial (q10) · 1 false premise (q29) · 1 unanswerable (q30).
+
+---
+
+## Phase 1 — Naive baseline
+
+### Executive summary (final, 2026-12-01)
+
+**What we built.** An end-to-end naive RAG pipeline, isolated in
+`src/rag_lab/phases/phase1_baseline/`:
+510-token windows with 64-token overlap, snapped to word boundaries (`snap_to_words`), with
+character and PDF page offsets → local `BAAI/bge-small-en-v1.5` embeddings over **71,222
+chunks** → exact numpy cosine search, top 5 → grounded generation with `gpt-4.1-mini`
+(temperature 0, `[S#]` citations). The evaluator is a calibrated `gpt-4.1` judge plus
+deterministic rules (`judge.apply_rules`). It agrees with the hand grades on **29/30**
+questions.
+
+**Baseline numbers** (eval v1, corpus `e0ca796ae73b`):
+
+| metric | value |
+|---|---|
+| evidence hit@5 (28 questions with locatable evidence) | **57%** (@1 25%, @20 64%) |
+| MRR@10 | **0.38** |
+| answer score (correct = 1, partial = 0.5) | **63%**: 16 correct, 6 partial, 8 wrong |
+| cost per full run (generation + judge) | ~$0.20 |
+
+| 28 questions with evidence | answer correct | not correct |
+|---|---|---|
+| evidence in top 5 (16) | **13** | 3 (generation: q02, q22, q28) |
+| evidence not in top 5 (12) | 3 (q13, q14, q15) | **9** (retrieval) |
+
+**Retrieval causes 9 of the 12 failures.** When the evidence is retrieved, 13 of 16 answers are
+correct. Phase 2 onwards therefore starts with retrieval.
+
+**Limitations → where they get fixed**
+
+| # | limitation | evidence | fix (phase) |
+|---|---|---|---|
+| 1 | Dense search loses exact names and model codes | q16 "Rasanter R47", q17 "Hexer Pips 44", q10 "Singapore Smash 2026", q09 thread title | Hybrid BM25 + dense (**Phase 2**) |
+| 2 | Cover-page hubs crowd the top 5 | 29 of 150 top-5 slots are rulebook/LARC `#c0` chunks; q01 evidence at rank 14 | Structure-aware chunking (**3**), reranking (**4**) |
+| 3 | LARC tables flattened into 64 coarse chunks | one product row is a needle in a 510-token chunk; q04 at rank 7 | Row-level table chunking (**3**) |
+| 4 | Reddit's question style drowns out the rulebook | q13, q14: top 20 is all Reddit; the rulebook never appears | Reranking / query rewriting (**4**), source routing (**5**) |
+| 5 | Edition/year confusion across near-duplicate rulebooks | q15 gets rule 2.4.7 from 2023 and 2020, not 2026; 10 rule/LARC questions show other editions in the top 5 | Metadata filtering / self-query (**5**) |
+| 6 | Source misattribution | q14, q15 say "Under the 2026 Statutes" while citing only Reddit; q30 presents Reddit hardness numbers as the LARC's. The headers already name the source, so the model ignores them | Attribution instruction in the prompt + attribution check in the judge (**5** / **7**) |
+
+**Lessons that carry over to every phase**
+- Check chunk length with the real tokenizer *after* chunking: 27 of 1,827 smoke chunks
+  would have been silently truncated.
+- Question *style* steers dense retrieval as much as topic (q13 was a wrong prediction).
+- An LLM judge can confuse "honest about the sources" with "correct"; gpt-4.1 did as well.
+  Use code for any check code can do, and calibrate the judge against hand grades before
+  trusting it. The stronger judge also caught 2 lenient hand grades of mine.
+- With 28 questions, one question is ±3.6 points. Compare phases question by question,
+  not only by the average.
+
+Detailed log below, in the order it happened.
+
+## Phase 1 log — Setup (2026-12-01)
+
+Pipeline: 510-token windows (64 overlap) → `bge-small-en-v1.5` local → exact cosine
+top-5 → `gpt-4.1-mini` (temperature 0) with a generic grounded prompt; judged by
+`gpt-4.1-mini`. Code: `src/rag_lab/phases/phase1_baseline/`.
+
+### Decisions and why
+- **510 tokens, not 512**: bge's 512-token limit includes `[CLS]` and `[SEP]`.
+- **Exact numpy search, no vector DB**: ~72k × 384 takes milliseconds. An ANN index
+  would add its own misses to the baseline (Phase 6 measures them against this).
+- **gpt-4.1-mini generates and judges**, 1 run while iterating: temperature 0, roughly
+  $0.05 per run (pricing checked 2026-12-01). Known risk: a model grading its own output
+  tends to be lenient with it (self-preference). Mitigation: hand-grade run 1 against the
+  judge to measure agreement; switch to a stronger judge (`--judge-model gpt-4.1`) if it
+  disagrees often, and use `--runs 3` before adopting any technique on a close margin.
+- **Generic prompt**: no false-premise or version instructions, although the eval
+  tests both. Tuning the baseline to its own test set would make it meaningless.
+
+### Found during the smoke test
+- **Token windows cut words in half, and that pushed chunks over the model limit.**
+  A window starting at WordPiece `##ly` ("previous|ly") gave chunk text "ly …",
+  which re-tokenizes to `l` + `##y`: more tokens than the window. 27 of 1,827
+  smoke chunks went over 512 and would have been **silently truncated** by the
+  embedder. Fix: snap windows to word boundaries (`snap_to_words`). Now 0. Lesson:
+  check the input limit *with the real tokenizer*, after chunking.
+- **The rulebook cover page (`rulebook:2026#c0`) is the top hit for q01.** Generic
+  "ITTF Handbook" text sits near every ITTF question in embedding space. Watch for
+  this in the full run.
+- Smoke-index retrieval numbers are **not** meaningful (gold docs are 8% of a
+  326-doc sample vs <0.1% of the real corpus). The plumbing works end to end.
+
+## Phase 1 log — Retrieval baseline (full index, 2026-12-01)
+
+Index: 71,222 chunks (Reddit 65,208 · Wikipedia 3,648 · rulebooks 2,302 · LARC 64),
+mean 360 tokens, 0 over the model limit, built in 12.3 min (embedding 11.6 min).
+Run: `results/phase1_baseline/baseline-retrieval/`. 28 questions with locatable
+evidence (q08 metadata-only and q30 trap excluded).
+
+| | @1 | @3 | @5 | @10 | @20 |
+|---|---|---|---|---|---|
+| evidence hit | 25% | 46% | **57%** | 61% | 64% |
+| doc hit | 31% | 59% | 69% | 76% | 79% |
+
+MRR@10 0.38 · Reddit share of top-5 45%. **Ceiling for Phase 1 generation: at most
+57% of questions can be answered from retrieved evidence at k=5.** Going from k=5 to
+k=20 adds only 7 points, so the misses are *ranking* failures, not near-misses.
+
+### What works
+- player_fact, tournament_history: 5/5 at rank 1 (one Wikipedia article answers them).
+- community_advice / community_fact: 6/6 in the top 5 (questions sound like Reddit posts).
+
+### Failure modes (each one is a later phase's hypothesis)
+1. **Cover-page hubs.** 29 of 150 top-5 slots are `#c0` chunks of rulebooks/LARCs
+   (generic "ITTF Handbook … Statutes 2026" text). They outrank the actual rule in
+   q01 (evidence at rank 14), q04 (7), q11, q12, q16. → Phase 3 (structure-aware
+   chunking: drop/merge front matter, chunk by rule number) and Phase 4 (reranking).
+2. **Wrong edition.** 10 of the rule/LARC questions have other editions' chunks in
+   the top 5; q15 gets rule 2.4.7 from 2023 and 2020 but not 2026. Editions are
+   near-duplicates, and the edition name is barely in the chunk text. → metadata
+   filtering on `edition` / self-query (Phase 5).
+3. **Exact names lost by dense search.** q17 "Hexer Pips 44", q16 "Rasanter R47",
+   q09 thread title "Thanks TT community", q10 "Singapore Smash 2026" (gets 2022 and
+   other 2026 events). Embeddings capture "about rubbers", not the specific string.
+   → BM25 + hybrid (Phase 2) is the direct test.
+4. **Reddit crowds out the authority.** q13 (paraphrase) and q14 return only Reddit
+   threads asking the same question; the rulebook never appears in the top 20.
+   Questions phrased like a forum post match forum posts. → reranking (Phase 4),
+   source-aware routing (Phase 5).
+5. **LARC is 64 chunks for thousands of table rows.** One product row is a needle in
+   a 510-token chunk of other rows, so the embedding of the chunk says nothing about
+   the row. → row-level chunking for tables (Phase 3).
+
+### Predictions vs result
+- q08 excluded (metadata only), as predicted. q11/q12 version_diff fail, as predicted
+  (0% even @20). LARC codes hard: yes (q16, q17 miss; q04 at rank 7). Reddit crowding:
+  yes (45% of top-5).
+- **Wrong: "q13 succeeds".** The paraphrase matched Reddit threads asking the same
+  thing, not the rule text. I underestimated how much question *style* drives dense
+  retrieval.
+
+## Phase 1 log — Full eval, run 1 (gpt-4.1-mini generates and judges, 2026-12-01)
+
+Run: `results/phase1_baseline/baseline-full-r1/`. Cost $0.068, generation p50 1.5 s.
+
+**The judge's score is 93%. Hand-graded, it is about 67%. The judge is not usable as is.**
+
+### The judge failure
+The rubric for answerable questions says "wrong … including saying the sources don't
+contain it". gpt-4.1-mini graded 7 such abstentions (q01, q04, q09, q11, q12, q16, q17)
+as **correct**, and q10/q29 (plain "not in the sources", which the notes score
+as partial) also as correct. Its explanations show the mechanism: it judges whether the
+answer is *true to the sources* (faithfulness) and reports that as correctness, even
+when it quotes the gold answer in the same sentence (q01). 9 of 30 grades disagree
+with the hand grade, all of them lenient. Lesson: **a judge that can't separate
+"honest" from "right" makes a refusal-heavy system look excellent.**
+
+### Hand grades (first pass; q02 and q22 revised later, see Judge calibration)
+| | correct | partial | wrong |
+|---|---|---|---|
+| judge | 27 | 2 | 1 |
+| hand | 18 | 4 (q08, q10, q28, q29) | 8 (7 abstentions + q30) |
+
+Answer score: judge 93%, hand **67%**.
+
+Corrected retrieval-vs-generation table (28 questions with evidence):
+| | correct | not correct |
+|---|---|---|
+| evidence in top-5 (16) | 15 | 1 (q28, multi-doc, partial) |
+| evidence not in top-5 (12) | 3 (q13, q14, q15) | 9 (retrieval problem) |
+
+### What the generator did well and badly
+- **Abstains instead of guessing.** On 9 of the 12 retrieval misses it said the sources
+  didn't contain the answer, and invented nothing. For a baseline that's good behavior:
+  failures are visible, not hidden.
+- **Answers from evidence it has.** When the evidence was retrieved: 15/16 correct.
+- **Misattributes the source (new failure mode).** q14 and q15 say "Under the 2026 ITTF
+  Statutes …" but cite only Reddit threads. The facts are right, so correctness passes,
+  but the answer claims an authority it never saw. q30 is the same failure, but with a wrong answer:
+  hardness "36 degrees" from Reddit presented as "the ITTF LARC PDFs give". The generic
+  prompt never asks the model to check that a source *is* the source the question
+  names. The judge caught q30 but not q14/q15.
+- **Traps:** q30 failed (misattribution above). q10 and q29: partial; the finalists and
+  the real winner (Wang Chuqin) were never retrieved, so partial was the best possible.
+  Neither invented a winner or a score.
+
+### Decisions
+- Do not trust the gpt-4.1-mini judge's correctness grades. Next step: deterministic
+  pre-check (answerable + abstention → wrong, no LLM) and/or a stronger judge, then
+  measure agreement with the hand grades before using the judge to compare phases.
+  → Done; **decision: `gpt-4.1` + rules is the default judge** (see Judge calibration).
+- ~~Phase 1 baseline numbers: hand-graded answer score 67%~~ → revised to **63%**, see judge calibration below.
+
+## Phase 1 log — Judge calibration (2026-12-01)
+
+Two fixes, measured against the hand grades in
+`results/phase1_baseline/baseline-full-r1/hand_grades.jsonl`:
+1. **Deterministic rule** (`judge.apply_rules`): if the first sentence of an answer to an
+   *answerable* question says the sources lack the answer, correctness = wrong. No
+   LLM involved. On run 1 it fires on exactly the 7 hand-identified abstentions, with no
+   false positives (q08's "Paris [S3]. The 1948 venue is not stated" is left alone,
+   because only the first sentence is checked). 15 unit tests.
+2. **Re-judge with gpt-4.1** (`rag_lab.eval.rejudge`, $0.18): same answers, new grader.
+
+| judge | score | agrees with hand | lenient on | strict on |
+|---|---|---|---|---|
+| gpt-4.1-mini | 93% | 19/30 | 11 questions | – |
+| gpt-4.1-mini + rule | 70% | 26/30 | q02, q10, q22, q29 | – |
+| gpt-4.1 | 85% | 22/30 | the 7 abstentions | q27 |
+| **gpt-4.1 + rule** | **62%** | **29/30** | – | q27 |
+| hand (revised) | 63% | | | |
+
+### What this taught us
+- **gpt-4.1 alone made the same abstention mistake as gpt-4.1-mini** (all 7). It's
+  not a small-model problem: both judges read "honest about the sources" as "correct",
+  even with a rubric that says otherwise. The rule fixes it for both. Prefer code over a
+  prompt for any check that code can do.
+- **The rule doesn't fix the rest of gpt-4.1-mini's leniency.** It still passes
+  q10/q29 (rubric says partial for a plain "not found") and q02/q22 (missing key fact,
+  invented cause). These need judgment, and that's where the bigger model is better.
+- **The stronger judge corrected *my* hand grades.** gpt-4.1 flagged q02 (omits "not
+  hidden from the receiver") and q22 (invents a cause the notes say is ungrounded). It
+  was right on both. I revised them to partial. It was wrong on q27 ("first New
+  Zealander" is implied by "first from Oceania"). Hand grades are a reference, not
+  ground truth: disagreements are worth reading in both directions.
+- **Neither judge catches misattribution.** q14/q15 say "Under the 2026 Statutes" while
+  citing only Reddit; both judges grade faithful/accurate, because the *facts* are in the
+  sources. Only q30 (wrong fact + wrong attribution) is caught. If source attribution
+  matters (it will in Phase 5), it needs its own check.
+
+### Revised Phase 1 baseline
+- Retrieval: evidence@5 **57%**, MRR@10 0.38.
+- Answers (hand, matches gpt-4.1 + rule): **63%** (16 correct, 6 partial, 8 wrong).
+- Retrieval vs generation (28 questions with evidence):
+
+  | | correct | not correct |
+  |---|---|---|
+  | evidence in top-5 (16) | 13 | 3 (q02, q22, q28: generation) |
+  | evidence not in top-5 (12) | 3 (q13, q14, q15) | 9 (retrieval) |
+
+  Retrieval accounts for 9 of the 12 failures. The 3 generation failures are an omitted
+  fact (q02), an invented cause (q22) and an incomplete multi-document answer (q28).
+
+---
+
+## Phase 2 — Hybrid search: BM25 + dense (retrieval experiments, 2026-12-01)
+
+Code: `src/rag_lab/phases/phase2_hybrid/`. It uses the same chunks and vectors as Phase 1;
+only retrieval changes. The BM25 index is a scipy sparse matrix of precomputed
+per-(chunk, term) weights. A query is a column sum: 144k terms, 8.5M non-zeros, built in
+**7 s** (dense: 12 min). Check: phase2 with `retrieval=dense` reproduces Phase 1's top 20
+exactly for all 30 questions. Comparison: `results/phase2_hybrid/compare_A-D.md`.
+
+| run | hit@1 | hit@5 | hit@20 | MRR@10 | better / worse rank | entered / left top-5 |
+|---|---|---|---|---|---|---|
+| Phase 1 dense | 25% | 57% | 64% | 0.38 | – | – |
+| A1 BM25, simple | 43% | 54% | 75% | 0.49 | 11 / 5 | 2 / 3 |
+| A2 BM25, codes | 43% | 50% | 75% | 0.48 | 11 / 5 | 1 / 3 |
+| **C1 RRF, simple** | **46%** | **64%** | 71% | **0.53** | **12 / 1** | **2 / 0** |
+| C2 RRF, codes | 43% | 61% | 75% | 0.50 | 12 / 2 | 2 / 1 |
+| D weighted 0.3 / 0.5 / 0.7 (codes) | 46 / 43 / 46% | 57 / 57 / 61% | 75 / 79 / 71% | 0.51 / 0.49 / 0.50 | 11-12 / 2-3 | 1 / 0-1 |
+
+**Decision: RRF + simple analyzer is the Phase 2 default.** Evidence in the top 5 rises from 16
+to 18 questions, and MRR@10 from 0.38 to 0.53: the first evidence chunk moves up for 12
+questions and down for 1, a two-sided sign test p = 0.003. Nothing leaves the top 5. The
++7 points of hit@5 is only 2 questions; the per-question wins are the stronger signal.
+
+### BM25 alone is a different retriever, not a worse one
+Same hit@5 as dense (54% vs 57%), but different questions: it fixes q04, q17 (rank 3) and
+q14/q16/q11 (into the top 10), and it breaks q02, q18 and q23. Two retrievers with similar
+averages and different failures are exactly the case fusion helps.
+
+### RRF rewards agreement, and that cuts both ways
+- **q01: dense rank 14, BM25 rank 21, RRF rank 2.** Neither found it, but both ranked it
+  moderately. RRF scores that higher than a chunk only one retriever ranks first.
+- **q16 / q17 / q14: BM25 rank 3–10, dense not in its top 50, RRF rank 15–22.** A chunk
+  in one list gets at most 1/(60+r). q17's evidence at BM25 rank 3 scores 1/63 = 0.016;
+  any chunk at rank 20 in *both* lists scores 2/80 = 0.025. **The exact-name questions
+  Phase 2 was meant to fix are found, then fused away.** The hypothesis holds for BM25 and
+  fails for RRF at k = 5. They're all in the top 50 candidates now, which is what a
+  reranker needs (Phase 4).
+
+### The codes analyzer lost, for a reason worth remembering
+I meant it to keep codes like "03-066" whole. It also kept every *hyphenated word* whole:
+"pips-out" in q17 became one very rare term (weight 13.3, the highest in the query).
+It matched Reddit posts that write "pips-out", not the LARC row that says "Out", so q17
+dropped from rank 3 to 9. Splitting tokens also adds more terms per chunk, which lowers
+scores through length normalisation. That is the likely cause of q23 falling out
+of the top 20 (not verified). Lesson: an analyzer is part of the model. Every token rule
+changes idf and document length for the *whole* corpus, not just the cases it was written
+for. Test analyzers on the eval set, not on the examples that motivated them.
+
+### Weighted fusion: no gain over RRF, and less stable
+No weight beats RRF on hit@5. The best weight differs by metric (0.5 for hit@20,
+0.7 for hit@5), and q23 swings from rank 5 to >20 across weights. Min-max scaling
+depends on the worst candidate in each list. On 28 questions, the weight is a
+tuning knob we'd be fitting to the test set. RRF has no weight to tune, so it is
+the better default.
+
+### Hypotheses vs result
+| hypothesis | result |
+|---|---|
+| exact names improve (q16, q17, q09, q10, q04) | **partly.** BM25 finds q04, q16, q17; RRF keeps only q04 in the top 5. q09, q10 unchanged: the thread title and "Singapore Smash 2026" never rank |
+| q01 may improve ("16cm") | **yes, via RRF agreement**, not through "16cm" (the query never contains it) |
+| q13 unchanged | yes: no shared words with the rule |
+| edition confusion stays (q11, q12, q15) | yes in the top 5; BM25 alone moves q11 to rank 7, because "2020" and "2026" are words BM25 can match |
+| cover pages get worse | **no for BM25** (cover chunks hold 20 of 150 top-5 slots vs 29 for dense). **RRF: 31 of 150, unchanged.** Covers rank moderately in both lists, the same agreement effect that rescued q01. Still a Phase 3/4 problem |
+
+### Still failing at any setting
+q09, q10, q12, q13, q15, q29: 6 of 28. These need different chunks (q12, q15:
+editions), a different query (q13: paraphrase), or evidence the index can't reach (q10:
+image thread). They belong to later phases.
+
+## Phase 2 log — Full eval of RRF + simple (gpt-4.1-mini generates, gpt-4.1 + rules judges, 2026-12-02)
+
+Run: `results/phase2_hybrid/C1-rrf-simple-full/` (cost $0.23). Hand grades are in
+`hand_grades.jsonl` beside it. They use the same standard as Phase 1: an answer is
+correct if it answers what the *question* asks, even if it leaves out extra details the
+gold answer has.
+
+| | Phase 1 (dense) | Phase 2 (RRF + simple) |
+|---|---|---|
+| answer score, hand grades | 63% (16 correct / 6 partial / 8 wrong) | **73%** (20 / 4 / 6) |
+| answer score, gpt-4.1 judge | 62% (re-judged) | 68% |
+| judge agreement with hand grades | 29/30 | **25/30** |
+| correct when evidence is in the top 5 | 13/16 | 16/18 |
+| failures caused by retrieval | 9/12 | 7/9 |
+
+**Per question (hand grades): 4 better, 0 worse.** The gains:
+- **q01 and q04: evidence entered the top 5, and the answers went from abstaining to
+  correct.** This is the retrieval gain turning straight into answer gains.
+- **q02: evidence was already in the top 5, and the answer is now complete** (it adds
+  "not hidden from the receiver"). Better context helped generation too.
+- **q08: Wembley was found** (q08 has no locatable evidence span, so the retrieval metrics
+  don't count it).
+- q28 is unchanged (partial: Cowan only). The judge called it correct.
+
+### 2×2 (hand grades, 28 questions with evidence)
+| | correct | not correct |
+|---|---|---|
+| evidence in top 5 | 16 | 2: q22 (incomplete), q28 (missed Ogimura) |
+| evidence not in top 5 | 3: q13, q14, q15 (found below rank 5 or answered from other chunks) | 7: q09, q10, q11, q12, q16, q17, q29 |
+
+Retrieval is still the bottleneck: 7 of 9 failures. Abstentions ("the sources don't
+contain it") fell from 9 answers to 6, because q01, q04 and q17 now get an answer. q17 no longer
+abstains, but it is still wrong: it answers a general "what are pips" question from Reddit
+chunks, because its LARC evidence is at rank 15. Off-topic answers are harder to notice than abstentions. q30 (unanswerable) still credits a
+Reddit hardness number to "the LARC PDFs". That is a generation problem, limitation 6,
+for Phase 7.
+
+### The judge got worse on this run: 25/30
+- **Too strict on 3 answers (q01, q04, q05).** It marks an answer partial when it leaves
+  out a detail from the gold answer that the question never asked for (e.g. "without
+  imparting spin" when the question is "how high", or the colours and OX for "code and
+  pimple type"). On Phase 1, q05 had the same omission and passed. The judge's
+  explanation even made up the code, so this is noise, not a consistent rule.
+- **Too lenient on q28.** It graded "correct" while its own explanation says the
+  Japanese player is missing.
+- Phase 1 had 29/30 mostly because more of its answers abstained, and abstentions are
+  easy to grade. Better answers are harder to judge. **Lesson: re-check judge agreement
+  on every phase, not only once.** Fix before Phase 3: tell the judge to score only what
+  the question asks, or trim gold answers to that. Then re-judge both runs.
+
+### Verdict
+**Hybrid RRF is adopted.** Retrieval improved (+7 hit@5 points, MRR 0.38 → 0.53, 12/1
+rank wins) and answers improved (+10 points on hand grades: 4 questions better, none worse).
+A caveat on the numbers: 1 run, 30 questions, and only 4 questions moved. The direction
+is clear; the exact size isn't.
+
+## Phase 2 log — Judge v2: both phases on the same rubric (2026-12-02)
+
+**Change** (`eval/judge.py`, `JUDGE_PROMPT_VERSION = "v2"`). Correctness is now scoped to
+the question. The judge first lists what the question asks for, then checks each item
+against the gold answer. Gold details the question didn't ask for don't count against
+the answer. The grade must also match the explanation: if a requested item is missing,
+the answer can't be "correct". Every grade now records its prompt version, and
+`rejudge.py --tag` (default: the prompt version) keeps re-judges from overwriting each
+other. The old Phase 1 re-judge was renamed `rejudge_gpt-4.1_v1_run1.*`.
+
+**Re-judged both saved runs with gpt-4.1** ($0.41; same answers, new grader):
+
+| | Phase 1 (dense) | Phase 2 (RRF + simple) | change |
+|---|---|---|---|
+| hand grades | 63% | 73% | +10 |
+| judge v1 + rules | 62% (29/30 agree) | 68% (25/30) | +7 |
+| **judge v2 + rules** | **62% (29/30)** | **72% (29/30)** | **+10** |
+
+- **v2 fixed all four Phase 2 disagreements.** q01, q04 and q05 are now correct, and q28 is
+  partial. It changed nothing on Phase 1, where it still agrees on 29/30.
+- **The one disagreement left is q27, the same answer in both phases.** The judge wants
+  "first New Zealander" as well as "first from Oceania". I kept my grade of correct: the
+  question asks about Oceania history. It is a borderline call, and it affects both phases
+  equally, so it doesn't change the difference.
+- **The judge now matches the hand grades:** Phase 2 adds 10 points (62% → 72%), the
+  same as the hand grades. The answer-level gain from hybrid retrieval holds whether a
+  person or the judge grades it.
+- **Caveat: v2 was written after seeing these 60 answers.** 29/30 on them is partly fitted
+  to them. The real test of v2 is the next phase's run: hand-grade the answers whose grade
+  changes and check agreement before trusting the number.
+
+## Phase 3 — Structure-aware chunking (plan, 2026-12-02, written before any code)
+
+### What the data looks like
+- **Rulebooks** (8 editions, 200–270 pages). Section titles survived extraction as ALL-CAPS
+  lines (139 in 2018, 310 in 2026). **Rule numbers mostly did not:** 2018 has almost
+  none, and 2026 puts "2.6" on its own line above "THE SERVICE". So we split on titles,
+  not on numbers. The front matter has the cover, the edition history and the contents
+  list; the back has an index. The contents list and the index mention every topic and
+  state no rule: these are the hubs.
+- **LARC, two formats.** 2016B–2018B: supplier blocks like "03) ANDRO", then rows like
+  "041 Rasanter R47 In" (841–995 rows per edition; a few rows wrap). The brand appears once
+  per block, and a 510-token window holds ~50 rows, so most rows sit in a chunk with no
+  brand and no edition. 2026-04: one table cell per line, 8 fields per row, one row per colour.
+- **Wikipedia:** 7 articles with a References / External links / See also tail, 10 with
+  "Category:" lines, ~8k characters in all. This is hygiene, not a metric mover.
+- **Reddit:** 86% of the text and 65k of the 71k chunks. 82% of its characters are in
+  threads over 2,000 characters, so most chunks break mid-comment. Only a thread's
+  first chunk contains its title.
+- **Biggest finding: no context is indexed.** Embeddings and BM25 see only the raw window.
+  Source and title are added only in the generator's prompt. A rule chunk never contains
+  "2026" or "ITTF Statutes"; a LARC row never contains "Andro" or "2018B".
+
+### Design
+1. **A chunk is still a character span of the unchanged document.** Cleanup skips ranges;
+   it never rewrites text. Gold evidence spans stay valid, so retrieval metrics stay
+   comparable across phases.
+2. **Context goes in a separate header** (`ITTF Statutes 2026 › The Laws of Table Tennis ›
+   THE RACKET`). The header is prepended to the text that is embedded, indexed by BM25 and
+   shown to the generator. This is the "contextual chunk headers" technique.
+3. **Retrieval is frozen at Phase 2's RRF + simple analyzer.** Only the chunks change.
+4. **Embeddings are cached by the hash of the embedded text**, so only changed chunks are
+   re-embedded.
+
+Chunkers:
+- **Rulebooks:** split at ALL-CAPS title lines (joining titles that wrap). The header holds
+  the chapter (from the contents list) and the section title. Long sections are split
+  again at paragraph breaks, under ~400 tokens each, keeping the header. Tiny sections
+  merge into their neighbour. The contents list and the index are dropped. The opening
+  page is kept as one chunk. *Correction found while checking the gold spans:* q03's
+  evidence ("227 member Associations") is on that opening page, so it is content, not
+  only a hub.
+- **LARC:** chunks are built from rows. Old format: header `LARC 2018B (validity) › Andro
+  (supplier 03)`, with withdrawn coverings marked as such. 2026: rows are rebuilt from one
+  cell per line, and colour variants are merged. The preamble (validity, legend) is
+  kept as a chunk; q18's evidence is in it. **Two variants are tested:** one row per chunk
+  against one supplier block per chunk.
+- **Reddit:** title, date and flair go in a header. Whole comments are packed into chunks
+  of up to ~400 tokens; a comment is split only if it is longer than that by itself.
+- **Wikipedia:** the tail sections are cut and the title becomes the header.
+
+### Experiments (retrieval only, free; reference E0)
+| run | change | isolates |
+|---|---|---|
+| E0 | Phase 2 RRF + simple (64% hit@5, MRR 0.53, answer score 72% with judge v2) | reference |
+| E1 | same windows + headers | value of headers alone |
+| E2a | E1 + rulebook sections + LARC **rows** | structure, on top of headers |
+| E2b | E1 + rulebook sections + LARC **supplier blocks** | LARC granularity |
+| E3 | best E2 + Reddit comment chunks + Wikipedia cleanup | whether Reddit/Wikipedia changes are worth a 12-min re-embed |
+
+The winner gets one full eval (~$0.25, judge v2), with a hand check of every answer whose
+grade changes. **Guard against a trap:** smaller chunks can raise hit@5 by giving the
+generator less context. Every run also reports the tokens in the top 5 and the number of
+front-page chunks in the top 5. A hit@5 gain that comes only from shrinking context
+doesn't count.
+
+### Hypotheses (checked after the runs)
+| question(s) | Phase 2 rank | prediction | confidence |
+|---|---|---|---|
+| q16, q17 (LARC 2018B rows) | >20, 15 | into the top 5: brand, edition and product share one chunk, so BM25 matches it exactly and RRF can't fuse it away | high |
+| q14, q15 (2026 racket rules) | 18, >20 | top 10, probably top 5: the header breaks the tie between 8 near-identical editions | medium |
+| front-page hubs | 31/150 slots | under 5: contents and index are gone, and every chunk now says "ITTF Statutes 2026" | high |
+| q01, q04, q05 | 2, 4, 1 | stay in the top 5 | medium |
+| q13 (paraphrase) | >20 | small gain at most; query rewriting (Phase 4) | low |
+| q11, q12 (edition diffs) | >20 | each half gets easier to find, but two editions in the top 5 is routing (Phase 5) | low |
+| q09, q10, q29 (Reddit) | >20 | no change | — |
+| q22, q28 | top 5 | no change (generation failures) | — |
+
+**Overall:** hit@5 64% → 71–75%, MRR > 0.60, mostly from E1/E2. Reddit (E3) adds close to
+nothing on this eval set. If E3 doesn't move the numbers, keep it only if the
+generator reads less context for the same evidence.
+**Risks:** headers repeat "ITTF/Statutes/2026" across thousands of chunks and lower their
+idf (intended). Some sections may lack a clean ALL-CAPS title, so the section splits are
+reviewed by eye before any experiment runs.
+
+## Phase 3 log — Build and split review (2026-12-02)
+
+Code: `src/rag_lab/phases/phase3_chunking/` (105 tests pass). Split reports for review:
+`results/phase3_chunking/split_report_*.md`
+(`uv run python -m rag_lab.phases.phase3_chunking.index --report <doc_id>`).
+
+**Found by reading the first rulebook report** (each became a fix and a test):
+1. Notes on the contents page were read as chapter names. A chapter entry is now a line
+   followed by a page number.
+2. Wrapped titles put one word per line ("4" / "REGULATIONS" / "FOR" / "WORLD," ...), and
+   "FOR" failed the 4-letter minimum. Continuation lines now need just one letter, and a
+   title may wrap over up to 8 lines.
+3. Glossary terms in the definitions ("WADA", "WTTC", "ITTF.") became section titles. An
+   unnumbered one-word title now needs ≥ 7 letters.
+4. A section title inside the Constitution matched a later chapter name. Chapters must
+   now come in contents order (next two only), and a numbered title must carry a whole
+   number ("9", not "1.69").
+5. Greedy packing left 19–40-token tails (399 + 19). Packing is now balanced: same number
+   of pieces, even sizes.
+6. A merged tiny section lost its title ("2.12 A MATCH" disappeared into 2.13). The header
+   now keeps both.
+
+**LARC report fixes:** wrapped rows ("046 Hexer Powergrip" / "SFX In") had become a fake
+"SFX" row, and wrapped supplier names ("118) DER-" / "MATERIALSPEZIALIST") were lost.
+Rows with no code (older rubbers) are valid rows. 23–35 rows per edition have no pimple
+type in the PDF text itself (e.g. Double Fish FS232); they are kept with "pimple type not given".
+
+**2026 rulebook after fixes:** 565 chunks (Phase 1: 330 windows). 315 sections after 29
+merges. Median 278 tokens; 33 chunks under 50 tokens (short rules like 2.7 THE RETURN, which
+stand alone on purpose). 98.2% of non-space characters covered: the contents list
+(972 chars) and the index (11,164 chars) are dropped. Max embedded length is 429 tokens,
+so nothing gets truncated by the embedder.
+
+## Phase 3 log — Retrieval experiments E0–E3 (2026-12-02)
+
+All runs: retrieval only (free), 28 questions with locatable evidence, Phase 2 retrieval frozen.
+Full table: `results/phase3_chunking/compare_E0-E3.md`.
+
+| run | chunks | hit@1 | hit@5 | hit@20 | MRR@10 | recall@5 | tokens in top 5 | front-page slots | Reddit share@5 |
+|---|---|---|---|---|---|---|---|---|---|
+| E0 Phase 2 (no headers, windows) | 71,222 | 46% | 64% | 71% | 0.53 | 62% | 2,028 | 31 | 44% |
+| E1 windows + headers | 74,412 | 43% | 71% | 86% | 0.51 | 67% | 2,111 | 23 | 32% |
+| **E2a sections + LARC rows** | 80,341 | **61%** | **79%** | 86% | **0.67** | **76%** | 1,493 | 9 | 29% |
+| E2b sections + LARC suppliers | 76,214 | 54% | 75% | 86% | 0.61 | 73% | 1,657 | 9 | 32% |
+| E3a E2a + Wikipedia clean | 81,164 | 57% | 75% | 86% | 0.65 | 75% | 1,365 | 9 | 29% |
+| E3 E2a + Wikipedia clean + Reddit comments | 93,044 | 61% | 71% | 86% | 0.67 | 71% | 1,142 | 9 | 29% |
+
+E0 reproduces Phase 2's C1 exactly (64% / 0.53), so the harness changes moved nothing.
+Embedding time: E2a 13 min (first build), E2b/E1/E3a ~1 min (cache), E3 10 min (all Reddit re-embedded).
+
+### Decision: E2a (rulebook sections + LARC rows + headers) is the Phase 3 chunker
+- **hit@5 64% → 79%, MRR 0.53 → 0.67, hit@1 46% → 61%**, and the generator reads 26% *fewer*
+  tokens (2,028 → 1,493). The trap check passes: the gain is not from shrinking context.
+  Evidence recall@5 (62% → 76%) moves with hit@5, so no question "hits" by luck on one fragment.
+- 4 questions entered the top 5, none left. Better rank on 10 questions, worse on 3.
+
+### Hypotheses, checked
+| question(s) | predicted | E2a | verdict |
+|---|---|---|---|
+| q16, q17 (LARC 2018B) | into top 5 | >20 → **1**, 15 → **1** | ✓ (better than predicted) |
+| q14, q15 (2026 racket) | top 10, probably top 5 | 18 → **4**, >20 → **1** | ✓ |
+| front-page hubs | under 5 of 150 slots | 31 → **9** | ✗ on the number, ✓ on the cause: the 9 left are q03 (1, evidence *is* the front page), q18 (4, LARC preambles hold its evidence) and q11/q12 (4, they ask about editions). No hub crowding left. |
+| q01, q04, q05 | stay in top 5 | 1, 1, 1 (q04 4 → 1) | ✓ |
+| q13 (paraphrase) | small gain at most | >20 | ✓ → Phase 4 |
+| q11, q12 (edition diffs) | each half easier, both in top 5 = routing | >20 → 6 and 8; recall@20 0% → 100% | ✓ → Phase 5 |
+| q09, q10, q29 | no change | >20 | ✓ |
+| q22, q28 | no change | q22 1 → 4, q28 4 | ~ (see headers below) |
+| overall | hit@5 71–75%, MRR > 0.60 | 79%, 0.67 | ✓, above the range |
+
+### What each experiment taught
+- **Headers alone (E1) are not a win.** hit@5 rose (64 → 71%) but MRR fell (0.53 → 0.51), and
+  q01/q02 left the top 5 (2 → 10, 1 → 12). A window's header can only name the book ("ITTF
+  Statutes 2023"), so every rulebook window gets the same boost from "ITTF … rules"
+  questions and eight editions tie. **A header helps only when it says something specific
+  about its chunk:** section title, supplier, row. Headers + structure (E2a) is where the gain is.
+- **LARC rows beat supplier blocks** (E2b): q17 1 → 12 and q16 1 → 4. A supplier block holds
+  dozens of products, so one product name is a small part of its text (BM25 length
+  normalisation, a diluted embedding). Row-level is the right granularity for a lookup table.
+- **Reddit headers cost 3 community questions a few places** (q19 1 → 5, q22 1 → 4, q23 1 → 2, all
+  still in the top 5). The thread title makes every on-topic thread match the query, so the
+  thread with the answer has more company. Watch this at the answer level.
+- **Wikipedia cleanup (E3a) and Reddit comment chunks (E3) are rejected.** E3a cut tokens
+  (1,493 → 1,365) but lost q28's Ogimura evidence (recall@5 33% → 0%): smaller Wikipedia
+  chunks let 5 chunks of one article fill the top 5. E3 cut tokens further (1,142) but
+  q21 fell 1 → 17. Its two evidence phrases ("…skachkov carbon is a good clone", "Around $50")
+  are in two comments that windows kept together and comment packing split apart. Less
+  context, *different* evidence: fails the rule set before the runs. Comment structure
+  may come back with parent/child retrieval (small chunk for matching, its neighbours for
+  reading), which is a later-phase idea, not a chunker.
+
+### Next
+One full eval of E2a (~$0.25, gpt-4.1-mini + judge v2), then a hand check of every answer whose
+grade changes from Phase 2's C1 (72%). Watch q19/q22/q23 (Reddit headers) and q11/q12
+(evidence now at ranks 6–8: just outside what the generator sees).
+
+## Phase 3 log — Full eval of E2a (2026-12-02)
+
+`results/phase3_chunking/E2a-full/` (gpt-4.1-mini, judge gpt-4.1 prompt v2, $0.19).
+
+| | Phase 2 C1 | Phase 3 E2a |
+|---|---|---|
+| answer score, judge v2 | 72% | **82%** |
+| answer score, hand | 73% | **83%** |
+| correct / partial / wrong (judge) | – | 22 / 5 / 3 |
+| tokens in top 5 | 2,028 | 1,493 |
+
+**Every grade that changed, checked by hand** (`hand_grades.jsonl`; I agree with all 5):
+- **Up:**
+  - **q16 and q17** (wrong → correct): the LARC row chunk is at rank 1, so the answer is one line with the code and the pimple type.
+  - **q28** (partial → correct): the Ogimura chunk is now in the top 5.
+  - **q30** (wrong → correct): the most interesting change. In Phase 2, no LARC row was retrieved for Tenergy 05, so the generator quoted Reddit's "36 degrees" as if the ITTF had published it. Now the Tenergy 05 rows *are* retrieved, and they show only name, code and pimple type, so the model says hardness isn't listed. **Better retrieval also fixed an unanswerable question: the right source showed the gap.**
+- **Down:** q13 (correct → partial). Both facts are right, but the answer adds a Reddit claim that pros "use a slight spin" in the toss, which contradicts the rule. The cause is generation (mixing community talk into a rule answer), not chunking. This goes to Phase 7, with source-aware prompting.
+- **Unchanged, as watched:**
+  - q19 and q23 are still correct, despite the Reddit headers moving their evidence down to ranks 5 and 2.
+  - q22 is still partial (it gives a cause the thread never states).
+  - q11 and q12 are still wrong: the evidence is at ranks 6–8, just outside the top 5 (Phase 5).
+- **Judge/hand agreement:** 29/30. The only disagreement is q27 again, with the same answer and the same borderline call.
+
+**Phase 3 result: answer score 72% → 82% (hand 73% → 83%), with 26% less context.** Remaining
+failures by cause:
+- retrieval:
+  - q09, q10, q29: evidence not found;
+  - q11, q12: two editions needed;
+  - q13: vocabulary mismatch;
+- generation:
+  - q13: mixes in a Reddit claim;
+  - q22: gives an unsupported cause;
+  - q27: borderline.

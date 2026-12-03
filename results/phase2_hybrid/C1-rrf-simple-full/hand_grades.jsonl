@@ -1,0 +1,30 @@
+{"id": "q01", "correctness": "correct", "note": "states the 16 cm, near-vertical rule; omits 'without imparting spin', which the question (how high) doesn't ask; judge said partial", "grader": "claude (proposed, pending user review)"}
+{"id": "q02", "correctness": "correct", "note": "now includes 'not hidden from the receiver'", "grader": "claude (proposed, pending user review)"}
+{"id": "q03", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q04", "correctness": "correct", "note": "03-066 + In, which is exactly what was asked; colours/OX not asked; judge said partial", "grader": "claude (proposed, pending user review)"}
+{"id": "q05", "correctness": "correct", "note": "in LARC + OX yes, as asked; same scope as Phase 1 hand grade; judge said partial for missing the code", "grader": "claude (proposed, pending user review)"}
+{"id": "q06", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q07", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q08", "correctness": "correct", "note": "Paris and Wembley both found", "grader": "claude (proposed, pending user review)"}
+{"id": "q09", "correctness": "wrong", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q10", "correctness": "partial", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q11", "correctness": "wrong", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q12", "correctness": "wrong", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q13", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q14", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q15", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q16", "correctness": "wrong", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q17", "correctness": "wrong", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q18", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q19", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q20", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q21", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q22", "correctness": "partial", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q23", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q24", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q25", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q26", "correctness": "correct", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q27", "correctness": "correct", "note": "same answer as Phase 1; judge says partial, kept hand grade as in Phase 1", "grader": "claude (proposed, pending user review)"}
+{"id": "q28", "correctness": "partial", "note": "Cowan only, still says no Japanese player; judge said correct while its own explanation says the answer is incomplete", "grader": "claude (proposed, pending user review)"}
+{"id": "q29", "correctness": "partial", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}
+{"id": "q30", "correctness": "wrong", "note": "agrees with judge", "grader": "claude (proposed, pending user review)"}

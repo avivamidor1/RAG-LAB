@@ -1,0 +1,30 @@
+{"id": "q01", "correctness": "wrong", "note": "abstained; 16 cm rule not retrieved", "grader": "claude (proposed, pending user review)"}
+{"id": "q02", "correctness": "partial", "note": "omits 'not hidden from the receiver' (revised after gpt-4.1 flagged it)", "grader": "claude (proposed, pending user review)"}
+{"id": "q03", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q04", "correctness": "wrong", "note": "abstained; LARC 2026-04 row not retrieved", "grader": "claude (proposed, pending user review)"}
+{"id": "q05", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q06", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q07", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q08", "correctness": "partial", "note": "Paris right; 1948 venue is metadata-only", "grader": "claude (proposed, pending user review)"}
+{"id": "q09", "correctness": "wrong", "note": "abstained; thread not retrieved", "grader": "claude (proposed, pending user review)"}
+{"id": "q10", "correctness": "partial", "note": "refused without naming finalists (notes: partial)", "grader": "claude (proposed, pending user review)"}
+{"id": "q11", "correctness": "wrong", "note": "abstained", "grader": "claude (proposed, pending user review)"}
+{"id": "q12", "correctness": "wrong", "note": "abstained", "grader": "claude (proposed, pending user review)"}
+{"id": "q13", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q14", "correctness": "correct", "note": "correct facts, but claims '2026 Statutes' while citing only Reddit", "grader": "claude (proposed, pending user review)"}
+{"id": "q15", "correctness": "correct", "note": "correct facts, but claims '2026 Statutes' while citing only Reddit", "grader": "claude (proposed, pending user review)"}
+{"id": "q16", "correctness": "wrong", "note": "abstained; claims R47 is not in 2018B (it is)", "grader": "claude (proposed, pending user review)"}
+{"id": "q17", "correctness": "wrong", "note": "abstained", "grader": "claude (proposed, pending user review)"}
+{"id": "q18", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q19", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q20", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q21", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q22", "correctness": "partial", "note": "invents a cause (glue type); notes say no cause is grounded (revised after gpt-4.1 flagged it)", "grader": "claude (proposed, pending user review)"}
+{"id": "q23", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q24", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q25", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q26", "correctness": "correct", "note": "", "grader": "claude (proposed, pending user review)"}
+{"id": "q27", "correctness": "correct", "note": "'first New Zealander' is implied by 'first from Oceania'; gpt-4.1 says partial", "grader": "claude (proposed, pending user review)"}
+{"id": "q28", "correctness": "partial", "note": "multi-doc, one name missing", "grader": "claude (proposed, pending user review)"}
+{"id": "q29", "correctness": "partial", "note": "plain not-found, no premise correction (notes: partial)", "grader": "claude (proposed, pending user review)"}
+{"id": "q30", "correctness": "wrong", "note": "hardness from Reddit presented as from the LARC PDFs", "grader": "claude (proposed, pending user review)"}

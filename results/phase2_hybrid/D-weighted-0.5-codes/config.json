@@ -1,0 +1,66 @@
+{
+  "args": {
+    "phase": "phase2_hybrid",
+    "index_dir": "None",
+    "questions": "/Users/avivamidor/Desktop/projects/rag-lab/eval/questions_v1.jsonl",
+    "mode": "retrieval",
+    "runs": "1",
+    "workers": "6",
+    "judge_model": "gpt-4.1",
+    "fake_llm": "False",
+    "limit": "None",
+    "run_name": "D-weighted-0.5-codes",
+    "set": "['retrieval=hybrid_weighted', 'analyzer=codes', 'dense_weight=0.5']"
+  },
+  "pipeline": {
+    "pipeline": "phase2_hybrid",
+    "index_dir": "/Users/avivamidor/Desktop/projects/rag-lab/data/indexes/phase2_hybrid",
+    "config": {
+      "name": "phase2_hybrid",
+      "dense_index": "phase1_baseline",
+      "embed_model": "BAAI/bge-small-en-v1.5",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "retrieval": "hybrid_weighted",
+      "analyzer": "codes",
+      "bm25_k1": 1.2,
+      "bm25_b": 0.75,
+      "candidates": 50,
+      "rrf_k": 60,
+      "dense_weight": 0.5,
+      "top_k": 5,
+      "gen_model": "gpt-4.1-mini",
+      "temperature": 0.0,
+      "max_output_tokens": 800
+    },
+    "index_manifest": {
+      "bm25": {
+        "codes": {
+          "created_at": "2026-12-01T14:12:04+00:00",
+          "k1": 1.2,
+          "b": 0.75,
+          "vocab_size": 227341,
+          "nonzeros": 8924459,
+          "avg_terms_per_chunk": 189.0,
+          "seconds": 13.1
+        },
+        "simple": {
+          "created_at": "2026-12-01T14:12:10+00:00",
+          "k1": 1.2,
+          "b": 0.75,
+          "vocab_size": 144128,
+          "nonzeros": 8525986,
+          "avg_terms_per_chunk": 180.1,
+          "seconds": 6.6
+        }
+      },
+      "index": "phase2_hybrid",
+      "dense_index": "phase1_baseline",
+      "corpus_fingerprint": "e0ca796ae73b",
+      "n_chunks": 71222
+    }
+  },
+  "corpus_fingerprint": "e0ca796ae73b",
+  "questions_sha256": "4c2e56ff4a80",
+  "git": "no-commits+dirty",
+  "judge_model": "gpt-4.1"
+}

@@ -1,0 +1,66 @@
+{
+  "args": {
+    "phase": "phase1_baseline",
+    "index_dir": "None",
+    "questions": "/Users/avivamidor/Desktop/projects/rag-lab/eval/questions_v1.jsonl",
+    "mode": "full",
+    "runs": "1",
+    "workers": "6",
+    "judge_model": "gpt-4.1-mini",
+    "fake_llm": "False",
+    "limit": "None",
+    "run_name": "baseline-full-r1"
+  },
+  "pipeline": {
+    "pipeline": "phase1_baseline",
+    "index_dir": "/Users/avivamidor/Desktop/projects/rag-lab/data/indexes/phase1_baseline",
+    "config": {
+      "name": "phase1_baseline",
+      "chunk_tokens": 510,
+      "chunk_overlap": 64,
+      "embed_model": "BAAI/bge-small-en-v1.5",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "top_k": 5,
+      "gen_model": "gpt-4.1-mini",
+      "temperature": 0.0,
+      "max_output_tokens": 800
+    },
+    "index_manifest": {
+      "index": "phase1_baseline",
+      "created_at": "2026-12-01T12:16:26+00:00",
+      "config": {
+        "name": "phase1_baseline",
+        "chunk_tokens": 510,
+        "chunk_overlap": 64,
+        "embed_model": "BAAI/bge-small-en-v1.5",
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "top_k": 5,
+        "gen_model": "gpt-4.1-mini",
+        "temperature": 0.0,
+        "max_output_tokens": 800
+      },
+      "corpus_fingerprint": "e0ca796ae73b",
+      "smoke_sample": null,
+      "n_docs": 35843,
+      "n_chunks": 71222,
+      "chunks_by_source": {
+        "rulebook": 2302,
+        "larc": 64,
+        "wikipedia": 3648,
+        "reddit": 65208
+      },
+      "chunk_tokens_mean": 359.5,
+      "chunks_over_model_limit": 0,
+      "embedding_dim": 384,
+      "seconds": {
+        "chunking": 25.4,
+        "embedding": 695.2,
+        "total": 739.9
+      }
+    }
+  },
+  "corpus_fingerprint": "e0ca796ae73b",
+  "questions_sha256": "4c2e56ff4a80",
+  "git": "no-commits+dirty",
+  "judge_model": "gpt-4.1-mini"
+}
