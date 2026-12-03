@@ -768,3 +768,44 @@ failures by cause:
   - q13: mixes in a Reddit claim;
   - q22: gives an unsupported cause;
   - q27: borderline.
+
+## Audit — data contamination and eval overfitting (2026-12-03, before Phase 4)
+
+Asked for before Phase 4: is the 30-question set still a fair ruler?
+
+### Clean
+| check | result |
+|---|---|
+| Questions frozen before any system ran? | Yes. `questions_v1.jsonl` was written 2026-12-01 10:33, and the first run was at 12:00. No question or gold answer has been edited since. |
+| Code special-cases an eval item? | No. `git grep` for every distinct gold/evidence term in `src/` finds only comments and docstring examples (e.g. "041 Rasanter R47 In" as a format example), plus generic parsing ("PERIOD OF VALIDITY" is in every LARC edition). |
+| Questions or answers leaked into the corpus? | No question text in any of the 35,843 docs. A gold answer appears verbatim only for q24 ("Hugo Calderano and Bruna Takahashi"), a name pair that is naturally in its source thread. |
+| Gold evidence spans valid after re-chunking? | Yes. Chunks are spans of the unchanged text, and `check_gold` still passes. |
+
+### Problems found
+1. **The E2a "hand check" was mostly not a hand check.** 20 answers changed text but kept their grade, and I had copied the judge's grade without reading them. Now read: I agree with all 20, so agreement stays 29/30, this time from a real reading (`hand_grades.jsonl` notes updated).
+2. **Memory contamination: q08 was graded correct but came from model memory.** None of the 5 sources E2a retrieved names a city (the cities exist only in infobox metadata, as noted in Phase 0). gpt-4.1-mini wrote "Paris … Wembley" from memory and attached [S2][S4][S5]. Judge v2 grades correctness without regard to faithfulness, so the headline score counts it. **Grounded score** (an answer counts only if it is faithful): P1 60% → C1 70% → E2a 75%, against headline scores of 62% → 72% → 82%.
+3. **Every decision has been chosen and measured on the same 28–30 questions.** There is no held-out set:
+   - Phase 2: analyzer and fusion choice.
+   - Judge v2: the prompt was rewritten after reading Phase 2 grades, and its 29/30 agreement was measured on those same answers (Phase 3 was the first out-of-sample check, and it held).
+   - Phase 3: the E2a vs E2b vs E3 choice. The front page and LARC preamble were kept partly because q03's and q18's evidence lives there.
+
+   Choosing the best of 4–6 variants on the set that also scores them inflates the winner's number.
+4. **Phase 3's answer gain is not statistically significant.** Sign tests, per question:
+
+   | comparison | up | down | p |
+   |---|---|---|---|
+   | answers C1 → E2a | 4 | 1 | 0.38 |
+   | retrieval ranks E0 → E2a | 10 | 3 | 0.09 |
+   | answers P1 → E2a | 8 | 1 | 0.04 |
+
+   The mechanisms are explained (q16/q17 rows, q30), but "72 → 82%" on its own is within noise for 30 questions.
+
+### Fixes, proposed before Phase 4 (pending approval)
+- A **held-out test set** (~40 questions):
+  - written by a fresh agent that sees only randomly sampled corpus documents, never v1, LAB_NOTES or any result;
+  - verified with `check_gold`, with its hash committed;
+  - used once per phase, to confirm the winner and never to choose one;
+  - v1 becomes the dev set.
+- Re-score P1/C1/E2a on it, to see which gains generalise.
+- **Grounded score** next to the answer score in `run_eval` and `compare`, plus sign-test p-values in `compare`.
+- A **closed-book run** (no retrieval): which questions gpt-4.1-mini answers from memory alone. A correct answer on those questions doesn't prove retrieval worked.
