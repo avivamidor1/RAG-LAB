@@ -883,3 +883,61 @@ By primary source (hit@5, P1 / P2 / P3; n = 7–13 per source, so one question i
   way, from a new sample, so dev decisions stop resting on 28 questions.
 
 Cost of this step: test runs $0.98 (3 full evals + closed-book), dev closed-book $0.07.
+
+## Dev set v2: 92 questions, 62 of them blind (2026-12-03)
+
+**Why:** with 28 questions, only splits like 12/1 reach significance, and some sources had 5–6
+questions. The blind test set must stay untouched, so the dev set grew instead.
+
+**How** (same generator as the test set, different draw):
+- `eval/holdout/sample.py --seed 20261204` drew 88 excerpts. It excluded every doc used by the dev
+  set *and* the test set, and dropped 2 Wikipedia docs that also appeared in the test sample.
+- Two separate agents wrote the questions, each seeing only its own excerpts plus the corpus:
+  writer A covered rulebook + LARC (n01–n30), writer B Wikipedia + Reddit (n31–n62).
+- Neither saw v1, the test set, notes, code or results.
+- **Overlap check** (`eval/dev_v2/check_overlap.py`): it compares evidence text, since rulebooks
+  repeat rules across editions, and prints IDs only.
+  - Four LARC questions tested the same facts as test or v1 questions. Three of them were on the
+    40-row April 2026 list, where collisions are likely.
+  - They were dropped (`dropped_overlap.jsonl`) and replaced with row lookups from 2016B–2018B.
+  - The final check finds 0 overlaps with the test set, v1, or within the new questions.
+- `eval/questions_v2.jsonl` (`build_v2.py`) = v1 + n01–n62, each question tagged `set: v1 | v2-blind`.
+  `check_gold` gives 92/92 (q08 keeps its known metadata-only warning).
+- **Mix by primary source:** rulebook 24, LARC 20, Wikipedia 23, Reddit 25. Answerable 80, partial 5,
+  false premise 4, unanswerable 3.
+- **v2 is now `DEFAULT_QUESTIONS`.** The test set is never a default.
+
+### Phases 1–3 retrieval on dev v2 (free; each phase's winner)
+hit@5 P1 / P2 / P3, MRR, and per-question rank wins/losses with sign tests:
+
+| subset | n | hit@5 | MRR@10 | P1→P2 | P2→P3 | P1→P3 |
+|---|---|---|---|---|---|---|
+| all | 88 | 51 / 59 / 68% | 0.38 / 0.49 / 0.57 | 38/5, p<0.001 | 30/16, p=0.05 | 41/6, p<0.001 |
+| v1 (builder-written) | 28 | 57 / 64 / 79% | 0.38 / 0.53 / 0.67 | 12/1 | 10/3, p=0.09 | 14/1 |
+| **blind additions** | 60 | 48 / 57 / 63% | 0.39 / 0.48 / 0.52 | 26/4, p<0.001 | 20/13, p=0.30 | 27/5, p<0.001 |
+| blind rulebook | 16 | 56 / 62 / 62% | 0.40 / 0.51 / 0.53 | 9/2 | 5/5 | 10/2, p=0.04 |
+| blind LARC | 13 | 15 / 15 / 31% | 0.11 / 0.10 / 0.27 | 6/2 | 6/5 | 5/2 |
+| blind Wikipedia | 15 | 80 / 80 / 80% | 0.72 / 0.76 / 0.72 | 1/0 | 2/1 | 3/1 |
+| blind Reddit | 16 | 38 / 62 / 75% | 0.29 / 0.48 / 0.51 | 10/0, p=0.002 | 7/2 | 9/0, p=0.004 |
+
+Tokens in the top 5: 1,874 / 2,047 / 1,516. Front-page slots: 53 / 57 / **14**.
+
+### What the two blind sets say together
+- **Hybrid search (Phase 2) is a real gain on the blind dev questions** (26/4, p<0.001), driven by
+  Reddit (10/0). On the 40-question test set it was 10/9. Two blind sets drawn the same way
+  disagree on its size, so a 40-question set still has wide error bars. Neither set alone is the
+  truth; a direction both agree on is what counts.
+- **Phase 3 over Phase 2 is small on blind questions:** 20/13 (p=0.30) here, and on the test set
+  9/11 against P1. The big v1 gain (10/3, hit@5 64 → 79%) was mostly v1-specific. **What both blind
+  sets confirm** is fewer tokens (−19 to −26%) and the end of front-page crowding (57 → 14 slots here,
+  17 → 2 on test).
+- **The test set's Wikipedia regression from hybrid (100 → 75%) does not reappear** on 15 blind dev
+  Wikipedia questions (80 / 80 / 80%). It was probably noise from 3 questions, which is exactly why
+  no decision was made from it.
+- **LARC is the weakest source on blind questions:** hit@5 is 15–31%. Rows help, but most LARC
+  evidence is still missed. That makes LARC the main open target for Phase 4 (reranking, query
+  transformation), now with 20 dev questions to measure it on.
+- **Phase 4 decisions are made on the 92-question dev set.** The paper trail reports the
+  blind-subset numbers next to the overall ones. The test set is used once, at the end of the phase.
+
+Cost: $0 (retrieval only; question writing was done by agents, not the OpenAI API).

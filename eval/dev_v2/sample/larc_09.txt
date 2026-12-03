@@ -1,0 +1,131 @@
+doc_id: larc:2018B
+title: ITTF List of Authorised Racket Coverings 2018B
+char_start: 12168
+
+003 Alligator Def       Long
+006 Baracuda               In
+008 Baxster LB           Out
+010 Vario Big Slam        In
+011 Acuda S1               In
+012 Acuda S2               In
+013 Acuda S3               In
+014 Coppa X1               In
+015 Coppa X2               In
+016 Coppa X3               In
+018 Traction MS           In
+019 Waldner Legend      In
+022 Alligator Anti       Anti
+023 Anti Classic         Anti
+024 Acuda S1 Turbo      In
+025 Bluefire M1            In
+026 Bluefire M2            In
+027 Bluefire M3            In
+029 Bluefire JP 01         In
+030 Bluefire JP 03         In
+031 Bluefire KR             In
+032 Bluefire M1 Turbo        In
+033 Bluefire JP 01 Turbo         In
+034 Bluefire JP 02         In
+035 Spike P1            Long
+036 Spike P2            Long
+038 Acuda Blue P1        In
+039 Acuda Blue P2        In
+040 Acuda Blue P3        In
+041 Desto F1 Plus         In
+042 Traction III             In
+043 Blues T1                In
+045 Acuda Blue P1
+       Turbo                     In
+046 Bluefire Big Slam     In
+047 Desto F4                 In
+048 Slice 40/CD             In
+049 Bluestorm Z1         In
+050 Bluestorm Z2         In
+051 Bluestorm Z3         In
+052 Bluestorm Z1 Turbo   In
+053 Bluestorm
+       Big Slam               In
+054 L-Meister 44     Out
+055 Blue Grip V1        In
+056 Blue Grip R1        In
+057 Bluestorm RSM   In
+ó                                In
+óó                             In
+óóó                          In
+Akkadi L2                 Long
+Akkadi Taichi               In
+Alpha-Slick                   In
+Baxster                      Out
+Coppa                          In
+Coppa JO Gold              In
+Coppa JO Silver            In
+Coppa Tagora               In
+Coppa Tenero               In
+Desto F1                      In
+Desto F2                      In
+Desto F3                      In
+Duo                             In
+Easy-Slick                    In
+Liga                             In
+Piranja FD TEC          Long
+Quattro                        In
+Quattro A’Conda           In
+Slice 40                        In
+Solo                             In
+Sonex JP Gold               In
+Twingo                         In
+Vari-Slick                     In
+Vario                            In
+Vario Soft                     In
+22) DONIER
+Max                             In
+Max Attack                   In
+Versus                         In
+23) DOUBLE FISH
+001 A One                    In
+002 FA213                   In
+003 FC218                 In
+004 FS232
+005 FL233
+006 8338
+007 8484
+008 1615
+009 815
+010 820 A
+011 830
+012 Volant
+013 Volant 2
+014 Volant 3
+015 Athlon 1                 In
+016 Athlon 2                 In
+017 Qiji                        In
+820A                        Out
+1615                        Long
+F.A. 213                       In
+FC218                          In
+F.L. 233                        In
+FS232                          In
+Volant                          In
+“CHAMPION” is used as
+part of a brand name for
+“SCHILDKRÖT”.
+
+24) DOUBLE
+HAPPINESS / DHS
+001 Hurricane               In
+002 Hurricane II          In
+003 Skyline                  In
+004 PF4                      In
+005 Skyline II               In
+006 Skyline III              In
+009 Memo II                In
+010 Memo III            In
+011 TNT                       In
+012 TNT II                   In
+013 6512                     In
+014 PF4-1
+015 G555                     In
+016 G666                     In
+017 G777                     In
+018 G888
+019 TNT I

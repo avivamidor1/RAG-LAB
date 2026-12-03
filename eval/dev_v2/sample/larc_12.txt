@@ -1,0 +1,126 @@
+doc_id: larc:2016B
+title: ITTF List of Authorised Racket Coverings 2016B
+char_start: 23533
+
+Magic Pips                  Out
+Mirage                       Anti
+Panther                      Out
+Power Spin                   In
+“FRIENDSHIP” is also used
+as part of a brand name for
+“KOKUTAKU”,“WINNING”.
+“GLOBE” is also used
+as part of a brand name
+for “XUSHAOFA”.
+
+125) HEATT
+001 Fair Play            Out
+104) HUARUITE
+001 Wujilong                In
+160) HUAXIA999
+002 Long999          Long
+36) IMPERIAL
+001 Factor                    In
+002 Spinbreaker       Long
+China                           In
+Crash                           In
+Cyber Tacky                  In
+Force                           In
+Rubber 11 20 one         In
+Rubber 45 20 one         In
+Super Strike                 In
+Swift                            In
+147) INZONE
+001 Evolve                   In
+004 Spin                      In
+005 Zett                       In
+006 Accel                   In
+157) ITC
+001 Powercell RS          In
+002 Powercell MP          In
+003 Spyder                 In
+004 Tanga                  In
+005 Powercell P5       In
+006 Powercell Ultra   In
+38) JAPTEC
+Balance                        In
+DL - 01                    Long
+Experience                   In
+Performance                 In
+Precision                      In
+40) JOOLA
+001 Express                In
+002 Shark               Long
+003 Orca                  Long
+004 Amy                   Anti
+006 Express Ultra       Out
+007 Phénix                   In
+008 X-Plode                  In
+010 Turbo                    In
+011 Samba +              In
+013 Rhyzm                   In
+014 UPP                       In
+015 Maxxx                  In
+016 Novic                     In
+017 Maxxx-P                In
+018 Rhyzm-P                In
+019 Infinity                  In
+020 GX75                     In
+021 4 All                      In
+022 4 You                     In
+023 Zack                      In
+024 Rhyzm-tech           In
+025 Samba 19              In
+026 Samba 27              In
+027 Samba Tech           In
+Anti Topspin Toni Hold Anti
+Badman                  Long
+Basic                           In
+Compass                      In
+Drum                           In
+Energy                         In
+Energy X-tra                 In
+Fiesta                          In
+Mambo                        In
+Mambo H                     In
+Octopus                   Long
+Peking                          In
+Samba                         In
+Smart                          In
+Smash                         In
+Tango Extrem               In
+Tango Ultra                Out
+Teacher                        In
+Thema                         In
+Topspin                        In
+Tramp                          In
+41) JUIC
+004 Nanospin              In
+005 Patisuma III         Out
+006 Nano Spin II          In
+007 T+                         In
+010 Gekitetsu               In
+999 Élite                     In
+Dany V                         In
+DrivaSmash                  In
+Driva Smash Ultima      In
+Leggy R                    Long
+Masterspin                Out
+Neo Anti                    Anti
+Offense                      Out
+Patisuma                    Out
+Patisuma II                Out
+Scramble                      In
+SpinSpiel                      In
+43) KILLERSPIN
+002 Fortissimo              In
+Nitrx-4Z                       In
+144) KIM TAEK SOO
+001 K7                         In
+002 K5                         In
+003 K3                         In
+004 Z808                 Long
+005 Large King           Out
+006 Exodus                Out
+44) KINSON
+

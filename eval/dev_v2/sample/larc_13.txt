@@ -1,0 +1,123 @@
+doc_id: larc:2017A
+title: ITTF List of Authorised Racket Coverings 2017A
+char_start: 41102
+
+“SAVIGA” is also used
+as part of a brand name
+for “DAWEI”.
+
+127) THREE SWORD
+001 Gallop                    In
+002 Prompt                 In
+003 Leap                      In
+004 Red Dragon            In
+007 Zeus                  Long
+74) TIBHAR
+001 Sinus                     In
+002 Grass Flex           Out
+003 Grass Ultra         Long
+004 Primus                   In
+005 Genius                   In
+006 Nianmor                In
+007 Aurus                   In
+008 Grip - S                In
+009 Genius +               In
+010 Mythik              Long
+012 Evolution FX - P      In
+013 Evolution MX - P   In
+014 Grip - S Europe     In
+015 1Q                        In
+016 5Q                        In
+017 Evolution EL - P      In
+018 Evolution MX - S     In
+019 5Q +                                 In
+020 Volcano +              In
+021 Quantum               In
+022 Nimbus                  In
+023 Hybrid K1              In
+024 Crazy Bull              In
+025 Evolution EL-S        In
+026 Evolution FX-S        In
+027 Beluga                   In
+028 Tacky Power           In
+029 Aurus Prime        In
+030 Aurus Select       In
+031 Quantum X          In
+032 Speedy Soft XD Out
+Dang                           In
+Ellen                        Anti
+Extra Long                Long
+Grass                      Long
+Grass D. TecS           Long
+Learn Cont                   In
+Learn Spin                    In
+Legend                         In
+Nimbus                        In
+Norm                           In
+Phantom                      In
+Rapid                           In
+Rapid D. TecS               In
+Rapid Soft                    In
+Rookie D. TecS              In
+Serie 2000                   In
+Speedy Soft               Out
+Speedy Soft D. TecS    Out
+Speedy Spin                 In
+Speedy Spin Premium   In
+Standard                      In
+Storm                          In
+Super Defense 40         In
+Vari Spin                      In
+Vari Spin D. TecS          In
+Volcano                        In
+169) TMOUNT
+001 T90 Power Spin      In
+75) TONI HOLD
+Anti Topspin New 40   Anti
+76) TSP
+001 Curl P-H             Long
+004 Grandy                  In
+005 Agrit                      In
+006 Agrit Speed            In
+007 Rise                       In
+008 Rise Speed             In
+009 Curl P-4             Long
+010 Spin Magic           Out
+011 Ventus Speed         In
+012 Ventus Spin           In
+013 Ventus Soft            In
+014 Regalis Red            In
+015 Regalis Blue           In
+016 Spectol Red         Out
+017 Spectol Blue        Out
+018 Spinpips Red        Out
+019 Spinpips Blue       Out
+020 Gambit                  In
+021 Ventus Basic          In
+Bolt                             In
+Brio                             In
+Curl P-1 R                Long
+Curl P-2                     Out
+Curl P-3                   Long
+Curl P-3α R               Long
+Giant                           In
+Hiyaku                         In
+L Catcher                   Out
+Milli Tall II                  Out
+Miracle                       Out
+Spectol                      Out
+Summit                        In
+Super Spinpips           Out
+Tarbit                           In
+T - Rex                         In
+Triple                           In
+Tyranno                     Out
+UQ                               In
+X's                               In
+X's F-1                         In
+96) TUTTLE
+001 Beijing                   In
+002 World No. 1            In
+004 LV                         In
+006 Spring - 3B            In
+

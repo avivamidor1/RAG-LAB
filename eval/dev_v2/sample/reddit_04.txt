@@ -1,0 +1,164 @@
+doc_id: reddit:1n4wx2a
+title: Who’s the fastest (and slowest) to serve? ⏱️ Average time before serving
+char_start: 0
+
+# Who’s the fastest (and slowest) to serve? ⏱️ Average time before serving
+I calculated the time between the end of the previous point and the start of the player’s serve to determine who serves the fastest. I did **not** include serves after a timeout, a let, after a yellow card, at the beginning of a set, or after a change of sides. This way, the timing reflects the player’s normal pace of serving during continuous play.
+
+[comment, score 28] How many matches per player did you take into account?
+
+[comment, score 17] The player has to be in the top 100 and have made at least 60 serves
+
+[comment, score 11] Very interesting. I often feel like my opponent takes ages to serve. Wiping their hand etc. Almost 30sec. This is a whole time out in many sports. In a close match with 5 sets its like 50 serves. That makes 25 minutes of just waiting...
+
+[comment, score 10] I'm sad Hugo is not in here. Don't get me wrong, I love Hugo. But if there's one thing about him that can be frustrating it's the time he takes to serve (and to wipe various surfaces as well).
+
+[comment, score 10] Yes, he is pretty slow :   
+**CALDERANO Hugo** \- median time : 17 / mean time :  17.64 - analysed on 217 serves
+
+[comment, score 9] How many matches? I am sure some days are faster than others
+
+[comment, score 7] Since the differences become very small, I didn’t want to extend the ranking too far, but here’s what I calculated. Note that the ranking loses its meaning once the difference is less than one tenth.
+
+* LEBRUN Alexis -  9.839
+* LEBRUN Felix - 10.303
+* YUAN Jia Nan - 10.525
+* FAN Shuhan - 10.746
+* ALAMIYAN Noshad - 10.827
+* PARANANG Orawan -  10.924
+* ARUNA Quadri - 11.0
+* WANG Yidi - 11.308
+* ZHANG Mo - 11.387
+* KUO Guan-Hong - 11.403
+* KOZUL Deni - 11.426
+* YU Fu - 11.540
+* MATELOVA Hana -11.559
+* KAO Cheng-Jui - 11.783
+* SAWETTABUT Suthasini - 11.88
+* JORGIC Darko - 11.913
+* LIND Anders - 12.055
+* ROBLES Alvaro - 12.175
+* PORET Thibault - 12.192
+* MATSUSHIMA Sora - 12.247
+
+[comment, score 7] You're right, I guess it’s probably possible to exclude serves every 6 points, but it was a bit complicated. I think every player has the same probability of serving after a towel break. We just need a lot of data to smooth out this issue.
+
+Since the WTT Contender Skopje 2025, this data is available in match center. You have access to the history of actions during the match. I scraped the data from WTT website.
+
+[comment, score 6] Can we view the full list somewhere?
+
+[comment, score 5] here is what I got : 
+
+CALDERANO Hugo - median time : **17 s** / mean time : **17.64 s** analysed on **217 serves**
+
+AN Jaehyun - median time : **17 s** / mean time : **16.98 s** analysed on  **91 serves**
+
+[comment, score 4] Nothing against Khanak lol. Here is the top of the slowest player if you want. It was really close with Sun Yingsha 
+
+* JHA Kanak - 20.0
+* SUN Yingsha -  19.536
+* YANG Yiyun - 19.46
+* WEN Ruibo - 18.846
+* WANG Manyu - 18.134
+* CHOI Hyojoo - 18.053
+* LEE Eunhye - 18.0
+* CALDERANO Hugo -17.645
+* GROTH Jonathan - 17.357
+
+[comment, score 3] Very interesting! How did you get the play by play data, including timeouts, change of sides, etc? I assume there is some data out there instead of having to watch every match and pause to take the time difference?
+
+Would also be interesting to see if we could filter out towel breaks and see if the figures drop even further.
+
+[comment, score 3] Haha, I thought the same. I expected her to be last. Unfortunately, I didn’t have enough data for her, but she’s approximately around 16 seconds. We’ll see in the future if she ends up being the slowest player 😂
+
+[comment, score 3] Thanks, I just wanted to see roughly how fast some players serve
+
+[comment, score 3] here is the worst classement :
+
+* JHA Kanak - 20.0
+* SUN Yingsha -  19.536
+* YANG Yiyun - 19.46
+* WEN Ruibo - 18.846
+* WANG Manyu - 18.134
+* CHOI Hyojoo - 18.053
+* LEE Eunhye - 18.0
+* CALDERANO Hugo -17.645  <----------------
+* GROTH Jonathan - 17.357
+
+[comment, score 3] I believe he has hyperhidrosis, that's why he takes so long to serve.
+
+[comment, score 2] would be interesting to see each time to serve for every top20 players right now, very interesting
+
+[comment, score 2] Can you post the full list, or at least the top 20?
+
+[comment, score 2] * LEBRUN Alexis - 9.839
+* LEBRUN Felix - 10.303
+* YUAN Jia Nan - 10.525
+* FAN Shuhan - 10.746
+* ALAMIYAN Noshad - 10.827
+* PARANANG Orawan - 10.924
+* ARUNA Quadri - 11.0
+* WANG Yidi - 11.308
+* ZHANG Mo - 11.387
+* KUO Guan-Hong - 11.403
+* KOZUL Deni - 11.426
+* YU Fu - 11.540
+* MATELOVA Hana -11.559
+* KAO Cheng-Jui - 11.783
+* SAWETTABUT Suthasini - 11.88
+* JORGIC Darko - 11.913
+* LIND Anders - 12.055
+* ROBLES Alvaro - 12.175
+* PORET Thibault - 12.192
+* MATSUSHIMA Sora - 12.247
+
+[comment, score 2] like, for every player ranked 20th or better in the WTT rankings
+
+[comment, score 2] Have you calculated Prithika Pavade's time? It's a nightmare because it takes so long to serve!
+
+[comment, score 2] Really surprised that Hugo is mot the last one xD
+
+[comment, score 2] 20s? That is horrible. The lebruns are always in a hurry :D
+
+You did it all manually?
+
+[comment, score 2] They can’t wait to beat your ass.
+
+[comment, score 2] https://preview.redd.it/htvb6ddw6zmf1.jpeg?width=1920&format=pjpg&auto=webp&s=65be53b21867c04c2b3b7ec370377cefa01ae0cd
+
+[comment, score 1] An jaehun is even slower I think
+
+[comment, score 1] The pace is always insane when they play together 🥶 Every French Championship final is wild.
+
+  
+The umpire always touches their tablet before the beginning of the point. I use this information to know when the point starts and when it ends
+
+[comment, score 1] LOL, i thought he serves MUCHO faster
+
+[comment, score 1] Is this the time right after someone makes a point and then hitting the ball when serving?
+
+[comment, score 1] Roughly, it’s the time between when the umpire taps on the tablet at the end of a point and when they tap again before the beginning of the next point
+
+[comment, score 1] then you get my dad who serves instantly after a point
+
+[comment, score 1] Why china not number 1.
+
+Must be sinophobia
+
+[comment, score 1] Wang chuqin serve legal btw
+
+[comment, score 1] would be interesting to see who is usually quick to serve but morphs into ma lin once crucial points come up
+
+[comment, score 1] What about Wang Chuqin?
+
+[comment, score 1] Wang Chuqin - median time : 13s, mean time : 13.09s, analysed on 160 serves
+
+[comment, score 1] https://preview.redd.it/6tbdoje4ugtf1.jpeg?width=1920&format=pjpg&auto=webp&s=a6d36702a7632da9af7aab3f3dda4050a492e277
+
+[comment, score 1] jonathan groth braucht ewig, weil er noch 100 mal den Ball anfassen muss
+
+[comment, score 0] thanks you 😊 
+
+But I don't get what do you want with the top 20
+
+[comment, score -4] I love how this sounds a bit like a big calculation simply aimed towards attacking Khanak Jha

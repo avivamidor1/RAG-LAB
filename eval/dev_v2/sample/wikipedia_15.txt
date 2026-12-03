@@ -1,0 +1,30 @@
+doc_id: wikipedia:37375240
+title: Table tennis at the 2004 Summer Paralympics – Men's individual – Class 3
+char_start: 0
+
+The men's singles 3 table tennis competition at the 2004 Summer Paralympics was held from 18 to 21 September at the Galatsi Olympic Hall.
+
+Classes 1-5 were for athletes with a physical impairment that affected their legs, who competed in a sitting position. The lower the number, the greater the impact the impairment was on an athlete's ability to compete.
+
+The event was won by Kim Young Gun, representing KOR.
+
+### Preliminaries
+Qualified for final round
+
+#### Group A
+RankCompetitorMPWLPoints SCGAUTCZEGRE1 Zlatko Kesler 3309:33:13:23:02 Egon Kramminger 3217:51:33:23:03 František Glazar 3127:62:32:33:04 Konstantinos Siachos 3030:90:30:30:3
+
+#### Group B
+RankCompetitorMPWLPoints KORGBRESPNOR1 Kim Young Gun 3309:23:13:13:02 Neil Robinson 3217:51:33:23:03 Miguel Rodríguez 3126:61:32:33:04 Christian Rosnes 3030:90:30:30:3
+
+#### Group C
+RankCompetitorMPWLPoints AUTSVKGBRGER1 Manfred Dollmann 3309:23:03:23:02 Ján Koščo 3216:50:33:23:03 James Rawson 3127:62:32:33:04 Berthold Scheuvens 3030:90:30:30:3
+
+#### Group D
+RankCompetitorMPWLPoints GERFRAEGYAUT1 Jan Gürtler 3216:33:00:33:02 Pascal Verger 3216:50:33:23:03 Ali Mohamed Nars 3126:63:02:31:34 Peter Wolf 3123:70:30:33:1
+
+#### Group E
+RankCompetitorMPWLPoints ESPSWETPESVK1 Tomas Piñas 3309:43:23:23:02 Oerjan Kylevik 3218:52:33:13:13 Wu Cheng Sheng 3126:72:31:33:14 Peter Valka 3032:90:31:31:3
+
+#### Group F
+RankCompetitorMPWLPoints FRAGBRKORBRA1 Jean-Philippe Robin 3309:03:03:03:02 Stefan Trofan 3125:70:32:33:13 Yang Heung Sik 3125:80:33:22:34 Luiz da Silva 3124:80:31:33:2

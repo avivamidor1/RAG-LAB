@@ -1,0 +1,123 @@
+doc_id: larc:2018B
+title: ITTF List of Authorised Racket Coverings 2018B
+char_start: 48298
+
+032 Musa II                  In
+033 Vega Japan           In
+034 Sigma II Pro          In
+035 Omega V Tour       In
+036 Omega V Pro          In
+037 Vega SPO            Out
+038 MUVo Prospin         In
+039 MUVo Eurospin       In
+040 MUVo Hyspin         In
+041 MUVo Vspin            In
+042 Omega V Asia        In
+043 Omega V Europe     In
+045 Musa III                 In
+046 Vega LPO            Long
+047 Vega Def              In
+048 Omega IIx              In
+049 Musa III China        In
+050 Vega Europe DF      In
+051 Vega Asia DF           In
+054 Omega V Elite         In
+055 Vega Intro              In
+056 Omega VII Pro        In
+057 Omega VII Europe      In
+058 Omega VII Asia          In
+059 Omega VII Tour      In
+060 Vega Tour              In
+061 Oza                      In
+Omega II                    In
+Omega III                  In
+Yanus – DF                   In
+82) YAPING
+83) YASAKA
+001 Pryde                    In
+002 Pryde 30                In
+003 Xtend LB             Out
+006 Pryde 40                In
+007 Rakza 7                 In
+008 Rakza 9                 In
+009 Rakza 7 Soft          In
+011 Mark V HPS            In
+012 Mark V HPS Soft     In
+013 Rakza PO             Out
+016 Xtend SD               In
+017 Spinate                Out
+018 RakzaX                  In
+019 RakzaX Soft           In
+020 Rising Dragon         In
+021 Large Claft          Out
+022 Elfrark                 Out
+023 Elfrark OX            Out
+024 Shining Dragon      In
+025 Valmo                    In
+026 Rigan                    In
+027 Xtend GP               In
+Anti Power                 Anti
+A-1-2 A-1                   Out
+A-1-2 A-2                   Out
+Cobalt α                     Out
+Cobalt X1                   Out
+Cobalt X2                   Out
+Fusion                          In
+Mark V                         In
+Mark V AD                    In
+Mark V GPS                  In
+Mark V M ²                   In
+Mark V XS                    In
+Original Soft                 In
+Original                      Out
+Original A-1                Out
+Original A-2                Out
+Original Extra              In
+Phantom 007            Long
+Phantom 008            Long
+Phantom 009            Long
+Phantom 0011 ∞      Long
+Phantom 0012 ∞      Long
+Top 12                        In
+Vision                         In
+V Stage                        In
+Wallie                          In
+Xtend                           In
+Xtend HS                     In
+Xtend PO                   Out
+84) YASHIMA
+Competition XR3000     In
+Upper Spin
+    Competition XR 7      In
+XX 3                            In
+XX 5                            In
+173) YINGZHIJIE
+001 V-1                        In
+002 V-2                        In
+003 V-3                        In
+006 Deas                    In
+007 Masterpiece        In
+165) YULU SPORTS
+001 Jadedeer III           In
+———————
+List published by the: INTERNATIONAL TABLE TENNIS FEDERATION (ITTF)
+   E-mail: equipment@ittf.com   |   ITTF.com
+
+The racket coverings below are only valid until 31 December 2018.
+After this date they will no longer be authorised, and this page should be discarded.
+ANNEX: RACKET COVERINGS ONLY VALID UNTIL 31 DEC 2018
+116) 61 SECOND
+008 Tigers                 Out
+08) BANCO
+002 Dynamic                In
+168)CHANGWONJANG
+001 AceII                     In
+21) DONIC
+009 Twister LB            Out
+037 Vario Blast             In
+41) JUIC
+005 Patisuma III         Out
+007 T+                         In
+010 Gekitetsu               In
+54) MIZUNO
+017 Volma

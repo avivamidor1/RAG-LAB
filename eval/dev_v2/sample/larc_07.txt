@@ -1,0 +1,123 @@
+doc_id: larc:2016B
+title: ITTF List of Authorised Racket Coverings 2016B
+char_start: 15254
+
+024 Dipper II                In
+025 Dipper III              In
+026 C7                       Out
+027 C8
+   Long
+028 Cloud & Fog II    Long
+029 Cloud & Fog III   Long
+030 651                     Out
+031 652                     Out
+032 874                     Out
+033 Dragonow            Out
+034 Sharping              Out
+035 Nittaku Hurricane II  In
+036 Nittaku Hurricane III  In
+037 Nittaku
+       Hurricane Pro II           In
+038 Nittaku
+       Hurricane Pro III          In
+043 Sharping Nittaku  Out
+044 Nittaku C7           Out
+045 Tin Arc                   In
+046 Tin Arc II               In
+047 Tin Arc III              In
+048 Gold Arc               In
+049 Gold Arc II             In
+050 Gold Arc III            In
+051 Tin Arc 5                In
+052 Nittaku Tin Arc 5    In
+053 Cloud & Fog       Long
+054 Hurricane 8            In
+055 Hurricane 9            In
+056 Gold Arc 5           In
+057 Gold Arc 8           In
+108 Hurricane III          In
+651                           Out
+652                           Out
+874                           Out
+C7                             Out
+C - 8                        Long
+Cloud & Fog II          Long
+Cloud & Fog III         Long
+Dipper                         In
+Dipper II                      In
+Dipper III                     In
+Dragonow                  Out
+G555                           In
+G666                           In
+G777                           In
+G888                           In
+Hurricane                     In
+Hurricane II                  In
+Hurricane III                In
+Magician                      In
+Magician II                   In
+Magician III                  In
+Memo                          In
+Memo II                       In
+Memo III                      In
+Nittaku C 7                 Out
+Nittaku Hurricane II      In
+Nittaku Hurricane III     In
+Nittaku Hurricane Pro II In
+Nittaku Hurricane Pro III  In
+PF4                              In
+PF4-1                           In
+Sharping                    Out
+Sharping Nittaku         Out
+Skyline                         In
+Skyline II                     In
+Skyline III                    In
+TNT                             In
+TNT II                          In
+TNT III                         In
+25) DOUBLE POWER
+No. 3080                      In
+26) DR NEUBAUER
+001 Special Defence      In
+002 Goliath                 In
+003 Monster Classic  Long
+004 Boomerang Classic Long
+005 Gorilla                 Anti
+006 Grizzly                Anti
+007 Anti Special         Anti
+008 A - B - S             Anti
+009 Fighter               Long
+010 Inferno Classic   Long
+011 Desperado         Long
+012 Terminator           Out
+013 Allround Premium Long
+014 Killer                   Out
+015 Number 1          Long
+016 Viper                 Long
+017 Buffalo                Anti
+018 Power Attack       Anti
+019 Viper Soft          Long
+020 Aggressor            Out
+021 Bison                  Anti
+022 Gangster         Long
+023 K.O.                   Out
+Diamant                     Out
+Domination                  In
+Leopard                     Out
+Pistol                         Out
+Tornado Ultra             Out
+107) DUNLOP
+080 Evolution Max        In
+090 Revolution Max       In
+100 Revolution Max II   In
+156) EAKENT
+001 Eiwaz                    In
+003 Rad                       In
+152) EASTFIELD
+001 A Soft                   In
+139) FÖERSTER
+001 H-OF2                              In
+002 OFF4JET                In
+003 ***                       In!
+27) FRIENDSHIP
+001 R.I.T.

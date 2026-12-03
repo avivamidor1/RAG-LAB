@@ -1,0 +1,21 @@
+doc_id: wikipedia:46454195
+title: Japan Open (table tennis)
+char_start: 0
+
+The Japan Open was an annual table tennis tournament in Japan, run by the International Table Tennis Federation (ITTF). It was part of the ITTF World Tour.
+
+## History
+The tournament was first held in 1989, and was featured on the ITTF World Tour's schedule every year since the Tour's inception in 1996.
+
+Sweden's Jan-Ove Waldner and Germany's Timo Boll jointly hold the record for most men's singles tournament wins, with three each, while Wang Nan of China holds the record for most women's singles tournament wins, with four.
+
+In August 2016, it was announced by the ITTF that Tokyo has been chosen as one of six cities to host a "World Tour Platinum" event in 2017. These events will replace the Super Series as the top tier of the ITTF World Tour.
+
+#### 1989–2017
+Year Men's singles Women's singles Men's doubles Women's doubles1989 CHN Ma Wenge HKG Chan Tan Lui JPN Kiyoshi Saito JPN Yuji Matsushita CHN Hu Xiaoxin CHN Qiao Hong1990 SWE Jan-Ove Waldner CHN Chen Zihe SWE Erik Lindh SWE Jörgen Persson CHN Ding Yaping CHN Li Jun1991 SWE Jan-Ove Waldner CHN Deng Yaping CHN Wang Yonggan CHN Yu Shentong CHN Deng Yaping CHN Qiao Hong1992 CHN Wang Tao CHN Deng Yaping CHN Ma Wenge CHN Yu Shentong KOR Hong Cha-ok KOR Hyun Jung-hwa1993 CHN Wang Tao HKG Chai Po Wa CHN Lü Lin CHN Wang Tao KOR Kim Boon-sik KOR Park Hae-jung1994 CAN Wenguan Johnny Huang CHN Tang Weiyi1995 CHN Ding Song KOR Park Hae-jung1996 CHN Ding Song CHN Qiao Hong KOR Kang Hee-chan KOR Kim Taek-soo KOR Park Hae-jung KOR Ryu Ji-hae1997 SWE Jan-Ove Waldner CHN Wang Chen CHN Wang Liqin CHN Yan Sen KOR Lee Eun-sil KOR Ryu Ji-hae1998 CHN Kong Linghui CHN Li Ju CHN Ma Lin CHN Wang Tao CHN Li Ju CHN Wang Nan1999 BLR Vladimir Samsonov CHN Wang Nan CHN Ma Lin CHN Qin Zhijian CHN Sun Jin CHN Yang Ying2000 CHN Wang Liqin CHN Wang Nan CHN Kong Linghui CHN Liu Guoliang CHN Sun Jin CHN Yang Ying2001 TPE Chiang Peng-lung CHN Wang Nan CHN Ma Lin CHN Wang Hao KOR Kim Bok-rae KOR Kim Kyung-ah2002 GRE Kalinikos Kreanga KOR Kim Kyung-ah JPN Akira Kito JPN Toshio Tasaki SIN Jing Junhong SIN Li Jiawei2003 GER Timo Boll CHN Guo Yue CHN Chen Qi CHN Ma Lin CHN Guo Yue CHN Niu Jianfeng2004 CHN Chen Qi CHN Zhang Yining CHN Wang Liqin CHN Yan Sen CHN Guo Yue CHN Niu Jianfeng2005 GER Timo Boll CHN Zhang Yining GER Timo Boll GER Christian Süß CHN Bai Yang CHN Cao Zhen2006 CHN Wang Liqin SIN Wang Yuegu CHN Ma Lin CHN Wang Hao HKG Tie Ya Na HKG Zhang Rui2007 CHN Wang Hao CHN Wang Nan CHN Chen Qi CHN Wang Liqin CHN Guo Yue CHN Li Xiaoxia2008 CHN Ma Lin CHN Zhang Yining2009 KOR Oh Sang-eun KOR Park Mi-young JPN Seiya Kishikawa JPN Jun Mizutani JPN Sayaka Hirano JPN Reiko Hiura2010 GER Timo Boll SIN Wang Yuegu JPN Kenta Matsudaira JPN Koki Niwa JPN Yuka Ishigaki JPN Yuri Yamanashi2011 JPN Seiya Kishikawa SIN Feng Tianwei CHN Lin Gaoyuan CHN Wu Jiaji JPN Hiroko Fujii JPN Misako Wakamiya2012 JPN Jun Mizutani ESP Shen Yanfei KOR Kim Min-seok KOR Seo Hyun-deok JPN Hiroko Fujii JPN Misako Wakamiya2013 JPN Masato Shiono JPN Ai Fukuhara JPN Jin Ueda JPN Maharu Yoshimura CHN Gu Yuting CHN Zhou Xintong2014 CHN Yu Ziyang SIN Feng Tianwei JPN Seiya Kishikawa JPN Jun Mizutani JPN Ai Fukuhara JPN Misako Wakamiya2015 CHN Xu Xin CHN Chen Meng CHN Ma Long CHN Xu Xin CHN Liu Fei CHN Wu Yang2016 CHN Fan Zhendong CHN Liu Shiwen CHN Ma Long CHN Xu Xin CHN Ding Ning CHN Li Xiaoxia2017 CHN Ma Long CHN Sun Yingsha CHN Ma Long CHN Xu Xin CHN Chen Xingtong CHN Sun Yingsha
+
+#### 2018–present
+Year Men's singles Women's singles Men's doubles Women's doubles Mixed doubles2018 JPN Tomokazu Harimoto JPN Mima Ito KOR Jung Young-sik KOR Lee Sang-su CHN Gu Yuting CHN Mu Zi CHN Liang Jingkun CHN Chen Xingtong2019 CHN Xu Xin CHN Sun Yingsha CHN Fan Zhendong CHN Xu Xin CHN Chen Meng CHN Liu Shiwen CHN Xu Xin CHN Zhu Yuling
+
+### Team Events
+Year Men's Team Women's Team1989 TCH Czechoslovakia CHN China1990 SWE Sweden CHN China1991 SWE Sweden CHN China1992 CHN China CHN China1994 CHN China CHN China1995 KOR South Korea KOR South Korea2008 CHN China CHN China

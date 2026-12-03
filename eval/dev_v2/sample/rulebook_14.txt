@@ -1,0 +1,62 @@
+doc_id: rulebook:2023
+title: ITTF Handbook / Statutes 2023
+char_start: 281008
+
+who knowingly make false reports.]
+[Comment to Article 5.2.11.2: Retaliation would include, for example, actions that threaten the physical or mental well-being or
+economic interests of the reporting Persons, their families or associates. Retaliation would not include an Anti-Doping Organization
+asserting in good faith an anti-doping rule violation against the reporting Person. For purposes of Article 5.2.11, a report is not made
+in good faith where the Person making the report knows the report to be false.]
+11  [Comment to Article 5.3.1: This standard of proof required to be met by ITTF is comparable to the standard which is applied in most
+countries to cases involving professional misconduct.]
+
+5: ITTF Anti-Doping Rules
+Facts related to anti-doping rule violations may be established by any reliable means,
+including admissions.12 The following rules of proof shall be applicable in doping
+cases:
+Analytical methods or Decision Limits approved by WADA after consultation
+within the relevant scientific community or which have been the subject of peer
+review are presumed to be scientifically valid. Any Athlete or other Person
+seeking to challenge whether the conditions for such presumption have been
+met or to rebut this presumption of scientific validity shall, as a condition
+precedent to any such challenge, first notify WADA of the challenge and the
+basis of the challenge. The initial hearing body, appellate body or CAS, on its
+own initiative, may also inform WADA of any such challenge. Within ten (10)
+days of WADA’s receipt of such notice and the case file related to such
+challenge, WADA shall also have the right to intervene as a party, appear as
+amicus curiae or otherwise provide evidence in such proceeding. In cases
+before CAS, at WADA’s request, the CAS panel shall appoint an appropriate
+scientific expert to assist the panel in its evaluation of the challenge.13
+WADA-accredited laboratories, and other laboratories approved by WADA,
+are presumed to have conducted Sample analysis and custodial procedures
+in accordance with the International Standard for Laboratories. The Athlete or
+other Person may rebut this presumption by establishing that a departure from
+the International Standard for Laboratories occurred which could reasonably
+have caused the Adverse Analytical Finding.
+If the Athlete or other Person rebuts the preceding presumption by showing
+that a departure from the International Standard for Laboratories occurred
+which could reasonably have caused the Adverse Analytical Finding, then
+ITTF shall have the burden to establish that such departure did not cause the
+Adverse Analytical Finding.14
+Departures from any other International Standard or other anti-doping rule or
+policy set forth in the Code or these Anti-Doping Rules shall not invalidate
+analytical results or other evidence of an anti-doping rule violation, and shall
+not constitute a defense to an anti-doping rule violation;15 provided, however,
+12  [Comment to Article 5.3.2: For example, ITTF may establish an anti-doping rule violation under Article 5.2.2 based on the Athlete’s
+admissions, the credible testimony of third Persons, reliable documentary evidence, reliable analytical data from either an A or B
+Sample as provided in the Comments to Article 5.2.2, or conclusions drawn from the profile of a series of the Athlete’s blood or urine
+Samples, such as data from the Athlete Biological Passport.]
+13  [Comment to Article 5.3.2.1: For certain Prohibited Substances, WADA may instruct WADA-accredited laboratories not to report
+Samples as an Adverse Analytical Finding if the estimated concentration of the Prohibited Substance or its Metabolites or Markers is
+below a Minimum Reporting Level. WADA’s decision in determining that Minimum Reporting Level or in determining which Prohibited
+Substances should be subject to Minimum Reporting Levels shall not be subject to challenge. Further, the laboratory’s estimated
+concentration of such Prohibited Substance in a Sample may only be an estimate. In no event shall the possibility that the exact
+concentration of the Prohibited Substance in the Sample may be below the Minimum Reporting Level constitute a defence to an anti-
+doping rule violation based on the presence of that Prohibited Substance in the Sample.]
+14  [Comment to Article 5.3.2.2: The burden is on the Athlete or other Person to establish, by a balance of probability, a departure from
+the International Standard for Laboratories that could reasonably have caused the Adverse Analytical Finding. Thus, once the Athlete
+or other Person establishes the departure by a balance of probability, the Athlete or other Person’s burden on causation is the
+somewhat lower standard of proof – “could reasonably have caused.” If the Athlete or other Person satisfies these standards, the
+burden shifts to ITTF to prove to the comfortable satisfaction of the hearing panel that the departure did not cause the Adverse
+Analytical Finding.]
+15  [Comment to Article 5.3.2.3

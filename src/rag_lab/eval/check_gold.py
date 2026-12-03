@@ -7,7 +7,7 @@ change to ingestion, before trusting any eval score.
 Evidence matching ignores whitespace differences (PDF line breaks), and searches
 both the text and the metadata, since some answers live only in metadata.
 
-Run:  uv run python -m rag_lab.eval.check_gold [eval/questions_v1.jsonl]
+Run:  uv run python -m rag_lab.eval.check_gold [eval/questions_v2.jsonl]
 """
 
 import hashlib
@@ -25,7 +25,7 @@ def squash(s: str) -> str:
 
 
 def main() -> None:
-    qpath = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "eval" / "questions_v1.jsonl"
+    qpath = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "eval" / "questions_v2.jsonl"
     questions = [json.loads(l) for l in open(qpath)]
     needed = {s for q in questions for s in q["sources"]}
 

@@ -1,0 +1,85 @@
+doc_id: rulebook:2021
+title: ITTF Handbook / Statutes 2021
+char_start: 523336
+
+position within ten days or a shorter time limit, if circumstances so require, and
+following which, the Hearing Panel (or the ITTF Tribunal Chair, in cases before the
+Hearing Panel is appointed) shall determine whether it has prima facie jurisdiction.
+8.23.3 If, pursuant to R8.23.1, the Hearing Panel (or the ITTF Tribunal Chair, in cases before
+the Hearing Panel is appointed) determines that it lacks prima facie jurisdiction, it
+shall terminate the proceedings.
+8.23.4 In considering whether to pronounce interim relief, the Hearing Panel (or the ITTF
+Tribunal Chair, in cases before the Hearing Panel is appointed) shall consider
+whether the measure necessary to protect the applicant from irreparable harm, the
+likelihood of success on the merits of the claim, and whether the interests of the
+applicant outweigh those of the respondent.
+8.24 Limitation period
+8.24.1 No claims may be commenced after the period of:
+8.24.1.1 one year for claims based on any provision under Chapter 3 or Chapter 4 of the
+ITTF Handbook;
+8.24.1.2 four years for all other claims.
+
+8: ITTF Tribunal Regulations
+8.24.2 The period stated in R8.24.1 commences:
+8.24.2.1 from the date of the commission of the alleged infringement;
+8.24.2.2 from the date of the most recent commission of the alleged infringement, if that
+infringement is recurrent;
+8.24.2.3 from the date on which the alleged infringement had ended, if that infringement
+lasted for a period of time.
+8.24.3 Where, in the case of any claim for which a period of limitation is stated in R8.24 and
+the basis of the claim is concealed by the fraud of the Respondent (or their
+representative), the period of limitation shall not commence until the Claimant has
+discovered the fraud or could have discovered it with reasonable diligence.
+Division 2 – Procedures
+8.25 Commencement of the proceedings
+8.25.1 To request to commence the proceedings, unless the procedure is otherwise
+specified in the applicable regulation, the Claimant shall file a written request with the
+ITTF Tribunal, with a copy to the Respondent, containing:
+8.25.1.1 the name and full address of the Respondent;
+8.25.1.2 the contact details of the parties;
+8.25.1.3 the alleged infringement, specifying the rule, regulation, or principle alleged to
+have been infringed;
+8.25.1.4 a statement of the facts upon which such allegation is based and a statement of
+issue submitted for the Hearing Panel to determine;
+8.25.1.5 a copy of the provision in the ITTF Handbook or any other instrument conferring
+jurisdiction on the ITTF Tribunal to hear and determine the matter; and
+8.25.1.6 any proposal regarding the conduct or venue of the proceedings, including
+whether any interim relief is requested;
+(the “Request for Proceedings”).
+8.25.2 Upon filing its Request for Proceedings, the Claimant shall pay the non-refundable
+fee of USD1,000 (the “Administrative Fee”), in the manner determined by the ITTF
+Tribunal.
+8.25.3 If the Claimant fails to pay the Administrative Fees in accordance to R8.25.2, the ITTF
+Tribunal may not proceed with the claim.
+8.25.4 If the ITTF Tribunal determines that the requirements set out in R8.25 and R8.25.2
+are satisfied, it shall communicate to the Respondent the request to commence the
+proceedings and to file its answer (the “Answer”) to the request to commence the
+proceedings.
+
+8: ITTF Tribunal Regulations
+8.25.5 Unless the procedure is otherwise specified in the applicable regulation, the
+Respondent shall file its Answer with the ITTF Tribunal, with a copy to the Claimant,
+within a period determined by the ITTF Tribunal containing:
+8.25.5.1 a copy of the Request for Proceedings;
+8.25.5.2 its response admitting or denying the alleged infringement;
+8.25.5.3 a statement of defence;
+8.25.5.4 any defence of the ITTF Tribunal’s lack of jurisdiction; and
+8.25.5.5 any counterclaim.
+8.25.6 If the Respondent does not file an Answer, the Hearing Panel may draw an adverse
+inference against the Respondent.
+8.26 Formation of the Hearing Panel
+8.26.1 On the receipt of the Answer, the ITTF Tribunal Chair shall, at their sole discretion,
+appoint either one or three members of the ITTF Tribunal to hear and determine the
+alleged infringement set out in the Request for Proceedings as the Hearing Panel,
+subject to R8.26.3. If the Respondent fails to submit its Answer by the specified time
+limit, the Hearing Panel may nevertheless proceed with the case and issue a
+decision.
+8.26.2 If the Hearing Panel consists of one ITTF Tribunal member, that member shall serve
+as the Hearing Panel Chair. If the Hearing Panel consists of three ITTF Tribunal
+Members, the ITTF Tribunal Chair shall nominate one of those three members as the
+Hearing Panel Chair.
+8.26.3 No ITTF Tribunal member may sit on the Hearing Panel of the proceedings where:
+8.26.3.1 they have any personal connection or interest, whether directly or indirectly, with
+any party or witness;
+8.26.3.2 they have had any prior involvement with any matter or any facts arising in the
+proceedings 

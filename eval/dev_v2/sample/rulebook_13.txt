@@ -1,0 +1,87 @@
+doc_id: rulebook:2018
+title: ITTF Handbook / Statutes 2018
+char_start: 296205
+
+[Comment to Article 5.13.3:  Given the different circumstances of each anti-doping rule violation investigation
+and results management process, it is not feasible to establish a fixed time period for ITTF to render a decision
+
+before WADA may intervene by appealing directly to CAS.  Before taking such action, however, WADA will
+consult ITTF and give ITTF an opportunity to explain why it has not yet rendered a decision.]
+Appeals a relating to Therapeutic Use Exemptions
+TUE decisions may be appealed as provided in Article 5.4.4 above.
+Notification of Appeal Decisions
+Any Anti-Doping Organisation that is a party to an appeal shall promptly provide the
+appeal decision to the Athlete or other Person and to the other Anti-Doping
+Organisations that would have been entitled to appeal under Article 5.13.2.3 as
+provided under Article 5.14.2.
+Appeal from Decisions Pursuant to Article 5.12
+Decisions by ITTF pursuant to Article 5.12 may be appealed exclusively to CAS by the
+National Association.
+Time for Filing Appeals
+5.13.7.1 Appeals to CAS
+The time to file an appeal to CAS shall be twenty-one (21) days from the date of
+receipt of the decision by the appealing party. The above notwithstanding, the
+following shall apply in connection with appeals filed by a party entitled to appeal but
+which was not a party to the proceedings that led to the decision being appealed:
+(a) Within fifteen (15) days from notice of the decision, such party/ies shall have the
+right to request a copy of the case file from the body that issued the decision;
+(b) If such a request is made within the fifteen-day period, then the party making
+such request shall have twenty-one (21) days from receipt of the file to file an
+appeal to CAS.
+The above notwithstanding, the filing deadline for an appeal filed by WADA shall be
+the later of:
+(a)Twenty-one days after the last day on which any other party in the case could
+have appealed, or
+(b)Twenty-one days after WADA’s receipt of the complete file relating to the
+decision.
+Appeals Under Article 5.13.2.2
+The time to file an appeal to an independent and impartial body established at
+national level in accordance with rules established by the National Anti-Doping
+
+Organisation shall be indicated by the same rules of the National Anti-Doping
+Organisation.
+The above notwithstanding, the filing deadline for an appeal or intervention filed by
+WADA shall be the later of:
+(a)Twenty-one days after the last day on which any other party in the case could
+have appealed, or
+(b)Twenty-one days after WADA’s receipt of the complete file relating to the
+decision.
+CONFIDENTIALITY AND REPORTING
+Information Concerning Adverse Analytical Findings, Atypical Findings, and
+Other Asserted Anti-Doping Rule Violations
+5.14.1.1 Notice of Anti-Doping Rule Violations to Athletes and other Persons
+Notice to Athletes or other Persons of anti-doping rule violations asserted against
+them shall occur as provided under Articles 5.7 and 5.14 of these Anti-Doping
+Rules.  Notice to an Athlete or other Person who is a member of a National
+Association may be accomplished by delivery of the notice to the National
+Association.
+Notice of Anti-Doping Rule Violations to National Anti-Doping Organisations
+and WADA
+Notice of the assertion of an anti-doping rule violation to National Anti-Doping
+Organisations and WADA shall occur as provided under Articles 5.7 and 5.14 of
+these Anti-Doping Rules, simultaneously with the notice to the Athlete or other
+Person.
+Content of an Anti-Doping Rule Violation Notice
+Notification of an anti-doping rule violation under Article 5.2.1 shall include:  the
+Athlete's name, country, sport and discipline within the sport, the Athlete’s
+competitive level, whether the test was In-Competition or Out-of-Competition, the
+date of Sample collection, the analytical result reported by the laboratory, and other
+information as required by the International Standard for Testing and Investigations.
+Notice of anti-doping rule violations other than under Article 5.2.1 shall include the
+rule violated and the basis of the asserted violation.
+Status Reports
+Except with respect to investigations which have not resulted in notice of an anti-
+doping rule violation pursuant to Article 5.14.1.1, National Anti-Doping
+
+Organisations and WADA shall be regularly updated on the status and findings of
+any review or proceedings conducted pursuant to Articles 5.7, 5.8 or 5.13 and shall
+be provided with a prompt written reasoned explanation or decision explaining the
+resolution of the matter.
+Confidentiality
+The recipient organisations shall not disclose this information beyond those
+Persons with a need to know (which would include the appropriate personnel at the
+applicable National Olympic Committee, National Association, and team in a Team
+Sport) until ITTF has made Public Disclosure or has failed to make Public
+Disclosure as required in Article 5.14.3 below.
+ITTF shall ensure that information concerning Adverse Analytical Findings, Atypical
+Findings, an

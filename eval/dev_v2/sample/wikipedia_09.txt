@@ -1,0 +1,53 @@
+doc_id: wikipedia:36416316
+title: Table tennis at the 1992 Summer Olympics – Men's singles
+char_start: 0
+
+These are the results of the men's singles competition, one of two events for male competitors in table tennis at the 1992 Summer Olympics in Barcelona.
+
+### Group A
+RankAthlete FRAIOPNGRNZL1 Jean-Philippe Gatien 306012680X2–02–02–02 Zoran Kalinić 2142115930–2X2–02–03 Atanda Musa 1224971120–20–2X2–04 Hagen Bower 0306731260–20–20–2X
+
+### Group B
+RankAthlete SWEKORESTTUN1 Jan-Ove Waldner 306012676X2–02–02–02 Gang Hui-Chan 2142115940–2X2–02–03 Igor Solopov 1224951080–20–2X2–04 Mourad Sta 0306681260–20–20–2X
+
+### Group C
+RankAthlete SWEGBRFRAEGY1 Jörgen Persson 3061145116X2–02–12–02 Matthew Syed 21421231140–2X2–02–03 Nicolas Chatelain 12341351331–20–2X2–04 Ashraf Helmy 0306861260–20–20–2X
+
+### Group D
+RankAthlete POLBRATCHRSA1 Andrzej Grubba 306114185X2–12–02–02 Cláudio Kano 21521281091–2X2–02–03 Roland Vimi 1224871120–20–2X2–04 Louis Botha 0306761260–20–20–2X
+
+### Group E
+RankAthlete GEREUNJAMCAN1 Jörg Roßkopf 306012877X2–02–02–02 Andrei Mazunov 2142118960–2X2–02–03 Michael Hyatt 1224831170–20–2X2–04 Joe Ng 0306881270–20–20–2X
+
+### Group F
+RankAthlete BELBRAEUNIRI1 Jean-Michel Saive 3061145104X2–02–12–02 Hugo Hoyama 21421181030–2X2–02–03 Dmitry Mazunov 12341141251–20–2X2–04 Ebrahim Alidokht 0306811260–20–20–2X
+
+### Group G
+RankAthlete CHNTCHPOLCHI1 Ma Wenge 3061142109X2–12–02–02 Petr Korbel 21531481331–2X2–12–03 Piotr Skierski 12341131270–21–2X2–04 Augusto Morales 0306921260–20–20–2X
+
+### Group H
+RankAthlete KORINDCHNMAR1 Kim Taek-Soo 3061144100X2–12–02–02 Kamlesh Mehta 21531491481–2X2–02–13 Lü Lin 12241071100–20–2X2–04 Abdelhadi Legdali 03161021440–21–20–2X
+
+### Group I
+RankAthlete PRKIOPNGRLBA1 Li Gun-Sang 306114594X2–02–12–02 Ilija Lupulesku 21431331160–2X2–12–03 Sule Olaleye 12441321601–21–2X2–04 Attaher Mohamed El-Mahjoub 0306881280–20–20–2X
+
+### Group J
+RankAthlete KORHKGUSACUB1 Yoo Nam-Kyu 3062160114X2–12–12–02 Lo Chuen Tsung 21521281091–2X2–02–03 Sean O'Neill 12341251261–20–2X2–04 Santiago Roque 0306621260–20–20–2X
+
+### Group K
+RankAthlete CHNJPNNGRKSA1 Wang Tao 306113596X2–12–02–02 Kōji Matsushita 2152130931–2X2–02–03 Yomi Bankole 12251051330–20–2X2–14 Raed Hamdan 0316921400–20–21–2X
+
+### Group L
+RankAthlete CROUSATCHPER1 Zoran Primorac 306012674X2–02–02–02 Jim Butler 21431331010–2X2–12–03 Tomáš Janči 12341291020–21–2X2–04 Yair Nathan 0306151260–20–20–2X
+
+### Group M
+RankAthlete NEDSWEINAESP1 Paul Haldan 3061138125X2–12–02–02 Mikael Appelgren 21521421201–2X2–02–03 Anton Suseno 12241151190–20–2X2–04 José María Pales 0306961270–20–20–2X
+
+### Group N
+RankAthlete GERPRKJPNCHI1 Steffen Fetzner 3062159115X2–12–12–02 Kim Song-hui 2152142911–2X2–02–03 Takehiro Watanabe 1234981321–20–2X2–04 Marcos Núñez 0306671280–20–20–2X
+
+### Group O
+RankAthlete AUTJPNNZLCUB1 Ding Yi 306012687X2–02–02–02 Hiroshi Shibutani 2142117930–2X2–02–03 Peter Jackson 12241041110–20–2X2–04 Rubén Arado 0306701260–20–20–2X
+
+### Group P
+RankAthlete GBRPRKESPIND1 Carl Prean 306114593X2–02–12–02 Choi Kyong-sob 21431291240–2X2–12–03 Roberto Casares 12451581711–21–2X2–14 Chetan Baboor 03161041480–20–21–2X

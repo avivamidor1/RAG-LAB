@@ -1,0 +1,124 @@
+doc_id: larc:2017A
+title: ITTF List of Authorised Racket Coverings 2017A
+char_start: 1553
+
+889                           Out
+999 T-2                        In
+999 T-3                        In
+Super 999 T                 In
+106) AIR !!!
+001 Scirocco                 In
+002 Panamera            Out
+003 Upupupup          Long
+004 Classique             Out
+005 Illumina                 In
+006 DefenderS             In
+007 AssassinS              In
+95) AKKADI
+001 V Max                    In
+002 S Max                    In
+003 K Max                    In
+004 Java                      In
+005 L3                     Long
+006 K3                       Out
+007 Hornet                   In
+008 999 Pro                 In
+03) ANDRO
+001 Roxon                    In
+002 Roxon 500 Pro        In
+003 Roxon 330             In
+004 Blowfish              Out
+005 Blowfish +           Out
+006 Chaos                Long
+007 Hexer                    In
+008 Hexer +                 In
+009 Revo Fire               In
+010 Hexer Duro            In
+011 Hexer Pips           Out
+012 Hexer Pips +        Out
+014 Shifter                   In
+015 Shifter Powersponge In
+016 Backside 2.0          In
+017 Nightmare             In
+018 Hexer HD               In
+019 Rasant                   In
+020 Impuls Powersponge In
+021 Rasant Turbo          In
+022 Rasant Powersponge In
+023 Rocket                   In
+024 Rasant Grip            In
+025 Rasant Power Grip         In
+026 Power 3                 In
+027 Power 6                 In
+028 Hexer Pips 44         Out
+029 K9                         In
+031 Plaxon 525             In
+032 Plaxon                   In
+033 Rasant Beat           In
+034 Rasant Chaos     Long
+035 GTT
+036 Good                     In
+037 Rasanter R37         In
+038 Rasanter V42         In
+039 Rasanter R42         In
+040 Rasanter V47         In
+041 Rasanter R47         In
+042 Rasanter R50         In
+Classic                       Out
+Impuls                         In
+Impuls Speed               In
+Plasma                         In
+Trophy                         In
+Upgrade                       In
+04) ARMSTRONG
+001 SH-I                    In
+Aka Mark Max             Out
+Attack 3 Type L           Out
+Attack 3 Type M          Out
+Attack 8 Type L           Out
+Attack 8 Type M          Out
+Attack 8 Type M EXX   Out
+Conqueror                    In
+Conqueror SS               In
+Hikari Drive                  In
+Hikari SR7                    In
+Long Pimple               Out
+New Anti Spin            Anti
+New Chopper                In
+New Spirit Hi                In
+Red Mark                      In
+Red Mark Type 1-4      Out
+Rosin                         Out
+Twister                     Long
+Twister EXT                Out
+Vector                          In
+W-α Εx x                    Out
+Warrior                        In
+05) ARTENGO
+003 920 S                    In
+004 950 S                    In
+011 853 O                    In
+012 863 O                    In
+013 883 O                    In
+014 893 O                    In
+910 FRB 910 All            In
+960 FRB 960 Spin         In
+970 FRB 970 Speed       In
+980 FRB 980 Speed       In
+990 FRB 990 Speed       In
+702 O                          In
+06) ATEMI
+Ace                              In
+Advantage                    In
+Challenge                     In
+Début                          In
+Fight Power                  In
+Ippon
+Super Champ               In
+07) AVALOX / AVX
+001 Purot                     In
+002 Sogno
+Horme                         In
+Mo                           Long
+Pronte                          In
+Sterco                    

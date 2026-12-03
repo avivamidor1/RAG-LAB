@@ -1,0 +1,71 @@
+doc_id: rulebook:2018
+title: ITTF Handbook / Statutes 2018
+char_start: 194811
+
+Association by an Athlete or other Person subject to the authority of an Anti-Doping
+Organisation in a professional or sport-related capacity with any Athlete Support
+Personnel who:
+if subject to the authority of an Anti-Doping Organisation, is serving a period of
+Ineligibility; or
+if not subject to the authority of an Anti-Doping Organisation and where Ineligibility
+has not been addressed in a results management process pursuant to the Code, has
+been convicted or found in a criminal, disciplinary or professional proceeding to have
+engaged in conduct which would have constituted a violation of anti-doping rules if
+Code-compliant rules had been applicable to such Person. The disqualifying status of
+such Person shall be in force for the longer of six years from the criminal, professional
+or disciplinary decision or the duration of the criminal, disciplinary or professional
+sanction imposed; or
+5.2.10.3   is serving as a front or intermediary for an individual described in Article 5.2.10.1 or
+5.2.10.2.
+
+In order for this provision to apply, it is necessary (a) that the Athlete or other Person
+has previously been advised in writing by an Anti-Doping Organisation with jurisdiction
+over the Athlete or other Person, or by WADA, of the Athlete Support Personnel’s
+disqualifying status and the potential Consequence of prohibited association; and (b)
+that the Athlete or other Person can reasonably avoid the association.  The Anti-
+Doping Organisation shall also use reasonable efforts to advise the Athlete Support
+Personnel who is the subject of the notice to the Athlete or other Person that the
+Athlete Support Personnel may, within 15 days, come forward to the Anti-Doping
+Organisation to explain that the criteria described in Articles 5.2.10.1 and 5.2.10.2 do
+not apply to him or her. (Notwithstanding Article 5.17, this Article applies even when
+the Athlete Support Personnel’s disqualifying conduct occurred prior to the effective
+date provided in Article 5.20.7.)
+The burden shall be on the Athlete or other Person to establish that any association
+with Athlete Support Personnel described in Articles 5.2.10.1 or 5.2.10.2 is not in a
+professional or sport-related capacity.
+Anti-Doping Organisations that are aware of Athlete Support Personnel who meet the
+criteria described in Articles 5.2.10.1, 5.2.10.2, or 5.2.10.3 shall submit that
+information to WADA.
+[Comment to Article 2.10:  Athletes and other Persons must not work with coaches, trainers, physicians or
+other Athlete Support Personnel who are Ineligible on account of an anti-doping rule violation or who have
+been criminally convicted or professionally disciplined in relation to doping.  Some examples of the types of
+association which are prohibited include: obtaining training, strategy, technique, nutrition or medical advice;
+obtaining therapy, treatment or prescriptions; providing any bodily products for analysis; or allowing the Athlete
+Support Personnel to serve as an agent or representative.  Prohibited association need not involve any form of
+compensation.]
+PROOF OF DOPING
+Burdens and Standards of Proof
+ITTF shall have the burden of establishing that an anti-doping rule violation has
+occurred. The standard of proof shall be whether ITTF has established an anti-doping
+rule violation to the comfortable satisfaction of the hearing panel bearing in mind the
+seriousness of the allegation which is made. This standard of proof in all cases is
+greater than a mere balance of probability but less than proof beyond a reasonable
+doubt.  Where these Rules place the burden of proof upon the Athlete or other Person
+alleged to have committed an anti-doping rule violation to rebut a presumption or
+establish specified facts or circumstances, the standard of proof shall be by a balance
+of probability.
+[Comment to Article 5.3.1: This standard of proof required to be met by ITTF is comparable to the standard
+which is applied in most countries to cases involving professional misconduct.]
+
+Methods of Establishing Facts and Presumptions
+Facts related to anti-doping rule violations may be established by any reliable means,
+including admissions.  The following rules of proof shall be applicable in doping cases:
+[Comment to Article 5.3.2:  For example, ITTF may establish an anti-doping rule violation under Article 5.2.2
+based on the Athlete’s admissions, the credible testimony of third Persons, reliable documentary evidence,
+reliable analytical data from either an A or B Sample as provided in the Comments to Article 5.2.2, or
+conclusions drawn from the profile of a series of the Athlete’s blood or urine Samples.]
+Analytical methods or decision limits approved by WADA after consultation within
+the relevant scientific community and which have been the subject of peer review
+are presumed to be scientifically valid.  Any Athlete or other Person seeking to rebut
+this presumption of scientific validity shall, as a condition precedent to any such
+challenge, first notify WADA of the challenge and

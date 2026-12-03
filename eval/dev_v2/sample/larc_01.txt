@@ -1,0 +1,125 @@
+doc_id: larc:2016B
+title: ITTF List of Authorised Racket Coverings 2016B
+char_start: 45054
+
+Komann Super Fit         In
+NP - 1                        Out
+NP - 2                        Out
+NP - 6                        Out
+NP - 8                        Out
+79) XIOM
+002 Zeta                      In
+003 Omega IV              In
+007 Sigma III               In
+008 Vega Europe          In
+009 Vega Asia               In
+011 Zava 1                 Out
+012 Vega Pro                In
+013 Vega Elite              In
+014 Tau I                     In
+015 Tau II                    In
+017 Omega IV Pro        In
+018 Omega IV Asia       In
+019 Omega IV Europe   In
+020 Omega IV Elite       In
+023 Vega China VH       In
+024 Vega China VM       In
+025 Zava II                Out
+028 Omega II               In
+029 Omega III              In
+030 Sigma II Europe     In
+031 Musa I                   In
+032 Musa II                  In
+033 Vega Japan           In
+034 Sigma II Pro          In
+035 Omega V Tour       In
+036 Omega V Pro          In
+037 Vega SPO            Out
+038 MUVo Prospin         In
+039 MUVo Eurospin       In
+040 MUVo Hyspin         In
+041 MUVo Vspin            In
+042 Omega V Asia        In
+043 Omega V Europe     In
+045 Musa III                 In
+046 Vega LPO              Out
+048 Omega IIx              In
+049 Musa III China        In
+050 Vega Europe DF      In
+051 Vega Asia DF           In
+054 Omega V Elite      In
+055 Vega Intro           In
+Omega I                       In
+Omega II                    In
+Omega III                  In
+Yanus – DF                   In
+80) XIYING
+001 999 Sharing Limbo In
+002 979                 Long
+889                          Out
+81) XUSHAOFA
+999 LSZ                       In
+999 ZCD                      In
+Globe 999                    In
+82) YAPING
+83) YASAKA
+001 Pryde                    In
+002 Pryde 30                In
+003 Xtend LB             Out
+005 Marvelous            Out
+006 Pryde 40                In
+007 Rakza 7                 In
+008 Rakza 9                 In
+009 Rakza 7 Soft          In
+011 Mark V HPS            In
+012 Mark V HPS Soft     In
+013 Rakza PO             Out
+016 Xtend SD               In
+017 Spinate                Out
+018 RakzaX                  In
+019 RakzaX Soft           In
+020 Rising Dragon         In
+021 Large Claft          Out
+022 Elfrark               Out
+023 Elfrark OX         Out
+024 Shining Dragon   In
+025 Valmo                  In
+026 Rigan                   In
+027 Xtend GP             In
+Anti Power                 Anti
+A-1-2 A-1                   Out
+A-1-2 A-2                   Out
+Cobalt α                     Out
+Cobalt X1                   Out
+Cobalt X2                   Out
+Fusion                          In
+Mark V                         In
+Mark V AD                    In
+Mark V GPS                  In
+Mark V M ²                   In
+Mark V XS                    In
+Original Soft                 In
+Original                      Out
+Original A-1                Out
+Original A-2                Out
+Original Extra              In
+Phantom 007            Long
+Phantom 008            Long
+Phantom 009            Long
+Phantom 0011 ∞      Long
+Phantom 0012 ∞      Long
+Top 12                        In
+Vision                         In
+V Stage                        In
+Wallie                          In
+Xtend                           In
+Xtend HS                     In
+Xtend PO                   Out
+84) YASHIMA
+Competition XR3000     In
+Upper Spin
+    Competition XR 7      In
+XX 3                            In
+XX 5                            In
+165) YULU SPORTS
+001 Jadedeer III     

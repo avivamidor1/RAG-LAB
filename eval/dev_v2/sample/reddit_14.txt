@@ -1,0 +1,66 @@
+doc_id: reddit:1tfym2d
+title: Ranking all the worlds active pro TT players with Glicko
+char_start: 0
+
+# Ranking all the worlds active pro TT players with Glicko
+So the official ranking system is based solely on tournament results/finishes which is very reliant on seeding etc instead of the players actual results against other specific players.   
+
+
+So I built this for myself out of curiosity, a ranking of all pro men and women TT players in the world who compete internationally (since 2021-2022ish) with the Glicko rating system. It's also updated daily instead of monthly like the official rankings.
+
+Interesting things I noticed is that for example Felix is solidly in 2nd place since I made this like 2 months ago. Truls has been 4th behind LYJ until tonight and his stellar performance beating both Lebrun brothers in the Champions League. 
+
+FZD is temporarily in the list until he inevitably becomes inactive again after 3 months of inactivity. 
+
+I made the decision to incorporate the ETTU Champions League as the level of play is so high and the international nature of participants from all parts of the world including China (both FZD and Wei Ruibo). 
+
+If you scroll down to the inactive section you can see the final ratings of Chen Meng and Ma Long. 
+
+  
+PS: If you want your own leaderboard feel free to go to the frontpage of the website and do it. It's completely free.
+
+[https://topranked.win/tt-pro-mens-singles](https://topranked.win/tt-pro-mens-singles)
+
+[https://topranked.win/tt-pro-womens-singles](https://topranked.win/tt-pro-womens-singles)
+
+[comment, score 5] I have a Glicko1 list here: https://daimeng.github.io/chiquita
+
+I was curious what the glicko-2 list would look like. It looks with the settings you have, it changes faster (Nikita is in your list) and decays faster (Xue Fei still in my list from January).
+
+I still update mine out of curiosity, but In the end I think I proved to myself that the WTT system works lol. It is pretty close.
+
+[comment, score 4] noob question, what is Glicko?
+
+[comment, score 3] Improvement on the Elo ranking system. Elo has just remained the more established term, but chances are if something uses "Elo ranking" nowadays it's more likely a glicko variant, for example chess platforms.
+
+[comment, score 2] Glicko converges faster but as a “self-correcting” system theyre all equally accurate. Many still use tiered Elo also, since it’s easier to calculate by hand on the fly. I’ve wondered if Glicko is actually more appropriate. It seems sometimes nee players sometimes go through a honeymoon bunp that would be contained by Elo’s slow convergence. Glicko’s 2-3 numbers also makes it extra confusing to do something arbitrary like team-based distributions (or individual ratings for doubles)
+
+[comment, score 2] Your ranking is fake. 
+
+I was surprised to see Huang Youzheng at 28, just to click on his profile and see matches that he didn’t play at the Singapore Smash
+
+[comment, score 2] Oh, I didnt check his line by line in detail. Referring to mine, the Glicko systems will sometimes surface rising stars or players that rarely play a bit more, but it was much closer to ITTF rank than I expected, so I didn’t really bother posting the results here anymore.
+
+[comment, score 2] Thanks for catching that! Looks like WTT uploaded "simulated" Singapore smash results for internal testing or something and my script picked it up as I didn't have a filter for that.
+
+I've removed it now and gone through all of the other matches to find similar simulations.
+
+[comment, score 1] There are huge discrepancies in the ranking that he posted compared to the ITTF rankings
+
+[comment, score 1] Any ranking based on titles/achievements will get closer to elo ranking after enough time/events for very logical reasons
+
+[comment, score 1] Clearly not everyone is graced with your intellect lol. One would suspect country slots, the points per tournament type matters, as well as the best 8 rule.
+
+And it kind of does. You can find said gigantic differences among many players. Compare Assar, Falck, Lum.
+
+I think it appropriate to say it gives a more foundational ranking for people outside of top 30. However, few people care about rankings past 30 :P
+
+[comment, score 1] Thank you for correcting that mistake.
+
+I have a question. Where did you get the WTT data of the matches ? Did you scrap everything on the web ?
+
+Did you use an open source glicko model ? I’d like to slightly customize your model.
+
+I believe that a loss with just a few points and few games of difference shouldn’t make you lose a lot of points. Just like when Chen Yuanyu lost 4-3 against Truls Moregard at the Singapore Smash 2026, whereas he had scored more points than his opponent.
+
+Same for Lin Shidong when he lost 4-3 against Truls Moregard at the Europe Smash. He had scored more points than his opponents and shouldn’t lose a lot of points for this loss.

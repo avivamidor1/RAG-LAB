@@ -1,0 +1,128 @@
+doc_id: larc:2016B
+title: ITTF List of Authorised Racket Coverings 2016B
+char_start: 31146
+
+005 Annsort                 In
+006 Hammond FA Speed Out
+007 Hammond Pro ß     In
+008 Renanos BS           In
+009 Renanos Hold         In
+011 Narucross GS         In
+012 Learner                  In
+013 Wallest              Long
+015 Fastarc G-1            In
+016 Fastarc S-1            In
+017 Galze                     In
+018 Royallarge           Out
+019 Retora                 In
+020 Flyatt                    In
+021 Pimple Slide       Out
+022 Revspin                 In
+023 Jewellarge           Out
+024 P 12                      In
+025 Fastarc C-1           In
+026 Zalt                       In
+027 Alhelg                    In
+028 Flyatt Spin             In
+029 Lonfrict              Long
+030 Beautry               Out
+031 Jammin                 In
+032 Do Knuckle          Out
+033 Fastarc P-1            In
+034 Super Do Knuckle Out
+035 Factive                In
+036 Hammondpower In
+037 Hayate 44         Out
+Arufeel                        In
+Best Anti                 Anti
+Express
+Hammond
+           In #4
+“NITTAKU” is also
+used as part of some
+brand names for “DOUBLE
+HAPPINESS/DHS”.
+
+Hammond FA
+Hammond Pro α            In
+Japan Original               In
+Magic Carbon                In
+Micro                           In
+Moristo 2000                In
+Moristo 44                  Out
+Moristo DF                    In
+Moristo LP               Long
+Moristo LP One          Long
+Moristo SP                  Out
+Narucross EX                In
+Nodias                         In
+Pimplemini                 Out
+Pimplemini One          Out
+Refoma                       In
+Renanos                       In
+Screw                     Long
+Screw One                Long
+Specialist Chikara       Out
+Specialist One            Out
+Specialist Soft            Out
+Specialist Soft HS       Out
+Spiral                           In
+Super Large               Out
+148) NOZOMI
+001 Kateru                  In
+002 Kateru JP           In
+55) PALIO
+001 Macro ERA            In
+002 Conqueror              In
+003 Flying Dragon      Out
+004 Power Dragon      Out
+005 Thor’s                    In
+006 Blit’z                      In
+007 The Way                In
+008 Aeolus                   In
+AK47                          In
+Amigo                          In
+CJ8000                       In
+CK531A                    Long
+Drunken Dragon           In
+Emperor Dragon           In
+Hadou                          In
+Hidden Dragon              In
+HK1997                        In
+Macro                          In
+Macro Pro                     In
+Wildish Dragon             In
+WP1013                     Out
+56) PEACE
+!!
+C’oma                          In
+Leo                              In
+Nova                            In
+Vela                             In
+163) PIMPLEPARK
+001 Wobbler          Long
+58) PRASIDHA
+001 Apple                     In
+002 Titan                    In
+003 Long 1615         Long
+004 Master                   In
+820                         Out
+Action                        Out
+Frankfurt                      In
+Hamburg                      In
+Long-A                     Long
+Osaka                          In
+Speed - F                   Out
+Tokyo                           In
+Twister 8338                 In
+60) REACTOR
+001 Mirage                Out
+002 Rafale                 Out
+003 Pioneer                Out
+005 Corbor                   In
+006 Tornado                 In
+007 Ckylin                    In
+008 Thunder              In
+Corbor                         In
+154) RED AND BLACK
+001 X35    

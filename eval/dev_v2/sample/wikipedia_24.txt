@@ -1,0 +1,40 @@
+doc_id: wikipedia:51477808
+title: 2016 ITTF World Tour
+char_start: 0
+
+The 2016 ITTF World Tour was the 21st season of the International Table Tennis Federation's professional table tennis world tour. 2016 also marked the tour's 20th anniversary.
+
+The events of the 2016 tour were split into three tiers: Super Series, Major Series and Challenge Series. The Super Series events offered the highest prize money and the most points towards the ITTF World Tour standings, which determined the qualifiers for the 2016 ITTF World Tour Grand Finals in December. The Major Series was the middle tier, with the Challenge Series being the lowest tier.
+
+## Schedule
+Below is the schedule released by the ITTF:
+
+TourEventLocationVenueDatePrize money USDRef.StartFinish1 HUN Hungarian OpenBudapestTüskecsarnokJanuary 20January 2470,0002 GER German OpenBerlinMax-Schmeling-HalleJanuary 27January 31120,0003 KUW Kuwait OpenKuwait CitySalwa Sports ClubMarch 16March 20300,0004 QAT Qatar OpenDohaAli Bin Hamad al-Attiyah ArenaMarch 23March 27220,0005 CHI Chile OpenSantiagoCentro de Entrenamiento OlímpicoApril 5April 935,0006 POL Polish OpenWarsawTorwar HallApril 20April 2470,0007 NGR Nigeria OpenLagosSir Molade Okoya-Thomas Sports HallMay 18May 2246,0008 CRO Croatia OpenZagrebDom SportovaMay 24May 2835,0009 SLO Slovenia OpenOtočecŠportni Center OtočecJune 1June 535,00010 AUS Australian OpenMelbourneMelbourne Sports and Aquatic CentreJune 8June 1235,00011 JPN Japan OpenTokyoTokyo Metropolitan GymnasiumJune 15June 19120,00012 KOR Korea OpenIncheonNamdong GymnasiumJune 22June 26120,00013 PRK DPR Korea OpenPyongyangChongchun Street Sports VillageJune 29July 335,00014 BUL Bulgaria OpenPanagyurishteArena AsarelAugust 24August 2880,00015 CZE Czech OpenOlomoucSportovní hala University PalackéhoAugust 31September 470,00016 BLR Belarus OpenMinskPalace of TennisSeptember 7September 1135,00017 CHN China OpenChengduSichuan Provincial GymnasiumSeptember 14September 18220,00018 BEL Belgium OpenDe HaanSport- en recreatiecentrum HaneveldSeptember 20September 2435,00019 AUT Austrian OpenLinzTipsArena LinzNovember 9November 1370,00020 SWE Swedish OpenStockholmEriksdalshallenNovember 15November 2070,00021 QAT Grand FinalsDohaAli Bin Hamad al-Attiyah ArenaDecember 8December 11500,000
+
+#### Winners
+EventMen's singlesWomen's singlesMen's doublesWomen's doublesU21 Men's singlesU21 Women's singles GER German Open CHN Ma Long CHN Wu Yang JPN Masataka Morizono JPN Yuya Oshima KOR Jeon Ji-hee KOR Yang Ha-eun JPN Yuto Muramatsu JPN Yui Hamamoto KUW Kuwait Open CHN Zhang Jike CHN Li Xiaoxia CHN Xu Xin CHN Zhang Jike CHN Ding Ning CHN Liu Shiwen BRA Hugo Calderano JPN Hina Hayata QAT Qatar Open CHN Ma Long CHN Liu Shiwen CHN Fan Zhendong CHN Zhang Jike CHN Ding Ning CHN Liu Shiwen HKG Ho Kwan Kit SIN Zeng Jian JPN Japan Open CHN Fan Zhendong CHN Liu Shiwen CHN Ma Long CHN Xu Xin CHN Ding Ning CHN Li Xiaoxia JPN Tomokazu Harimoto SIN Zeng Jian KOR Korea Open CHN Xu Xin CHN Ding Ning CHN Xu Xin CHN Zhang Jike CHN Ding Ning CHN Liu Shiwen KOR Lim Jong-hoon JPN Yui Hamamoto CHN China Open CHN Fan Zhendong CHN Ding Ning CHN Ma Long CHN Zhang Jike CHN Chen Meng CHN Zhu Yuling HKG Ho Kwan Kit SIN Zeng Jian
+
+#### Finals
+German Open
+CategoryWinnersRunners-upScoreMen's singles CHN Ma Long BLR Vladimir Samsonov4–1 (11–7, 11–6, 11–4, 10–12, 11–5)Women's singles CHN Wu Yang JPN Kasumi Ishikawa4–1 (11–5, 11–7, 9–11, 11–8, 11–7)Men's doubles JPN Masataka Morizono / Yuya Oshima HKG Ho Kwan Kit / Tang Peng3–1 (11–8, 8–11, 11–6, 11–2)Women's doubles KOR Jeon Ji-hee / Yang Ha-eun GER Han Ying / Irene Ivancan3–1 (11–3, 8–11, 11–7, 11–7)
+
+Kuwait Open
+CategoryWinnersRunners-upScoreMen's singles CHN Zhang Jike CHN Ma Long4–1 (11–9, 11–9, 5–11, 12–10, 11–9)Women's singles CHN Li Xiaoxia CHN Ding Ning4–1 (11–6, 2–11, 11–9, 11–9, 11–8)Men's doubles CHN Xu Xin / Zhang Jike HKG Ho Kwan Kit / Tang Peng3–1 (6–11, 11–9, 11–8, 11–5)Women's doubles CHN Ding Ning / Liu Shiwen CHN Li Xiaoxia / Zhu Yuling3–0 (11–4, 11–6, 11–5)
+
+Qatar Open
+CategoryWinnersRunners-upScoreMen's singles CHN Ma Long CHN Fan Zhendong4–1 (11–9, 11–9, 5–11, 13–11, 11–5)Women's singles CHN Liu Shiwen CHN Ding Ning4–1 (11–8, 9–11, 11–8, 11–9, 11–9)Men's doubles CHN Fan Zhendong / Zhang Jike JPN Koki Niwa / Maharu Yoshimura3–0 (11–8, 11–9, 11–7)Women's doubles CHN Ding Ning / Liu Shiwen JPN Ai Fukuhara / Mima Ito3–2 (6–11, 11–9, 11–6, 4–11, 11–7)
+
+Japan Open
+CategoryWinnersRunners-upScoreMen's singles CHN Fan Zhendong CHN Xu Xin 4–1 (11–9, 11–5, 9–11, 11–7, 11–8)Women's singles CHN Liu Shiwen CHN Ding Ning 4–2 (17–19, 11–7, 11–6, 8–11, 12–10, 11–7)Men's doubles CHN Ma Long / Xu Xin TPE Chuang Chih-yuan / Huang Sheng-sheng3–0 (11–4, 11–7, 11–4)Women's doubles CHN Ding Ning / Li Xiaoxia CHN Liu Shiwen / Zhu Yuling3–0 (11–7, 11–7, 11–9)
+
+Korea Open
+CategoryWinnersRunners-upScoreMen's singles CHN Xu Xin CHN Ma Long4–3 (11–7, 12–10, 4–11, 12–10, 7–11, 6–11, 11–9)Women's singles CHN Ding Ning CHN Liu Shiwen4–1 (11–9, 11–13, 11–8, 11–6, 11–6)Men's doubles CHN Xu Xin / Zhang Jike KOR Jung Young-sik / Lee Sang-su3–0 (12–10, 12–10, 11–8)Women's doubles CHN Ding Ning / Liu Shiwen KOR Jeon Ji-hee / Yang Ha-eun3–0 (11–9, 11–7, 11–4)
+
+China Open
+CategoryWinnersRunners-upScoreMen's singles CHN Fan Zhendong CHN Ma Long4–0 (11–9, 13–11, 11–8, 11–5)Women's singles CHN Ding Ning CHN Liu Shiwen4–2 (11–6, 8–11, 11–4, 10–12, 12–10, 11–8)Men's doubles CHN Ma Long / Zhang Jike CHN Fan Zhendong / Xu Xin3–2 (11–8, 5–11, 4–11, 11–9, 11–5)Women's doubles CHN Chen Meng / Zhu Yuling CHN Ding Ning / Liu Shiwen3–1 (4–11, 11–3, 11–9, 11–5)
+
+#### Winners
+EventMen's singlesWomen's singlesMen's doublesWomen's doublesU21 Men's singlesU21 Women's singles HUN Hungarian Open TPE Chuang Chih-yuan HKG Tie Ya Na TPE Chuang Chih-yuan TPE Huang Sheng-sheng KOR Jeon Ji-hee KOR Yang Ha-eun KOR Lim Jong-hoon JPN Miyu Kato POL Polish Open JPN Jun Mizutani JPN Miu Hirano JPN Masataka Morizono JPN Yuya Oshima KOR Jeon Ji-hee KOR Yang Ha-eun CHN Wang Zhixu JPN Miyu Kato BUL Bulgaria Open CZE Tomáš Konečný JPN Yuka Ishigaki RUS Alexey Liventsov RUS Mikhail Paikov JPN Miyu Kato JPN Misaki Morizono TPE Liao Cheng-ting JPN Saki Shibata CZE Czech Open JPN Yuto Muramatsu MON Yang Xiaoxin KOR Cho Eon-rae KOR Park Jeong-woo SWE Matilda Ekholm HUN Georgina Póta JPN Yuto Muramatsu KOR Yoon Hyo-bin AUT Austrian Open JPN Kenta Matsudaira JPN Mima Ito GER Patrick Franziska DEN Jonathan Groth JPN Honoka Hashimoto JPN Hitomi Sato KOR Park Gang-hyeon JPN Sakura Mori SWE Swedish Open JPN Yuya Oshima JPN Kasumi Ishikawa BRA Hugo Calderano BRA Gustavo Tsuboi TPE Cheng I-ching TPE Lee I-chen JPN Kenta Tazoe KOR Choi Hyo-joo
+
+#### Winners
+EventMen's singlesWomen's singlesMen's doublesWomen's doublesU21 Men's singlesU21 Women's singles CHI Chile Open FRA Antoine Hachard SUI Rachel Moret FRA Antoine Hachard FRA Romain Ruiz URU Maria Lorenzotti ARG Candela Molero GER Florian Schreiner CUB Idalys Lovet NGR Nigeria Open FIN Benedek Oláh POR Shao Jieni RUS Andrey Bukin RUS Vasilij Filatov RUS Irina Ermakova RUS Olga Kulikova EGY Shady Magdy

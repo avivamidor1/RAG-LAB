@@ -1,0 +1,75 @@
+doc_id: rulebook:2018
+title: ITTF Handbook / Statutes 2018
+char_start: 244943
+
+5.7.10.3  In cases where Article 5.7.10.1 or Article 5.7.10.2 applies, a hearing before a hearing
+panel shall not be required.  Instead ITTF shall promptly issue a written decision
+confirming the commission of the anti-doping rule violation and the Consequences
+imposed as a result, and setting out the full reasons for any period of Ineligibility
+imposed, including (if applicable) a justification for why the maximum potential
+period of Ineligibility was not imposed.  ITTF shall send copies of that decision to
+other Anti-Doping Organisations with a right to appeal under Article 5.13.2.3, and
+shall Publicly Disclose that decision in accordance with Article 5.14.3.2.
+Notification of Results Management Decisions
+In all cases where ITTF has asserted the commission of an anti-doping rule
+violation, withdrawn the assertion of an anti-doping rule violation, imposed a
+Provisional Suspension, or agreed with an Athlete or other Person to the imposition
+of a sanction without a hearing, ITTF shall give notice thereof in accordance with
+Article 5.14.2.1 to other Anti-Doping Organisations with a right to appeal under
+Article 5.13.2.3.
+5.7.12 Retirement from Sport
+If an Athlete or other Person retires while ITTF is conducting the results management
+process, ITTF retains jurisdiction to complete its results management process. If an
+Athlete or other Person retires before any results management process has begun and
+ITTF would have had results management authority over the Athlete or other Person at
+the time the Athlete or other Person committed an anti-doping rule violation, ITTF has
+authority to conduct results management in respect of that anti-doping rule violation.
+[Comment to Article 5.7.12 Conduct by an Athlete or other Person before the Athlete or other Person was
+subject to the jurisdiction of any Anti-Doping Organisation would not constitute an anti-doping rule violation but
+could be a legitimate basis for denying the Athlete or other Person membership in a sports organisation.]
+
+RIGHT TO A FAIR HEARING
+Principles for a Fair Hearing
+When ITTF sends a notice to an Athlete or other Person asserting an anti-doping
+rule violation and the Athlete or other Person does not waive a hearing in
+accordance with Article 5.7.10.1 or 5.7.10.2, then the case shall be referred to the
+ITTF doping hearing panel for hearing and adjudication.
+Hearings shall be scheduled and completed within a reasonable time.  Hearings
+held in connection with Events may be conducted by an expedited process as
+permitted by the rules of the relevant Anti-Doping Organisation and the hearing
+panel.
+[Comment to Article 5.8.1.2:  For example, a hearing could be expedited on the eve of a major Event where
+the resolution of the anti-doping rule violation is necessary to determine the Athlete's eligibility to participate in
+the Event, or during an Event where the resolution of the case will affect the validity of the Athlete's results or
+continued participation in the Event.]
+The ITTF doping hearing panel shall determine the procedure to be followed at the
+hearing.
+WADA and the National Association of the Athlete or other Person may attend the
+hearing as observers.  In any event, ITTF shall keep WADA fully apprised as to the
+status of pending cases and the result of all hearings.
+The ITTF doping hearing panel shall act in a fair and impartial manner towards all
+parties at all times.
+Decisions
+At the end of the hearing, or on a timely basis thereafter, the ITTF doping hearing
+panel shall issue a written decision that includes the full reasons for the decision
+and for any period of Ineligibility imposed, including (if applicable) a justification for
+why the maximum potential Consequences were not imposed.
+The decision may be appealed to the CAS as provided in Article 5.13.  Copies of the
+decision shall be provided to the Athlete or other Person and to other Anti-Doping
+Organisations with a right to appeal under Article 5.13.2.3.
+If no appeal is brought against the decision, then (a) if the decision is that an anti-
+doping rule violation was committed, the decision shall be Publicly Disclosed as
+provided in Article 5.14.3.2; but (b) if the decision is that no anti-doping rule violation
+was committed, then the decision shall only be Publicly Disclosed with the consent
+of the Athlete or other Person who is the subject of the decision.  ITTF shall use
+reasonable efforts to obtain such consent, and if consent is obtained, shall Publicly
+Disclose the decision in its entirety or in such redacted form as the Athlete or other
+
+Person may approve. The principles contained at Article 5.14.3.6 shall be applied in
+cases involving a Minor.
+Single Hearing Before CAS
+Cases asserting anti-doping rule violations may be heard directly at CAS, with no
+requirement for a prior hearing, with the consent of the Athlete, ITTF, WADA, and
+any other Anti-Doping Organisation that would have had a right to appeal a first
+instance hearing decision to CAS.
+[Comment to Article 5.8.3:  Where all 

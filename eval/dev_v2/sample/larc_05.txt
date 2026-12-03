@@ -1,0 +1,123 @@
+doc_id: larc:2018B
+title: ITTF List of Authorised Racket Coverings 2018B
+char_start: 40205
+
+Mendo Energy               In
+Mendo MP                    In
+Neos                            In
+Neos Sound                  In
+Neos Sound Synergy Tech In
+Neos Synergy Tech        In
+Neos Tacky                   In
+Optimum MP                 In
+Premium                      In
+Radical                       Out
+Royal                         Out
+Stream                        In
+Triumph                       In
+69) SUNFLEX
+001 Expert Xonox         In
+002 Expert Zeno          In
+003 Anti Loop            Anti
+004 Ice Breaker       Long
+005 Samurai                 In
+006 Mandarin               In
+007 Taipan                   In
+008 Shogun                  In
+009 Mikado                  In
+010 Mogul                    In
+011 Sun-Power             In
+012 Sun-Control           In
+013 AF50                     In
+014 BZ60                     In
+015 Dr. Freeze           Anti
+AF 50                           In
+BZ 60                         In
+Mandarin                      In
+Mikado                         In
+Mogul                          In
+Samurai                       In
+Shogun                        In
+Sun-Control                  In
+Sun-Power                   In
+Taipan                          In
+174) SUNNYSIX
+001 Sunny3                 In
+003 Sunny7                 In
+70) SWORD
+001 Break                    In
+002 Paladin                  In
+003 Scylla                Long
+005 Maze                     In
+007 Flute                     In
+008 Paladin II             In
+009 Titan                     In
+010 Long Can
+012 Dance                 Out
+013 Zeus                      In
+015 Ares                      In
+2000-F                         In
+Hero                            In
+King                             In
+RG                               In
+153) SYNECTICS
+001 Stormaxe               In
+002 Tachyon                 In
+72) TECNOPRO
+Competition                  In
+Expert                          In
+Supercom                     In
+Tournament                  In
+178) THE PIMPLEHOLICS
+001 Jengking            Long
+151) THE WORLD
+         CONNECT
+001 Rice                       In
+002 Speed Star          In
+003 Spin Star             In
+127) THREE SWORD
+001 Gallop                    In
+002 Prompt                 In
+003 Leap                      In
+004 Red Dragon            In
+007 Zeus                  Long
+74) TIBHAR
+001 Sinus                     In
+002 Grass Flex           Out
+003 Grass Ultra         Long
+004 Primus                   In
+005 Genius                   In
+006 Nianmor                In
+007 Aurus                   In
+008 Grip - S                In
+009 Genius +               In
+010 Mythik              Long
+012 Evolution FX - P      In
+013 Evolution MX - P   In
+014 Grip - S Europe     In
+015 1Q                        In
+016 5Q                        In
+017 Evolution EL - P      In
+018 Evolution MX - S     In
+019 5Q +                                 In
+020 Volcano +              In
+021 Quantum               In
+022 Nimbus                  In
+023 Hybrid K1              In
+024 Crazy Bull              In
+025 Evolution EL-S        In
+026 Evolution FX-S        In
+027 Beluga                   In
+028 Tacky Power           In
+029 Aurus Prime           In
+030 Aurus Select           In
+031 Quantum X            In
+032 Speedy Soft XD    Out
+033 Hybrid K1 Pro         In
+034 Hybrid K2              In
+035 Speedster              In
+036 Space                    In
+037 MX-K                   In
+Dang                           In
+Ellen                        Anti
+Ext

@@ -1,0 +1,86 @@
+doc_id: rulebook:2021
+title: ITTF Handbook / Statutes 2021
+char_start: 351640
+
+being appealed and the information shall be provided if CAS so directs.
+Duty to Notify
+All parties to any CAS appeal must ensure that WADA and all other parties
+with a right to appeal have been given timely notice of the appeal.
+Appeal from Imposition of Provisional Suspension
+Notwithstanding any other provision herein, the only Person who may appeal
+from the imposition of a Provisional Suspension is the Athlete or other Person
+upon whom the Provisional Suspension is imposed.
+Appeal from Decisions under Article 5.12
+Decisions by ITTF pursuant to Article 5.12 may be appealed exclusively to
+CAS by the Member Association or other body.
+Cross Appeals and other Subsequent Appeals Allowed
+Cross appeals and other subsequent appeals by any respondent named in
+cases brought to CAS under the Code are specifically permitted. Any party with
+a right to appeal under this Article 5.13 must file a cross appeal or subsequent
+appeal at the latest with the party’s answer.66
+66  [Comment to Article 5.13.2.4: This provision is necessary because since 2011, CAS rules no longer permit an Athlete the right to cross
+appeal when an Anti-Doping Organization appeals a decision after the Athlete’s time for appeal has expired. This provision permits a
+full hearing for all parties.]
+
+5: ITTF Anti-Doping Rules
+Failure to Render a Timely Decision by ITTF
+Where, in a particular case, ITTF fails to render a decision with respect to
+whether an anti-doping rule violation was committed within a reasonable
+deadline set by WADA, WADA may elect to appeal directly to CAS as if ITTF
+had rendered a decision finding no anti-doping rule violation. If the CAS
+hearing panel determines that an anti-doping rule violation was committed and
+that WADA acted reasonably in electing to appeal directly to CAS, then
+WADA’s costs and attorney fees in prosecuting the appeal shall be reimbursed
+to WADA by ITTF.67
+5.13.4 Appeals Relating to TUEs
+TUE decisions may be appealed exclusively as provided in Article 5.4.4.
+5.13.5 Notification of Appeal Decisions
+ITTF shall promptly provide the appeal decision to the Athlete or other Person and to
+the other Anti-Doping Organizations that would have been entitled to appeal under
+Article 5.13.2.3 as provided under Article 5.14.2.
+5.13.6 Time for Filing Appeals68
+Appeals to CAS
+The time to file an appeal to CAS shall be twenty-one (21) days from the date
+of receipt of the decision by the appealing party. The above notwithstanding,
+the following shall apply in connection with appeals filed by a party entitled to
+appeal, but which was not a party to the proceedings that led to the decision
+being appealed:
+(a) Within fifteen (15) days from the notice of the decision, such party/ies shall
+have the right to request a copy of the full case file pertaining to the
+decision from the Anti-Doping Organization that had Results Management
+authority;
+(b) If such a request is made within the fifteen (15) day period, then the party
+making such request shall have twenty-one (21) days from receipt of the
+file to file an appeal to CAS.
+The above notwithstanding, the filing deadline for an appeal filed by WADA
+shall be the later of:
+(a) Twenty-one (21) days after the last day on which any other party having a
+right to appeal could have appealed, or
+(b) Twenty-one (21) days after WADA’s receipt of the complete file relating to
+the decision.
+Appeals Under Article 5.13.2.2
+67  [Comment to Article 5.13.3: Given the different circumstances of each anti-doping rule violation investigation and Results Management
+process, it is not feasible to establish a fixed time period for ITTF to render a decision before WADA may intervene by appealing
+directly to CAS. Before taking such action, however, WADA will consult with ITTF and give ITTF an opportunity to explain why it has
+not yet rendered a decision.]
+68  [Comment to Article 5.13.6: Whether governed by CAS rules or these Anti-Doping Rules, a party’s deadline to appeal does not begin
+running until receipt of the decision. For that reason, there can be no expiration of a party's right to appeal if the party has not received
+the decision.]
+
+5: ITTF Anti-Doping Rules
+The time to file an appeal to an independent and impartial body in accordance
+with rules established by the National Anti-Doping Organization shall be
+indicated by the same rules of the National Anti-Doping Organization.
+The above notwithstanding, the filing deadline for an appeal filed by WADA
+shall be the later of:
+(a) Twenty-one (21) days after the last day on which any other party having a
+right to appeal could have appealed, or
+(b) Twenty-one (21) days after WADA’s receipt of the complete file relating to
+the decision.
+ARTICLE 5.14
+CONFIDENTIALITY AND REPORTING
+5.14.1 Information Concerning Adverse Analytical Findings, Atypical Findings, and Other
+Asserted Anti-Doping Rule Violations
+Notice of Anti-Doping Rule Violations to Athletes and other Persons
+Notice to Athletes or other Persons of anti-doping rule violations asserted
+against them shall 
