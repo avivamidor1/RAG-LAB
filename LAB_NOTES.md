@@ -1164,3 +1164,46 @@ significant; answer gains follow them but at this n can't be proven alone.
 
 **Decision:** R1 is the Phase 4 winner (adopted on the pre-registered retrieval rule; the answer
 eval agrees in direction). Next: test-set use #2 for R1 (~$0.30), once.
+
+## Test-set use #2: R1 (Phase 4 winner) on the held-out test set (2026-12-03, $0.31)
+
+Run once, R1 exactly as adopted (MiniLM, depth 50); nothing changed after seeing the results.
+Run: `results/phase4_rerank/test-P4`. Reference: Phase 3 on the same set (`test-P3` for answers,
+`test-P3-union` for retrieval on the union ruler). Only aggregate numbers and question ids were
+looked at; the test questions themselves were not read.
+
+Retrieval (40 questions with evidence):
+
+| subset | n | hit@5 P3 → P4 | MRR P3 → P4 | ranks better/worse |
+|---|---|---|---|---|
+| all | 40 | 68% → 75% | 0.58 → 0.60 | 10/11 (p=1.00) |
+| rulebook | 9 | 78% → 67% | 0.74 → 0.54 | 1/4 |
+| LARC | 6 | 33% → 33% | 0.36 → 0.33 | 0/1 |
+| Wikipedia | 12 | 83% → 92% | 0.66 → 0.78 | 4/2 |
+| Reddit | 13 | 62% → 85% | 0.49 → 0.61 | 5/4 |
+
+Answers (42; judge grades, not hand-checked — reading them would mean reading the questions):
+
+| subset | n | grounded P3 → P4 | up/down |
+|---|---|---|---|
+| all | 42 | 74% → 82% | 6/3 (p=0.51) |
+| rulebook | 9 | 89% → 78% | 0/1 |
+| LARC | 7 | 50% → 64% | 1/0 |
+| Wikipedia | 13 | 81% → 92% | 2/1 |
+| Reddit | 13 | 69% → 85% | 3/1 |
+
+Answer score 76% → 82%; faithful 98%; retrieval p50 279 ms.
+
+### What this says
+- The direction holds where it matters most: +7 hit@5 and +8 grounded points, with Reddit
+  and Wikipedia gaining as on dev. None of it is significant at n=42.
+- The rank-level gain did **not** replicate: 10 better / 11 worse, MRR +0.02 (dev: 27/11).
+  The reranker moves evidence into the top 5 more often than not, but it also reshuffles
+  questions that were already fine.
+- **Rulebooks went the other way** (dev: the largest gain, 62→92%; test: 78→67%, 1/4). With
+  9 questions this could be noise, but it is the same source where bge-m3 lost to MiniLM on
+  dev, and q13 on dev (a rule question where Reddit threads were promoted over the rule) is
+  the failure to watch. It's a candidate for Phase 5 analysis, decided on dev, not here.
+- Same pattern as Phases 2–3: dev gains shrink on the blind test set. Phase 4 is still the
+  best system measured on test (grounded 74% → 82%, best so far), and R1 stays adopted; the test
+  set is not used to change that decision or to tune anything.
