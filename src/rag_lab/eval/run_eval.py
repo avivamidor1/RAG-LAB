@@ -85,13 +85,17 @@ def stage_summary(rows: list[dict]) -> str:
     """'; rerank p50 X ms; query transform p50 Y ms (LLM, $Z total)' when the pipeline reports stages."""
     st = [r.get("stages") or {} for r in rows]
     parts = []
-    for key, label in (("rerank_s", "rerank"), ("transform_s", "query transform (LLM)")):
+    for key, label in (("rerank_s", "rerank"), ("transform_s", "query transform (LLM)"),
+                       ("route_s", "router (LLM)"), ("graph_overhead_s", "graph overhead")):
         vals = [s[key] for s in st if s.get(key, 0) > 0.001]  # skip stages that didn't run (no model, no LLM)
         if vals:
             parts.append(f"{label} p50 {percentile(vals, 50) * 1000:.0f} ms")
     cost = sum(s.get("transform_cost_usd", 0) for s in st)
     if cost:
         parts.append(f"query transforms ${cost:.3f}")
+    route_cost = sum(s.get("route_cost_usd", 0) for s in st)
+    if route_cost:
+        parts.append(f"router ${route_cost:.3f}")
     return ("; " + "; ".join(parts)) if parts else ""
 
 
@@ -148,6 +152,7 @@ def answer_and_judge(pipeline, judge_llm, q: dict, judge_model: str) -> dict:
         "rule": rule, "llm_correctness": llm_verdict.correctness,
         "judge": {"model": jres.model, "prompt": JUDGE_PROMPT_VERSION, "cost": jres.cost_usd},
         "sources_text": sources_text,  # exactly what the generator saw: lets rejudge.py re-grade offline
+        **({"pipeline": ans.info} if getattr(ans, "info", None) else {}),  # Phase 5+: route, grade, retries
     }
 
 
@@ -163,11 +168,12 @@ def generation_summary(runs: list[list[dict]], retrieval_rows: list[dict], top_k
         c = Counter(a["verdict"][dim] for run in runs for a in run)
         total = sum(c.values())
         lines.append(f"- {dim}: " + ", ".join(f"{k} {fmt(v / total)}" for k, v in c.most_common()))
-    cost = sum(a["gen"]["cost"] + a["judge"]["cost"] for run in runs for a in run)
+    cost = sum(a["gen"]["cost"] + a["judge"]["cost"] + (a.get("pipeline") or {}).get("extra_cost_usd", 0)
+               for run in runs for a in run)  # extra: router / rewrite / grader LLM calls (Phase 5+)
     lat = sorted(a["gen"]["latency_s"] for run in runs for a in run)
     overridden = [a["id"] for run in runs for a in run if a.get("rule")]
     lines.append(f"- Rule overrides of the LLM judge: {len(overridden)}" + (f" ({', '.join(overridden)})" if overridden else ""))
-    lines.append(f"- Cost: ${cost:.3f} total (generation + judge). "
+    lines.append(f"- Cost: ${cost:.3f} total (generation + judge + pipeline LLM calls). "
                  f"Generation latency p50 {lat[len(lat) // 2]:.1f}s, max {lat[-1]:.1f}s")
 
     by_type = defaultdict(list)

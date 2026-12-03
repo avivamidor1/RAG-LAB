@@ -1,3 +1,6 @@
+import tempfile
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -122,7 +125,8 @@ def index():
 
 def make(index, llm=None, reranker=None, **cfg):
     return Phase4Pipeline(Phase4Config(candidates=4, rerank_depth=4, top_k=2, **cfg), llm=llm, index=index,
-                          embedder=FakeEmbedder(), reranker=reranker, query_cache=None)
+                          embedder=FakeEmbedder(), reranker=reranker,
+                          query_cache=QueryCache(Path(tempfile.mkdtemp()) / "q.sqlite"))  # never the real cache
 
 
 def test_no_transform_no_rerank_is_exactly_phase3(index):

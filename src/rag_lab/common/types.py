@@ -50,6 +50,7 @@ class Answer:
     invalid_citations: list[str]  # labels the model cited that weren't in the context
     llm: LLMResult
     messages: list[dict]  # the exact prompt, kept for debugging
+    info: dict = field(default_factory=dict)  # pipeline facts (Phase 5+: route, grade, retries, costs)
 
 
 class Pipeline(Protocol):

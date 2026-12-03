@@ -1329,3 +1329,57 @@ FastAPI). See `ROADMAP.md`. This section is the Phase 5 plan, pending approval.
 - **Risk of fitting to dev:** the targets (q13, n20, n25, …) were found on dev. The router,
   rules and prompts may not mention them or any eval question. The held-out test set is the
   only independent check.
+
+## Phase 5 log — Build (2026-12-03)
+
+Code: `src/rag_lab/phases/phase5_routing/`. Phases 3 and 4 are imported; nothing in them changed.
+
+| file | what |
+|---|---|
+| `backend.py` | `SearchFilter` (sources, editions, LARC groups, chunk kinds) and the `SearchBackend` protocol: `dense` / `sparse` / `fetch`, each with an optional filter. `NumpyBackend` implements filters as boolean masks; with no filter it calls Phase 3's exact code. `hybrid()` is Phase 2's RRF against the interface. Phase 6 adds a Qdrant backend behind the same protocol |
+| `router.py` | **rules:** regexes plus vocabularies read from the index (8 rulebook editions, 4 LARC editions, 166 LARC supplier groups). **llm:** gpt-4.1-mini with a JSON schema (`source`, `editions`, `supplier`). Editions are checked against the index, and a failed LLM call falls back to the rules. **oracle:** gold sources from the dev file; refuses the test set. LLM routes are cached in `data/cache/routes.sqlite`. No eval question appears in any rule or prompt |
+| `graph.py` | a typed `RAGState` and two compiled LangGraph graphs. **Retrieval graph:** route → [rewrite if rulebook] → retrieve (+ filter `hard` / `union`, + LARC structured fetch) → rerank. **Answer graph:** adds grade → (sufficient → generate; else one retry: no filter, question + the grader's "missing" query, old and new pools reranked together) → generate, or fallback (generate flagged / fixed abstention). Timings and costs are summed per stage through reducers |
+| `tracing.py` | a Langfuse span per node (generation spans carry model, tokens and cost). It is a no-op unless `trace=true`, the keys are set **and** an auth check passes |
+| `pipeline.py` | `Phase5Pipeline.retrieve` / `.answer`, so `run_eval` and `compare` are unchanged. Route, filter, pool size, grade, retries, per-stage timing and costs go to `retrieval.jsonl` (`stages`) and `answers_run*.jsonl` (`pipeline`) |
+
+Also:
+- `Answer.info` (optional field) and `run_eval` record the pipeline facts above. The answer
+  cost now includes router, rewrite and grader calls.
+- `docker-compose.yml` has a `langfuse` profile: web, worker, Postgres, ClickHouse, Redis and
+  MinIO, all bound to 127.0.0.1.
+  - The UI is on **port 3100**, because 3000 is taken by another local project's container.
+  - `docker/langfuse/init_env.py` appends local secrets and API keys to `.env` (git-ignored)
+    without printing them; it has been run.
+  - The containers have **not** been started yet: the images (about 3 GB) haven't been pulled.
+- New dependencies: `langgraph` 1.2.25, `langfuse` 5.3.0.
+
+**Checks:**
+- **135 tests pass** (121 before + 14 new for Phase 5):
+  - everything off = Phase 4 R1 (chunk ids and scores);
+  - filtered search matches the masks;
+  - `hybrid` = Phase 3's `HybridRetriever`;
+  - rules and edition regex, including "2017 a rule" ≠ LARC 2017A;
+  - LLM route checked against the index, with fallback on failure;
+  - oracle router;
+  - hard vs union filters;
+  - rewrite only on rulebook routes;
+  - structured fetch and its cap;
+  - grader: exactly one retry, then fallback;
+  - tracing: no-op by default, the same outputs with a fake Langfuse client, and the span
+    names and token usage it records.
+- **Caches no longer touched by tests:** Phase 4 and 5 tests were falling back to the real
+  `data/cache` when given no cache. Now `None` means no cache and the tests use temporary
+  ones. Three test entries were removed from `query_transforms.sqlite` (the 276 real Phase 4
+  transforms are untouched), and `routes.sqlite`, which held only test entries, was deleted.
+- **S0 parity (free):** with every node off, the graph returns R1's top 20 — ids **and**
+  scores — on **92/92** dev v2 questions (`results/phase5_routing/S0-parity`).
+  - Retrieval p50 282 ms vs 273 ms for R1 (rerank p50 268 ms).
+  - Graph overhead (wall time minus time inside nodes): p50 **0.7 ms**, max 3 ms.
+  - With `trace=true` and no Langfuse server: the same 92/92, overhead 0.6 ms
+    (`S0-trace-noop`).
+  - H6 so far: ✓ for parity and graph overhead. Langfuse's overhead with a live server is
+    not measured yet.
+- **One incident:** the first S0 run hung for 20 minutes at ~0% CPU. The same retrieval ran
+  fine by hand, and the rerun with `HF_HUB_OFFLINE=1` (the models are cached) finished
+  normally. The most likely cause is the model loader waiting on the Hugging Face Hub; not
+  confirmed.
