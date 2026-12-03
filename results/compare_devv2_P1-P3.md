@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | v2-P1 | 31% | 51% | 58% | 0.38 | 0 / 0 | p=1.00 | 0 / 0 | 1874 | 53 |
 | v2-P2 | 42% | 59% | 77% | 0.49 | 38 / 5 | p<0.001 | 9 / 2 | 2047 | 57 |
-| v2-P3 | 49% | 68% | 83% | 0.57 | 41 / 6 | p<0.001 | 16 / 1 | 1516 | 14 |
+| v2-P3 | 49% | 73% | 86% | 0.58 | 45 / 5 | p<0.001 | 20 / 1 | 1516 | 14 |
 
 ### First evidence rank per question (^ entered top-5, v left top-5, vs reference)
 
@@ -56,14 +56,14 @@
 | n16 | false_premise | >20 | 10 | 6 |
 | n17 | version_diff | >20 | 8 | >20 |
 | n18 | version_diff | >20 | >20 | **1 ^** |
-| n19 | equipment_table | 6 | **2 ^** | 17 |
-| n20 | supplier_level | >20 | 7 | >20 |
-| n21 | version_diff | >20 | 10 | >20 |
+| n19 | equipment_table | 6 | **2 ^** | **2 ^** |
+| n20 | supplier_level | >20 | 7 | **4 ^** |
+| n21 | version_diff | >20 | 10 | 13 |
 | n22 | paraphrase | 1 | **8 v** | 3 |
 | n23 | supplier_level | >20 | **5 ^** | >20 |
-| n24 | equipment_table | >20 | >20 | >20 |
+| n24 | equipment_table | >20 | >20 | **2 ^** |
 | n25 | version_diff | >20 | >20 | >20 |
-| n26 | supplier_level | >20 | >20 | 6 |
+| n26 | supplier_level | >20 | >20 | **4 ^** |
 | n27 | equipment_table | >20 | >20 | 17 |
 | n28 | equipment_table | >20 | 13 | **1 ^** |
 | n29 | partial_answer | 4 | **8 v** | 1 |

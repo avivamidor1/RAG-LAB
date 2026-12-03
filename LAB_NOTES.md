@@ -941,3 +941,114 @@ Tokens in the top 5: 1,874 / 2,047 / 1,516. Front-page slots: 53 / 57 / **14**.
   blind-subset numbers next to the overall ones. The test set is used once, at the end of the phase.
 
 Cost: $0 (retrieval only; question writing was done by agents, not the OpenAI API).
+
+## Phase 4 — Reranking and query transformation (plan, 2026-12-03, written before any code)
+
+### Step 0: the ruler fix (done before planning the experiments)
+**Flaw:** evidence counted only if ONE chunk held half a snippet. LARC questions about several
+rows ("which Donic rubbers…", "the four season rubbers") have multi-row snippets, which no
+one-row chunk can hold. Retrieval often found the right supplier and edition (top-3 headers
+TUTTLE, DONIC, XIOM…), and the metric still said miss.
+
+**Fix** (`metrics.py`): **union coverage**. A snippet counts at the first rank where the chunks
+retrieved so far together cover at least half of it. It is chunker-neutral: big windows score
+the same under both rules. The old rank is kept as `first_evidence_rank_single`. 2 new tests;
+112 pass. Every phase was re-scored (retrieval only, free).
+
+Phases 1–3 on dev v2 with the fixed ruler (hit@5, MRR@10; wins/losses = per-question first-evidence rank):
+
+| subset | n | hit@5 P1 / P2 / P3 | MRR@10 | P1→P2 | P2→P3 |
+|---|---|---|---|---|---|
+| all | 88 | 51 / 59 / **73%** | 0.38 / 0.49 / **0.58** | 38/5, p<0.001 | 32/14, p=0.01 |
+| blind | 60 | 48 / 57 / **70%** | 0.39 / 0.48 / 0.54 | 26/4, p<0.001 | 22/11, p=0.08 |
+| rulebook | 24 | 46 / 54 / 62% | 0.31 / 0.44 / 0.55 | 13/2 | 10/5 |
+| LARC | 18 | 22 / 28 / **72%** | 0.16 / 0.16 / 0.55 | 8/3 | 12/3, p=0.04 |
+| Wikipedia | 21 | 86 / 86 / 86% | 0.76 / 0.79 / 0.77 | 2/0 | 2/1 |
+| Reddit | 25 | 48 / 64 / 72% | 0.30 / 0.53 / 0.48 | 15/0, p<0.001 | 8/5 |
+| blind LARC | 13 | 15 / 15 / **62%** | 0.11 / 0.10 / 0.37 | 6/2 | 8/3 |
+
+- **Test set** (retrieval re-scored into `test-P*-union`; no new answers, no choice made, so this is
+  not a test-set use): unchanged at 68 / 72 / 68%. Its LARC misses are genuine single-row misses.
+- **Corrected conclusion:**
+  - Row-level LARC chunking works on blind dev questions (15 → 62%).
+  - Phase 3 over Phase 2 is now significant on dev v2 (p = 0.01), driven by LARC.
+  - It is not visible on the test set (7 LARC questions).
+  - The earlier "LARC bottleneck, 31%" was half a measuring error.
+- **Phase 4 reference (Phase 3 on dev v2):**
+  - hit@5 73% / MRR 0.58 (blind 70% / 0.54);
+  - first-evidence rank 1 for 43 questions, 2–5 for 21, 6–20 for 12, beyond 20 for 12.
+
+### Where the evidence sits, and what can move it
+With the old ruler, measured over a pool of up to 2,000 candidates per retriever:
+- 15 questions at ranks 2–5 and 22 at ranks 6–100 are inside the pool: a **reranker** can move them.
+- 9 are beyond the pool: only **query transformation** can reach them.
+
+The remaining LARC misses are mostly multi-row questions (a supplier's list, what changed between
+editions). They need many rows or two editions in the context, which is routing (Phase 5) or
+parent-chunk expansion, not reranking.
+
+### Design: `phase4_rerank/` (reuses the Phase 3 index: no re-chunking, no re-embedding)
+- **Query transform**, `query = none | hyde | multi | decompose` (gpt-4.1-mini, outputs cached by
+  model + prompt version + question, so reruns are free):
+  - **HyDE:** a hypothetical passage replaces the question on the dense side; BM25 keeps the question.
+  - **multi:** the question plus 3 rewrites, each run through hybrid retrieval, all lists fused with RRF.
+  - **decompose:** questions with two parts are split into sub-questions, fused the same way;
+    single-part questions pass through.
+- **Rerank**, `reranker = none | minilm | bge-base | bge-m3`: a local cross-encoder scores
+  (question, header + chunk text) for the fused top `rerank_depth` (50) and reorders them.
+- **Latency** per question is recorded in `run_eval` for every phase (p50 / p95).
+
+### Experiments (dev v2; reference R0 = Phase 3)
+| run | change | cost |
+|---|---|---|
+| R1 / R2 / R3 | + cross-encoder: ms-marco-MiniLM-L-6-v2 (22M) / bge-reranker-base (278M) / bge-reranker-v2-m3 (568M) | free |
+| R4 | best R, 100 candidates per retriever instead of 50 | free |
+| Q1 / Q2 / Q3 | HyDE / multi-query / decomposition, no reranker | ~$0.02 each |
+| C | best Q + best R, only if a Q helps on its own | ~$0.02 |
+| answers | full eval of R0 and the winner on dev v2, hand check of every changed grade | ~$1.30 |
+| test use #2 | the winner only, once, at the end | ~$0.30 |
+
+**Adoption rule (fixed now, before any run):** a variant is adopted only if all of these hold:
+- the per-question rank sign test on all of dev v2 gives p < 0.05;
+- the blind subset moves the same way;
+- no source loses more than one question from the top 5;
+- p50 retrieval latency is under 1 s, or the gain justifies more.
+
+Every table reports all / blind / per source.
+
+### Hypotheses (pre-registered; checked after the runs)
+| # | prediction | confidence |
+|---|---|---|
+| H1 | The best cross-encoder raises MRR@10 by at least 0.08 (0.58 → ≥ 0.66) and moves at least 8 of the questions at ranks 6–100 into the top 5; sign test p < 0.05 | medium-high |
+| H2 | Gains are largest on Reddit and rulebooks (most near misses; a cross-encoder reads the question against the whole section or comment) | medium |
+| H3 | LARC is the risk: cross-encoders trained on MS MARCO favour prose, and LARC rows are terse ("037 MX-K In"). MiniLM hurts LARC; m3 is flat | medium |
+| H4 | m3 ≥ base > MiniLM on quality, but m3 costs about 3–5× base's latency, so bge-base is the best trade-off | low-medium |
+| H5 | 100 candidates instead of 50 finds at most 2 more questions: not worth it | medium |
+| H6 | Query transforms bring at most 3 of the 9 out-of-pool questions into the top 20, and can hurt exact lookups (codes, rule numbers) when a rewrite drops the exact term. Not significant; not adopted alone | medium |
+| H7 | HyDE endangers the 3 unanswerable and 4 false-premise questions: an invented passage pulls in matching text (the q30 trap). Checked question by question | medium |
+| H8 | Multi-row LARC questions and edition diffs (n20, n23, n25, q11, q12) don't improve with reranking | high |
+| H9 | The winner raises the grounded answer score on dev v2 by 3–6 points. On the test set it is positive but probably not significant | medium |
+
+## Phase 4 log — Build (2026-12-03)
+
+Code: `src/rag_lab/phases/phase4_rerank/`. Chunks and first-stage retrieval are imported from
+Phases 3 and 2, not copied, so the phase holds only what is new:
+- `query.py`: HyDE, multi-query and decomposition. One gpt-4.1-mini call per question, cached
+  in `data/cache/query_transforms.sqlite` by model, prompt version, mode and question. The
+  original LLM latency and cost are kept for reporting.
+- `rerank.py`: a sentence-transformers `CrossEncoder` scores the original question against
+  header + chunk for the top `rerank_depth` candidates. No score cache, so the latency it
+  costs is measured.
+- `pipeline.py`: transform → hybrid retrieval per query → RRF across queries → rerank → top k.
+  Generation is Phase 3's, unchanged.
+
+`run_eval` now records retrieval latency per question (with a warm-up call first), plus per-stage
+timing and the query-transform output for pipelines that report them. The summary shows the
+p50/p95 retrieval latency, the rerank and transform p50, and the transform cost.
+
+**Checks:**
+- 121 tests pass (9 new for Phase 4).
+- With `query=none` and `reranker=none`, Phase 4 returns the same top 20 as Phase 3 for 92/92 dev
+  questions (`R0-phase3`, MRR 0.58).
+- Latency p50: 11 ms for Phase 3. MiniLM reranking of 50 candidates adds about 265 ms on this Mac
+  (MPS), measured on a 5-question smoke run.

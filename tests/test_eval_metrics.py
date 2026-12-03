@@ -62,3 +62,25 @@ def test_question_without_located_evidence(gold):
     gold.spans = {0: []}
     m = score_question([RetrievedChunk(1, 0.9, ch("d1", 0, 16))], gold, ks=(1,))
     assert m["has_evidence"] is False and m["evidence_recall@1"] is None and m["doc_hit@1"] is True
+
+
+def test_evidence_counts_when_chunks_together_cover_half_the_snippet():
+    q = {"id": "q", "sources": ["d"], "evidence": ["r1 r2 r3 r4"]}
+    gold = build_gold(q, {"d": {"text": "xx r1 r2 r3 r4 yy"}})  # snippet at [3, 14)
+    rows = [ch("d", 3, 6, "a"), ch("d", 6, 9, "b"), ch("d", 9, 12, "c")]  # one row each
+    ranked = [RetrievedChunk(1, 0.9, rows[0]), RetrievedChunk(2, 0.8, ch("o", 0, 5)),
+              RetrievedChunk(3, 0.7, rows[1])]
+    m = score_question(ranked, gold, ks=(1, 3))
+    assert m["first_evidence_rank_single"] is None  # no single row holds half of it
+    assert m["first_evidence_rank"] == 3  # rows at ranks 1 and 3 cover 6 of 11 chars
+    assert (m["evidence_hit@1"], m["evidence_hit@3"]) == (False, True)
+
+
+def test_overlapping_chunks_are_not_double_counted():
+    q = {"id": "q", "sources": ["d"], "evidence": ["0123456789"]}
+    gold = build_gold(q, {"d": {"text": "0123456789"}})
+    same = [RetrievedChunk(i, 1.0, ch("d", 0, 4, f"c{i}")) for i in (1, 2)]  # same 4 chars twice
+    assert score_question(same, gold, ks=(2,))["first_evidence_rank"] is None
+    big = [RetrievedChunk(1, 1.0, ch("d", 0, 20))]  # a big window scores the same under both rules
+    m = score_question(big, gold, ks=(1,))
+    assert m["first_evidence_rank"] == m["first_evidence_rank_single"] == 1

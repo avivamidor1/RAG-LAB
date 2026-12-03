@@ -2,7 +2,7 @@
   "args": {
     "phase": "phase3_chunking",
     "index_dir": "None",
-    "questions": "eval/questions_v2.jsonl",
+    "questions": "/Users/avivamidor/Desktop/projects/rag-lab/eval/questions_v2.jsonl",
     "mode": "retrieval",
     "runs": "1",
     "workers": "6",
@@ -110,6 +110,6 @@
   },
   "corpus_fingerprint": "e0ca796ae73b",
   "questions_sha256": "10066c2db8ae",
-  "git": "f1f317b+dirty",
+  "git": "ccd7f9e+dirty",
   "judge_model": "gpt-4.1"
 }

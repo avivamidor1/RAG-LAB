@@ -13,6 +13,7 @@ PHASES = {
     "phase1_baseline": "rag_lab.phases.phase1_baseline.pipeline:Phase1Pipeline",
     "phase2_hybrid": "rag_lab.phases.phase2_hybrid.pipeline:Phase2Pipeline",
     "phase3_chunking": "rag_lab.phases.phase3_chunking.pipeline:Phase3Pipeline",
+    "phase4_rerank": "rag_lab.phases.phase4_rerank.pipeline:Phase4Pipeline",
 }
 
 

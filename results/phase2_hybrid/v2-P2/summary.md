@@ -1,6 +1,6 @@
 # phase2_hybrid — v2-P2
 
-Index: `/Users/avivamidor/Desktop/projects/rag-lab/data/indexes/phase2_hybrid` (71,222 chunks, corpus `e0ca796ae73b`) · questions: `questions_v2.jsonl` (92) · git `f1f317b+dirty`
+Index: `/Users/avivamidor/Desktop/projects/rag-lab/data/indexes/phase2_hybrid` (71,222 chunks, corpus `e0ca796ae73b`) · questions: `questions_v2.jsonl` (92) · git `ccd7f9e+dirty`
 
 ## Retrieval (88 questions with locatable evidence; 4 excluded: q08, q30, n30, n45)
 

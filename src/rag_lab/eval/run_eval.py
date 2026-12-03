@@ -20,6 +20,7 @@ import hashlib
 import json
 import statistics
 import subprocess
+import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -54,18 +55,44 @@ def fmt(v, pct=True) -> str:
 
 def eval_retrieval(pipeline, questions, golds) -> list[dict]:
     rows = []
+    if questions:  # warm-up: model loading and caches shouldn't count against the first question
+        pipeline.retrieve(questions[0]["question"], max(KS))
     for q in questions:
+        t0 = time.perf_counter()
         retrieved = pipeline.retrieve(q["question"], max(KS))
+        latency = time.perf_counter() - t0
         gold = golds[q["id"]]
         m = score_question(retrieved, gold)
         rows.append({
             "id": q["id"], "type": q["type"], "answerability": q["answerability"], "metrics": m,
+            "set": q.get("set"), "latency_s": round(latency, 4),
+            # per-stage timing and query-transform output, for pipelines that report them (Phase 4+)
+            "stages": dict(getattr(pipeline, "last_timing", {}) or {}),
             "top": [{"rank": r.rank, "chunk_id": r.chunk.chunk_id, "source": r.chunk.source,
                      "score": round(r.score, 4), "gold_doc": r.chunk.doc_id in gold.doc_ids,
                      "tokens": context_tokens(r.chunk), "header": r.chunk.metadata.get("header", "")}
                     for r in retrieved],
         })
     return rows
+
+
+def percentile(values: list[float], p: float) -> float:
+    v = sorted(values)
+    return v[min(len(v) - 1, int(round(p / 100 * (len(v) - 1))))] if v else 0.0
+
+
+def stage_summary(rows: list[dict]) -> str:
+    """'; rerank p50 X ms; query transform p50 Y ms (LLM, $Z total)' when the pipeline reports stages."""
+    st = [r.get("stages") or {} for r in rows]
+    parts = []
+    for key, label in (("rerank_s", "rerank"), ("transform_s", "query transform (LLM)")):
+        vals = [s[key] for s in st if s.get(key, 0) > 0.001]  # skip stages that didn't run (no model, no LLM)
+        if vals:
+            parts.append(f"{label} p50 {percentile(vals, 50) * 1000:.0f} ms")
+    cost = sum(s.get("transform_cost_usd", 0) for s in st)
+    if cost:
+        parts.append(f"query transforms ${cost:.3f}")
+    return ("; " + "; ".join(parts)) if parts else ""
 
 
 def retrieval_summary(rows: list[dict], top_k: int) -> str:
@@ -83,6 +110,10 @@ def retrieval_summary(rows: list[dict], top_k: int) -> str:
               f"- Reddit share of top-5 chunks: **{fmt(mean(r['metrics']['reddit_share@5'] for r in rows))}**",
               f"- Tokens the generator reads in the top 5 (mean per question): "
               f"**{mean(r['metrics'].get('context_tokens@5', 0) for r in rows):.0f}**",
+              f"- Retrieval latency per question (warm, this machine): p50 "
+              f"**{percentile([r['latency_s'] for r in rows], 50) * 1000:.0f} ms**, "
+              f"p95 {percentile([r['latency_s'] for r in rows], 95) * 1000:.0f} ms"
+              + stage_summary(rows),
               f"- Front-page chunks (rulebook/LARC cover, preamble) in the top 5: "
               f"**{sum(r['metrics'].get('front_page@5', 0) for r in rows)}** of {5 * len(rows)} slots",
               f"- Multi-document questions, evidence recall@{top_k}: "
