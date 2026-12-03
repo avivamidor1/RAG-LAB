@@ -1052,3 +1052,115 @@ p50/p95 retrieval latency, the rerank and transform p50, and the transform cost.
   questions (`R0-phase3`, MRR 0.58).
 - Latency p50: 11 ms for Phase 3. MiniLM reranking of 50 candidates adds about 265 ms on this Mac
   (MPS), measured on a 5-question smoke run.
+
+## Phase 4 log — Retrieval experiments (2026-12-03, dev v2, free except ~$0.04 of query transforms)
+
+Reference R0 = Phase 3 (identical top 20). 88 of 92 questions have evidence; ranks use the
+union-coverage ruler. "better/worse" = questions whose first evidence rank improved/worsened
+vs R0, with exact sign-test p. Results: `results/phase4_rerank/<run>/`.
+
+| run | hit@5 | MRR@10 | vs R0 all | vs R0 blind (60) | p50 latency |
+|---|---|---|---|---|---|
+| R0 Phase 3 | 73% | 0.58 | — | — | 11 ms |
+| **R1 MiniLM, depth 50** | **86%** | 0.69 | **27/11, p=0.01** | 20/10, p=0.10 | **273 ms** |
+| R2 bge-base, depth 50 | 84% | 0.72 | 27/8, p=0.002 | 21/6, p=0.01 | 1.7 s |
+| R3 bge-m3, depth 50 | 89% | 0.75 | 32/8, p<0.001 | 24/7 | 5.8 s |
+| R4 MiniLM, pool/depth 100 | 83% | 0.69 | 27/13, p=0.04 (vs R1: 1/8, p=0.04 worse) | 20/12 | 515 ms |
+| Q1 HyDE | 70% | 0.56 | 20/23, p=0.76 | 14/15 | 1.7 s |
+| Q2 multi-query (3 rewrites) | 74% | 0.57 | 15/19, p=0.61 | 11/12 | 1.65 s |
+| Q3 decompose | 72% | 0.56 | 7/12, p=0.36 | 3/10, p=0.09 | 1.0 s |
+
+Per source, hit@5 (n = 24 rulebook / 18 LARC / 21 Wikipedia / 25 Reddit):
+
+| run | rulebook | LARC | Wikipedia | Reddit |
+|---|---|---|---|---|
+| R0 | 62% | 72% | 86% | 72% |
+| R1 MiniLM | 92% | 83% | 90% | 80% |
+| R2 bge-base | 88% | 72% (4/4 ranks) | 95% | 80% |
+| R3 bge-m3 | 83% | 89% | 95% | 88% |
+| Q1 HyDE | 88% | **56%** | 86% | **52%** |
+| Q2 multi | 83% | 72% | 86% | **56%** |
+| Q3 decompose | 71% | 61% | 90% | 64% |
+
+Other checks: R3 vs R1 head to head is 16/15 (p=1.00) overall, but m3 is worse on rulebooks
+(2/10, p=0.04) and better on Reddit (MRR 0.80 vs 0.62). Mean evidence recall@5: 69% → 80% (R1)
+→ 84% (R3); context tokens@5 1516 → 1611 → 1731; Reddit share of the top 5: 29% → 32% → 35%.
+
+### Adoption rule
+
+| run | all p<0.05 | blind same way | no source loses >1 from top 5 | p50 < 1 s | verdict |
+|---|---|---|---|---|---|
+| R1 MiniLM | ✓ (0.01) | ✓ (20/10) | ✓ (top 5 entered/left: rb +7/-0, LARC +2/-0, wiki +1/-0, Reddit +3/-1) | ✓ 273 ms | **adopted** |
+| R2 bge-base | ✓ | ✓ | ✗ LARC +2/-2 | ✗ 1.7 s | rejected |
+| R3 bge-m3 | ✓ | ✓ | ✓ | ✗ 5.8 s, and not better than R1 (16/15) | rejected |
+| R4 pool 100 | ✓ vs R0 | ✓ | — | ✓ | rejected: worse than R1 (1/8) |
+| Q1–Q3 | ✗ | ✗ | ✗ (Reddit −5 / −4) | ✗ | rejected; C (transform + rerank) not run, per plan |
+
+### Hypotheses
+| # | result | verdict |
+|---|---|---|
+| H1 | MRR 0.58 → 0.69 (MiniLM) / 0.75 (m3); 13 questions entered the top 5 under MiniLM; p=0.01 | ✓ |
+| H2 | Rulebooks gained most (+7 into top 5, 62% → 92%); Reddit +3/−1 | partly: rulebooks yes, Reddit modest (m3 does better there) |
+| H3 | MiniLM *helped* LARC (+2/−0); bge-base was the one that lost 2 LARC questions | ✗ |
+| H4 | Quality m3 ≥ base ≈ MiniLM, but the gaps are not significant and MiniLM is 6× / 20× faster | ✗: MiniLM is the trade-off, not bge-base |
+| H5 | A pool of 100 is *worse* (1/8 vs R1): more candidates means more near-duplicates for the reranker to promote | ✓, stronger than predicted |
+| H6 | Of 12 questions outside the R0 top 20: HyDE brings 3 in, multi 3, decompose 1, while the MiniLM reranker (same 50-deep pool) brings 6 | ✓ |
+| H7 | HyDE invents on traps: q29 "Ma Long 4-3" (top 3 shift to Ma Long/Fan threads), q30 "37 degrees", n30 "1,000 CHF fee", n45 "right-handed", n61 "Butterfly Feint Long II". Evidence ranks barely moved, but the invented facts are what the dense side searched for | ✓ (invention confirmed) |
+| H8 | Reranking *did* fix q11 (6→1), q12 (8→1), n17 (none→1), n23 (none→2); n20 stays at 4 with half its rows, n25 is still missed | ✗ mostly refuted |
+| H9 | not yet measured (needs the paid answer eval) | — |
+
+### What this says
+- A small cross-encoder is the biggest retrieval gain in the lab so far: +13 points hit@5 for
+  ~260 ms. It works by reading the question against the section header and body together, which
+  is exactly what rulebook questions need (their wording rarely matches the rule's).
+- Bigger rerankers are not reliably better here: each has a different source bias, and m3's
+  5.8 s isn't justified by a non-significant gain.
+- Query transforms help rulebooks (+21–26 points hit@5 for HyDE and multi) and hurt Reddit and
+  LARC, where the exact words of the question (a player, a product code) are the match. Overall
+  they cancel out. That is a routing idea (transform only for rule-type questions), not
+  something to adopt now — and it would need its own pre-registered test.
+- **Winner: R1 (MiniLM, depth 50).** Next: the paid answer eval of R0 vs R1 on dev v2 (H9),
+  then test-set use #2 for R1.
+
+## Phase 4 log — Answer eval, R0 vs R1 on dev v2 (2026-12-03, $1.23)
+
+Same generator (gpt-4.1-mini), judge (gpt-4.1, prompt v2), 92 questions. Runs:
+`results/phase4_rerank/A0-phase3`, `A1-minilm`.
+
+| subset | n | grounded R0 | grounded R1 | up/down (p) |
+|---|---|---|---|---|
+| all | 92 | 82% | 88% | 12/6 (0.24) |
+| blind | 62 | 83% | 89% | 9/5 (0.42) |
+| v1 | 30 | 80% | 87% | 3/1 (0.62) |
+| rulebook | 24 | 81% | 92% | 4/2 |
+| LARC | 20 | 85% | 90% | 3/2 |
+| Wikipedia | 23 | 89% | 87% | 0/1 |
+| Reddit | 25 | 74% | 84% | 5/1 |
+
+Answer score 83% → 89%; faithful 98% → 99%; tokens@5 1516 → 1611; generation p50 unchanged.
+
+**The 18 changed questions, read by hand (not copied from the judge):**
+- Two judge errors, in `hand_grades.jsonl` (approved by the user 2026-12-03): **n25** in R1 is an
+  abstention ("cannot determine") graded *correct*, but the evidence was never retrieved, so it
+  should be wrong. **n43**'s R0 and R1 answers say the same thing, yet R0 was graded correct and
+  R1 partial; both should be partial.
+  Corrected: **81.5% → 87.0% (+5.5), 11 up / 5 down, p=0.21.**
+- Up (11): the questions the reranker pulled into the top 5 — q11, q12, n17, n23 (edition
+  diffs and multi-row LARC), q09 and n61 (Reddit), n02 and n12 (rulebook), and three Reddit
+  partials made complete.
+- Down (5), all real:
+  - **q13:** the reranker put "high toss serve" Reddit threads above the 16 cm rule, and the
+    answer drifted into technique.
+  - **n06:** the 2026 handbook chunk fell out of the top 5, so the change wasn't reported.
+  - **n20:** the Tuttle Spring row fell out.
+  - **n50:** the Reddit post fell out.
+  - **n24:** the answer hedged on whether "Out" means short pips.
+
+  Four of the five are evidence the cross-encoder demoted.
+
+**H9** (+3–6 points, positive but probably not significant): **✓** +5.5 grounded points, the
+same direction on blind and v1, not significant at n=92 (p=0.21). Retrieval gains are
+significant; answer gains follow them but at this n can't be proven alone.
+
+**Decision:** R1 is the Phase 4 winner (adopted on the pre-registered retrieval rule; the answer
+eval agrees in direction). Next: test-set use #2 for R1 (~$0.30), once.
