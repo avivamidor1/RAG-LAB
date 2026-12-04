@@ -1,0 +1,34 @@
+{
+ "machine_note": "macOS, Qdrant in the Docker VM, CPU torch; this machine, not a production number",
+ "before": {
+  "health": 200,
+  "search": 200
+ },
+ "qdrant_stopped": {
+  "health": 503,
+  "health_status": "unavailable",
+  "health_ms": 51.0,
+  "search": 503,
+  "error": "backend_unavailable",
+  "retry_after": "5",
+  "search_ms": 24.8
+ },
+ "qdrant_restarted": {
+  "search_ok_after_s": 1.8,
+  "health": 200,
+  "api_restarted": false,
+  "api_pid_unchanged": true
+ },
+ "no_llm_key": {
+  "ask": 503,
+  "error": "llm_not_configured",
+  "search": 200,
+  "health_llm_configured": false
+ },
+ "request_timeout_50ms": {
+  "search": 504,
+  "error": "timeout",
+  "ms": 61.4,
+  "in_flight_after_1s": 0
+ }
+}

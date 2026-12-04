@@ -1,0 +1,47 @@
+{
+ "machine_note": "macOS, Qdrant in the Docker VM, CPU torch; this machine, not a production number",
+ "warmup_True": {
+  "process_start_to_healthy_s": 6.8,
+  "service_startup_s": 5.09,
+  "warmup_s": 4.16,
+  "first_request_ms": 303.1,
+  "first_request_pipeline_ms": 299.04,
+  "steady": {
+   "client_wall": {
+    "p50_ms": 290.7,
+    "p95_ms": 340.2
+   },
+   "pipeline": {
+    "p50_ms": 289.3,
+    "p95_ms": 338.6
+   },
+   "http_overhead": {
+    "p50_ms": 1.5,
+    "p95_ms": 2.4
+   }
+  },
+  "first_vs_steady_p50": 1.04
+ },
+ "warmup_False": {
+  "process_start_to_healthy_s": 2.65,
+  "service_startup_s": 0.92,
+  "warmup_s": null,
+  "first_request_ms": 4029.2,
+  "first_request_pipeline_ms": 4022.22,
+  "steady": {
+   "client_wall": {
+    "p50_ms": 285.6,
+    "p95_ms": 342.5
+   },
+   "pipeline": {
+    "p50_ms": 284.1,
+    "p95_ms": 341.1
+   },
+   "http_overhead": {
+    "p50_ms": 1.5,
+    "p95_ms": 2.0
+   }
+  },
+  "first_vs_steady_p50": 14.11
+ }
+}

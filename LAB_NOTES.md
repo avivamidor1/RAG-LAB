@@ -2035,3 +2035,108 @@ return what `run_eval` returns.
 - **Mermaid** renders on GitHub but not in every viewer, so a plain-text fallback is kept.
 - **The table depends on canonical runs:** when a phase has no test run (5, 6), the reason is
   stated next to the "—" rather than inventing a number.
+
+## Phase 7 log — Build, A0–A4, test-set use #3 (2026-12-04, $0.31)
+
+### Housekeeping
+- Dropped the Phase 6 experiment collections (`rag_lab_p3`, `_int8`, `_m32`) and their local
+  manifests. Qdrant now holds only `rag_lab_p3_idf` (398 MB on disk).
+
+### Build
+- **`phases/phase7_api/`** (FastAPI 0.165, uvicorn 0.55):
+  - `settings.py`: env/.env, API key never printed.
+  - `schemas.py`.
+  - `service.py`: one pipeline, warm-up, thread-safe graph calls, error classification.
+  - `app.py`: `/ask`, `/search`, `/health`; a gate with its own thread pool, a semaphore, a queue
+    timeout → 503 + Retry-After, and a request timeout → 504. A timed-out run keeps its slot
+    until its thread really ends.
+    - Error mapping: 401, 422, 502, 503, 504, and 500 with a request id; never a traceback.
+    - One JSON log line per request, without the question text.
+  - `bench.py`: A0–A4 against a real uvicorn subprocess.
+- **Deviation from the plan:** the table generator lives in `src/rag_lab/eval/benchmark_table.py`
+  (shared eval code, importable by a test), not `scripts/`.
+  - It reads the per-question metrics stored in each run instead of recomputing them, because
+    recomputing would mean loading every phase's index. It refuses any run scored before the
+    union-coverage ruler.
+  - It applies approved `hand_grades.jsonl`, which reproduces the logged 81.5% / 87.0%.
+- **Phases 1–3 latency:** they never recorded retrieval latency, so their dev v2 retrieval was
+  re-run (`v2-P1/2/3-latency`).
+  - Top 20 identical to the stored runs on 92/92 for each.
+  - p50 is 10 / 11 / 11 ms.
+- **Tests:** 11 new (10 API, 1 README-is-current). 159 pass.
+
+### A0 — Parity: `/search` (real server) vs the in-process run P6-default
+- Top 5 identical on **92/92**; top 20 on 91/92.
+- The one difference, n59 at rank 17, is a tie: two chunks share the 50th RRF score exactly, and
+  Qdrant alternates between them (2 different pools in 8 identical calls). It's the same
+  server-side tie order seen in Phase 6.
+
+### A1 — Latency and cold start (dev v2, sequential)
+| | warm-up on | warm-up off |
+|---|---|---|
+| process start → healthy | 6.8 s (service 5.1 s, of which warm-up 4.2 s) | 2.7 s |
+| first request | 303 ms (1.04× steady) | **4,029 ms (14×)** |
+| steady p50 / p95, client | 291 / 340 ms | 286 / 343 ms |
+| HTTP + JSON overhead p50 / p95 | **1.5 / 2.4 ms** | 1.5 / 2.0 ms |
+
+### A2 — Concurrency: 8 clients, 92 requests, by `MAX_CONCURRENCY`
+| cap | throughput | client p50 / p95 | queued p50 | pipeline p50 |
+|---|---|---|---|---|
+| 1 | 3.79 req/s | 2,129 / 2,547 ms | 1,874 ms | **287 ms** |
+| 2 | 3.91 | 2,142 / 2,480 | 1,621 | 541 |
+| 4 | 3.84 | 2,124 / 2,545 | 1,053 | 1,088 |
+| 8 | 3.69 | 2,225 / 2,594 | 0 | 2,219 |
+| 1 client, cap 2 | 3.68 | 299 / 355 | — | 296 |
+
+- Throughput is flat: one run already uses every core (torch intra-op threads), so parallel runs
+  only time-slice.
+- **By the pre-registered rule** (smallest cap within 10% of the peak), the cap is 1, now the
+  default. It also gives the lowest per-request pipeline time.
+- **Overload** (cap 1, 2 s queue timeout, 24 clients, 184 requests): 62 served, 122 rejected
+  with 503 + Retry-After. Served requests p95 2.3 s, bounded by the queue timeout instead of
+  growing with the queue.
+
+### A3 — Failure drills (real server, real Docker)
+| drill | result |
+|---|---|
+| Qdrant stopped under a running API | `/health` 503 `unavailable` in 51 ms; `/search` 503 `backend_unavailable` + Retry-After in 25 ms |
+| Qdrant restarted | `/search` 200 again after 1.8 s, `/health` 200, API not restarted (same process) |
+| no LLM key (`OPENAI_API_KEY=`) | `/ask` 503 `llm_not_configured`, `/search` 200, `/health` `llm_configured: false` |
+| request timeout 50 ms | `/search` 504 in 61 ms; `in_flight` back to 0 once the thread finished |
+| LLM failure / unexpected error | 502 / 500 with request id (unit tests: scripted `openai.APIConnectionError`, ZeroDivisionError) |
+
+### A4 — `/ask` smoke (5 dev questions, tracing on, $0.0036)
+- 5/5 returned 200.
+- Every citation label resolves to a returned source, and the `cited` flags match the labels.
+- No invalid citations; 5/5 Langfuse trace ids.
+- p50 3.0 s, mostly generation (1.1–3.7 s).
+
+### T1 — Test-set use #3: the served configuration (`phase6_qdrant`, C1) on the 42 held-out questions
+- **Retrieval** (`test-P7` vs `test-P4`): hit@5 75%, MRR 0.60, hit@20 88%; top 5 identical on
+  42/42; ranks 0/0.
+- **Answers:** grounded **82.1% vs 82.1%**; up/down 1/1 (t40 partial → correct, t42 correct →
+  partial; both faithful), p = 1.00; faithful 98%.
+- Answer texts identical on 23/42 (generator variance). Cost $0.307; retrieval p50 288 vs 279 ms.
+- Only ids and labels were read; the test set's hash is unchanged (`cc67970f341a…`).
+- The comparison is in `results/phase6_qdrant/test-P7/compare_vs_test-P4.md`.
+
+### Hypotheses
+| # | prediction | result |
+|---|---|---|
+| H1 | `/search` = run_eval top 5 on 92/92; top 20 differs only by ties | **Held.** 92/92; the 1 top-20 difference is a verified rank-50 RRF tie |
+| H2 | API adds ≤ 5 ms; cold start 5–15 s; with warm-up the first request is within 20% of steady, without it ≥ 2× | **Held.** +1.5 ms; 6.8 s; 1.04× vs 14× |
+| H3 | Throughput plateaus at ~3–5 req/s by 2–4 clients; beyond the cap, 503s instead of unbounded latency | **Held, more strongly than predicted.** The plateau (3.7–3.9 req/s) is reached at cap 1; extra concurrency only adds per-request latency |
+| H4 | Qdrant stopped → `/health` 503 within one probe, `/search` 503 (not 500); recovery without an API restart | **Held.** 51 ms / 25 ms; recovered in 1.8 s |
+| H5 | Test grounded within 82% ± 7, n.s.; generator variance dominates | **Held.** 82.1%, 1/1, retrieval identical |
+
+### Done criteria
+- **The API ships:** H1 holds, every drill returned its designed status, and 159 tests pass.
+- **`MAX_CONCURRENCY` = 1.**
+- **README:** rewritten, with the architecture (Mermaid plus a text fallback), the generated
+  benchmark table, 7 key findings with pointers to LAB_NOTES, honest limits and a quickstart.
+  `benchmark_table --check` passes, and a test enforces it.
+- **Correction while writing the README:** my draft said the audit found dev questions "written
+  with the corpus open". That's wrong. The audit found that every variant was chosen and scored
+  on the same 30 questions, plus one answer from model memory. Fixed before committing.
+- **Phase 7 closed.**
+- **Cost this phase:** $0.31 (T1) + $0.004 (A4).

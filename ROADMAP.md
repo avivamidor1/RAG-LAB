@@ -25,7 +25,7 @@ The rule: **no technique gets adopted without a number that justifies it.**
 | 4 | Reranking & query transformation ✅ | Cross-encoder rerankers, query rewriting, multi-query, HyDE, query decomposition |
 | 5 | Routing, metadata filtering & observability (LangGraph + Langfuse) ✅ | A typed LangGraph state machine replacing the hand-written pipeline: query router (source + edition/supplier extraction), metadata filters, conditional query rewriting, structured fetch for multi-row tables, an evidence grader with one corrective retry, and Langfuse traces per node (latency, scores, tokens, cost) |
 | 6 | Production search backend (Qdrant in Docker) ✅ | Moving from in-memory NumPy/BM25 to a containerized vector + sparse store: payload indexes and filtered HNSW, sparse BM25 vectors, server vs client-side fusion, HNSW recall vs exact search, quantization, persistence and incremental updates. Switch only after retrieval parity on dev v2 |
-| 7 | Production API & portfolio documentation (FastAPI + README) | A FastAPI service (`POST /ask`, `GET /health`) returning the answer, citations, applied filters and per-stage latency; model loading, concurrency and timeouts; a portfolio README with the architecture diagram, the Phase 1–7 benchmark table and the key findings |
+| 7 | Production API & portfolio documentation (FastAPI + README) ✅ | A FastAPI service (`POST /ask`, `GET /health`) returning the answer, citations, applied filters and per-stage latency; model loading, concurrency and timeouts; a portfolio README with the architecture diagram, the Phase 1–7 benchmark table and the key findings |
 | 8 | Generation | Prompting with citations, context ordering ("lost in the middle"), abstaining, long-context vs RAG, prompt caching |
 | 9 | Advanced architectures | Multi-step agentic RAG, GraphRAG / entity graphs, text-to-SQL for structured data (LARC edition diffs), embedding-model comparison and fine-tuning, multimodal |
 | 10 | Production hardening | Evals in CI, latency & cost budgets, caching, access control, prompt injection through retrieved documents |
@@ -83,7 +83,9 @@ this size. *Adopted (C1):* exact search + server-side RRF + Qdrant's live IDF mo
 the Phase 5 graph. Each response carries the answer, citations, the route and filters applied,
 per-stage latency and the trace id. The README benchmark table is generated from `results/`,
 not typed by hand: hit@5, MRR, grounded score, faithfulness and p50 latency per phase, on dev v2
-and the held-out test set.
+and the held-out test set. *Done:* `/search` matches the eval top 5 on 92/92, HTTP adds 1.5 ms,
+throughput is CPU-bound at ~3.8 req/s (cap 1), the failure drills return 503/504 as designed, and the
+test set gives grounded 82.1% (= Phase 4).
 
 ## Decision cheat-sheet (filled in as we go)
 

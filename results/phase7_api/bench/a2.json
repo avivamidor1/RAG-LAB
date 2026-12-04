@@ -1,0 +1,133 @@
+{
+ "machine_note": "macOS, Qdrant in the Docker VM, CPU torch; this machine, not a production number",
+ "caps": {
+  "1": {
+   "clients": 8,
+   "requests": 92,
+   "elapsed_s": 24.3,
+   "throughput_rps": 3.79,
+   "status_codes": {
+    "200": 92
+   },
+   "latency": {
+    "p50_ms": 2129.3,
+    "p95_ms": 2546.6
+   },
+   "queued": {
+    "p50_ms": 1873.7,
+    "p95_ms": 2218.2
+   },
+   "pipeline": {
+    "p50_ms": 286.6,
+    "p95_ms": 337.9
+   }
+  },
+  "2": {
+   "clients": 8,
+   "requests": 92,
+   "elapsed_s": 23.6,
+   "throughput_rps": 3.91,
+   "status_codes": {
+    "200": 92
+   },
+   "latency": {
+    "p50_ms": 2142.4,
+    "p95_ms": 2480.1
+   },
+   "queued": {
+    "p50_ms": 1620.7,
+    "p95_ms": 1879.4
+   },
+   "pipeline": {
+    "p50_ms": 540.9,
+    "p95_ms": 640.9
+   }
+  },
+  "4": {
+   "clients": 8,
+   "requests": 92,
+   "elapsed_s": 23.9,
+   "throughput_rps": 3.84,
+   "status_codes": {
+    "200": 92
+   },
+   "latency": {
+    "p50_ms": 2124.3,
+    "p95_ms": 2544.6
+   },
+   "queued": {
+    "p50_ms": 1052.8,
+    "p95_ms": 1341.2
+   },
+   "pipeline": {
+    "p50_ms": 1087.5,
+    "p95_ms": 1344.1
+   }
+  },
+  "8": {
+   "clients": 8,
+   "requests": 92,
+   "elapsed_s": 24.9,
+   "throughput_rps": 3.69,
+   "status_codes": {
+    "200": 92
+   },
+   "latency": {
+    "p50_ms": 2224.5,
+    "p95_ms": 2593.5
+   },
+   "queued": {
+    "p50_ms": 0.0,
+    "p95_ms": 0.0
+   },
+   "pipeline": {
+    "p50_ms": 2218.7,
+    "p95_ms": 2588.1
+   }
+  }
+ },
+ "cap2_one_client": {
+  "clients": 1,
+  "requests": 92,
+  "elapsed_s": 25.0,
+  "throughput_rps": 3.68,
+  "status_codes": {
+   "200": 92
+  },
+  "latency": {
+   "p50_ms": 298.7,
+   "p95_ms": 355.2
+  },
+  "queued": {
+   "p50_ms": 0.0,
+   "p95_ms": 0.0
+  },
+  "pipeline": {
+   "p50_ms": 296.2,
+   "p95_ms": 351.9
+  }
+ },
+ "chosen_cap": 1,
+ "overload_24_clients_queue_2s": {
+  "clients": 24,
+  "requests": 184,
+  "elapsed_s": 16.9,
+  "throughput_rps": 3.67,
+  "status_codes": {
+   "200": 62,
+   "503": 122
+  },
+  "latency": {
+   "p50_ms": 2078.9,
+   "p95_ms": 2302.8
+  },
+  "queued": {
+   "p50_ms": 1822.1,
+   "p95_ms": 1981.3
+  },
+  "pipeline": {
+   "p50_ms": 296.3,
+   "p95_ms": 355.6
+  }
+ }
+}

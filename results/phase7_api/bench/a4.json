@@ -1,0 +1,108 @@
+{
+ "machine_note": "macOS, Qdrant in the Docker VM, CPU torch; this machine, not a production number",
+ "n": 5,
+ "all_200": true,
+ "all_citations_resolve": true,
+ "traced": 5,
+ "cost_usd": 0.0036,
+ "p50_ms": 2983,
+ "config": {
+  "search": "exact",
+  "fusion": "server",
+  "bm25": "idf_modifier",
+  "reranker": "minilm",
+  "rerank_depth": 50,
+  "gen_model": "gpt-4.1-mini",
+  "router": "none",
+  "grader": "none"
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "status": 200,
+   "ms": 4460,
+   "citations": [
+    "S1"
+   ],
+   "citations_resolve": true,
+   "cited_flags_match": true,
+   "invalid_citations": [],
+   "cost_usd": 0.000951,
+   "model": "gpt-4.1-mini-2025-04-14",
+   "trace_id": true,
+   "generate_ms": 3700.0,
+   "answer_chars": 186
+  },
+  {
+   "id": "q02",
+   "status": 200,
+   "ms": 3220,
+   "citations": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "citations_resolve": true,
+   "cited_flags_match": true,
+   "invalid_citations": [],
+   "cost_usd": 0.001004,
+   "model": "gpt-4.1-mini-2025-04-14",
+   "trace_id": true,
+   "generate_ms": 2821.0,
+   "answer_chars": 306
+  },
+  {
+   "id": "q03",
+   "status": 200,
+   "ms": 2983,
+   "citations": [
+    "S3",
+    "S1",
+    "S4",
+    "S5"
+   ],
+   "citations_resolve": true,
+   "cited_flags_match": true,
+   "invalid_citations": [],
+   "cost_usd": 0.000986,
+   "model": "gpt-4.1-mini-2025-04-14",
+   "trace_id": true,
+   "generate_ms": 2693.0,
+   "answer_chars": 305
+  },
+  {
+   "id": "q04",
+   "status": 200,
+   "ms": 1601,
+   "citations": [
+    "S1"
+   ],
+   "citations_resolve": true,
+   "cited_flags_match": true,
+   "invalid_citations": [],
+   "cost_usd": 0.000266,
+   "model": "gpt-4.1-mini-2025-04-14",
+   "trace_id": true,
+   "generate_ms": 1424.0,
+   "answer_chars": 117
+  },
+  {
+   "id": "q05",
+   "status": 200,
+   "ms": 1442,
+   "citations": [
+    "S1"
+   ],
+   "citations_resolve": true,
+   "cited_flags_match": true,
+   "invalid_citations": [],
+   "cost_usd": 0.000412,
+   "model": "gpt-4.1-mini-2025-04-14",
+   "trace_id": true,
+   "generate_ms": 1095.0,
+   "answer_chars": 140
+  }
+ ]
+}

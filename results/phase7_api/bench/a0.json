@@ -1,0 +1,15 @@
+{
+ "machine_note": "macOS, Qdrant in the Docker VM, CPU torch; this machine, not a production number",
+ "backend": "qdrant",
+ "n": 92,
+ "top5_identical": 92,
+ "top20_identical": 91,
+ "top20_diffs_with_identical_score_sequence": 0,
+ "diffs": [
+  {
+   "id": "n59",
+   "first_diff": 17,
+   "top20_scores_same": false
+  }
+ ]
+}
