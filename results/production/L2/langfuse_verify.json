@@ -1,0 +1,27 @@
+{
+  "experiment_id": "2c6250af1941e911",
+  "server_means": {
+    "traces": 92,
+    "traces_with_scores": 92,
+    "scores_per_trace": [
+      2,
+      4
+    ],
+    "hit_at_5": {
+      "n": 88,
+      "mean": 0.863636
+    },
+    "mrr": {
+      "n": 88,
+      "mean": 0.694634
+    },
+    "latency_ms": {
+      "n": 92,
+      "mean": 269.508696
+    },
+    "cost_usd": {
+      "n": 92,
+      "mean": 0.0
+    }
+  }
+}

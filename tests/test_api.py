@@ -52,7 +52,7 @@ def test_thread_follow_up_is_rewritten_and_listed(index):
         second = c.post("/ask", json={"question": "and the rubber from that supplier?", "thread_id": "t-1"}).json()
         other = c.post("/ask", json={"question": "Ma Long Olympic", "thread_id": "t-2"}).json()
         assert first["rewritten"] is False and second["rewritten"] is True and other["rewritten"] is False
-        assert second["search_query"] == "tuttle spring rubber" and second["latency"]["contextualize_ms"] > 0
+        assert second["search_query"] == "tuttle spring rubber" and second["latency"]["contextualize_ms"] >= 0  # fake LLM: µs, may round to 0
         assert [k for k, _ in llm.calls] == ["generate", "contextualize", "generate", "generate"]
         turns = c.get("/threads/t-1").json()["turns"]
         assert [t["question"] for t in turns] == ["service toss height", "and the rubber from that supplier?"]

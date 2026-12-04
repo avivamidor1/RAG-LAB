@@ -1,0 +1,109 @@
+{
+  "imported: production/G0": {
+    "id": "aeb3622e17ec716b",
+    "traces": 92,
+    "hit_at_5": {
+      "n": 88,
+      "mean": 0.863636
+    },
+    "mrr": {
+      "n": 88,
+      "mean": 0.694634
+    },
+    "grounded": {
+      "n": 0,
+      "mean": null
+    }
+  },
+  "imported: phase6_qdrant/P6-default": {
+    "id": "5cd6ad7d45881898",
+    "traces": 92,
+    "hit_at_5": {
+      "n": 88,
+      "mean": 0.863636
+    },
+    "mrr": {
+      "n": 88,
+      "mean": 0.694634
+    },
+    "grounded": {
+      "n": 0,
+      "mean": null
+    }
+  },
+  "imported: phase4_rerank/A1-minilm": {
+    "id": "d0aeb00cba3e34cd",
+    "traces": 92,
+    "hit_at_5": {
+      "n": 88,
+      "mean": 0.863636
+    },
+    "mrr": {
+      "n": 88,
+      "mean": 0.694634
+    },
+    "grounded": {
+      "n": 92,
+      "mean": 0.880435
+    }
+  },
+  "imported: phase3_chunking/v2-P3-latency": {
+    "id": "4bd24ce044345c52",
+    "traces": 92,
+    "hit_at_5": {
+      "n": 88,
+      "mean": 0.727273
+    },
+    "mrr": {
+      "n": 88,
+      "mean": 0.581092
+    },
+    "grounded": {
+      "n": 0,
+      "mean": null
+    }
+  },
+  "imported: phase2_hybrid/v2-P2-latency": {
+    "id": "a69496a3abd83798",
+    "traces": 92,
+    "hit_at_5": {
+      "n": 88,
+      "mean": 0.590909
+    },
+    "mrr": {
+      "n": 88,
+      "mean": 0.492262
+    },
+    "grounded": {
+      "n": 0,
+      "mean": null
+    }
+  },
+  "imported: phase1_baseline/v2-P1-latency": {
+    "id": "cce8626badbf99c3",
+    "traces": 92,
+    "hit_at_5": {
+      "n": 88,
+      "mean": 0.511364
+    },
+    "mrr": {
+      "n": 88,
+      "mean": 0.384104
+    },
+    "grounded": {
+      "n": 0,
+      "mean": null
+    }
+  },
+  "imported: phase4_rerank/A1-minilm (hand grades applied)": {
+    "id": "f91ed571881bcbc4",
+    "grounded": {
+      "n": 92,
+      "mean": 0.869565
+    },
+    "hit_at_5": {
+      "n": 88,
+      "mean": 0.863636
+    }
+  }
+}

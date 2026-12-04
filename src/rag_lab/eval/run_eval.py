@@ -53,27 +53,58 @@ def fmt(v, pct=True) -> str:
 
 # ------------------------------------------------------------------ retrieval
 
+def retrieval_row(pipeline, q: dict, gold) -> dict:
+    t0 = time.perf_counter()
+    retrieved = pipeline.retrieve(q["question"], max(KS))
+    latency = time.perf_counter() - t0
+    m = score_question(retrieved, gold)
+    return {
+        "id": q["id"], "type": q["type"], "answerability": q["answerability"], "metrics": m,
+        "set": q.get("set"), "latency_s": round(latency, 4),
+        # per-stage timing and query-transform output, for pipelines that report them (Phase 4+)
+        "stages": dict(getattr(pipeline, "last_timing", {}) or {}),
+        "top": [{"rank": r.rank, "chunk_id": r.chunk.chunk_id, "source": r.chunk.source,
+                 "score": round(r.score, 4), "gold_doc": r.chunk.doc_id in gold.doc_ids,
+                 "tokens": context_tokens(r.chunk), "header": r.chunk.metadata.get("header", "")}
+                for r in retrieved],
+    }
+
+
 def eval_retrieval(pipeline, questions, golds) -> list[dict]:
-    rows = []
     if questions:  # warm-up: model loading and caches shouldn't count against the first question
         pipeline.retrieve(questions[0]["question"], max(KS))
-    for q in questions:
-        t0 = time.perf_counter()
-        retrieved = pipeline.retrieve(q["question"], max(KS))
-        latency = time.perf_counter() - t0
-        gold = golds[q["id"]]
-        m = score_question(retrieved, gold)
-        rows.append({
-            "id": q["id"], "type": q["type"], "answerability": q["answerability"], "metrics": m,
-            "set": q.get("set"), "latency_s": round(latency, 4),
-            # per-stage timing and query-transform output, for pipelines that report them (Phase 4+)
-            "stages": dict(getattr(pipeline, "last_timing", {}) or {}),
-            "top": [{"rank": r.rank, "chunk_id": r.chunk.chunk_id, "source": r.chunk.source,
-                     "score": round(r.score, 4), "gold_doc": r.chunk.doc_id in gold.doc_ids,
-                     "tokens": context_tokens(r.chunk), "header": r.chunk.metadata.get("header", "")}
-                    for r in retrieved],
-        })
-    return rows
+    return [retrieval_row(pipeline, q, golds[q["id"]]) for q in questions]
+
+
+def eval_langfuse(pipeline, questions, golds, args, judge_llm=None) -> tuple[list[dict], list[dict], dict]:
+    """The same per-question work as eval_retrieval (+ answer_and_judge in full mode), run as a Langfuse
+    experiment over the dataset's items. Returns (retrieval rows, answer rows, timing), in file order."""
+    from rag_lab.eval.langfuse_datasets import output_of, run_experiment, server_means
+
+    by_id = {q["id"]: q for q in questions}
+    rows, answers = {}, {}
+    pipeline.retrieve(questions[0]["question"], max(KS))  # warm-up, as in eval_retrieval
+
+    def task_row(qid: str, question: str) -> dict:
+        q = by_id[qid]  # KeyError = a dataset item that isn't in --questions: refuse to guess
+        assert q["question"] == question, f"dataset item {qid} differs from {args.questions.name}"
+        rows[qid] = retrieval_row(pipeline, q, golds[qid])
+        if judge_llm is not None:
+            answers[qid] = answer_and_judge(pipeline, judge_llm, q, args.judge_model)
+        return output_of(rows[qid], answers.get(qid))
+
+    result, secs = run_experiment(f"{args.phase}", args.run_name, task_row, args.langfuse_dataset,
+                                  description=f"run_eval --phase {args.phase} --mode {args.mode}",
+                                  metadata={"phase": args.phase, "mode": args.mode, "git": git_commit()})
+    missing = [q["id"] for q in questions if q["id"] not in rows]
+    if missing:
+        raise SystemExit(f"dataset {args.langfuse_dataset} lacks {len(missing)} questions, e.g. {missing[:3]}")
+    names = ("hit_at_5", "mrr", "latency_ms", "cost_usd") + (("grounded", "faithfulness") if judge_llm else ())
+    timing = {"experiment_s": round(secs, 2), "items": len(result.item_results),
+              "traces": sum(bool(r.trace_id) for r in result.item_results),
+              "scores_per_item": sorted({len(r.evaluations) for r in result.item_results}),
+              "server_means": server_means([r.trace_id for r in result.item_results if r.trace_id], names)}
+    return [rows[q["id"]] for q in questions], [answers[q["id"]] for q in questions if q["id"] in answers], timing
 
 
 def percentile(values: list[float], p: float) -> float:
@@ -219,6 +250,8 @@ def main() -> None:
     ap.add_argument("--run-name", help="default: timestamp + mode")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                     help="override a config field of the phase (repeatable)")
+    ap.add_argument("--langfuse-dataset", metavar="NAME",
+                    help="run as a Langfuse experiment over this dataset's items (localhost only; 1 run)")
     args = ap.parse_args()
 
     questions = [json.loads(l) for l in open(args.questions)][: args.limit]
@@ -246,16 +279,35 @@ def main() -> None:
 
     docs = load_documents({s for q in questions for s in q["sources"]})
     golds = {q["id"]: build_gold(q, docs) for q in questions}
-    retrieval_rows = eval_retrieval(pipeline, questions, golds)
+    lf_answers, lf_timing = None, None
+    t_loop = time.perf_counter()
+    if args.langfuse_dataset:
+        from rag_lab.eval.langfuse_datasets import refuse_holdout
+
+        refuse_holdout(args.questions)
+        if args.runs != 1:
+            raise SystemExit("--langfuse-dataset runs one pass (--runs 1)")
+        judge_llm = make_llm(fake=args.fake_llm) if args.mode == "full" else None
+        retrieval_rows, lf_answers, lf_timing = eval_langfuse(pipeline, questions, golds, args, judge_llm)
+    else:
+        retrieval_rows = eval_retrieval(pipeline, questions, golds)
+    loop_s = time.perf_counter() - t_loop
     with open(out / "retrieval.jsonl", "w") as f:
         f.writelines(json.dumps(r) + "\n" for r in retrieval_rows)
+    timing = {"loop_s": round(loop_s, 2), "sum_latency_s": round(sum(r["latency_s"] for r in retrieval_rows), 2),
+              **(lf_timing or {})}
+    (out / "timing.json").write_text(json.dumps(timing, indent=2))
     summary = [f"# {args.phase} — {run_name}", "",
                f"Index: `{desc['index_dir']}` ({desc['index_manifest']['n_chunks']:,} chunks, corpus "
                f"`{desc['index_manifest']['corpus_fingerprint']}`) · questions: `{args.questions.name}` "
                f"({len(questions)}) · git `{git_commit()}`", "",
                retrieval_summary(retrieval_rows, top_k)]
 
-    if args.mode == "full":
+    if args.mode == "full" and lf_answers is not None:
+        with open(out / "answers_run1.jsonl", "w") as f:
+            f.writelines(json.dumps(a, ensure_ascii=False) + "\n" for a in lf_answers)
+        summary += ["", generation_summary([lf_answers], retrieval_rows, top_k)]
+    elif args.mode == "full":
         judge_llm = make_llm(fake=args.fake_llm)
         runs = []
         for i in range(args.runs):

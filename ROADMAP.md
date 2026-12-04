@@ -26,12 +26,16 @@ The rule: **no technique gets adopted without a number that justifies it.**
 | 5 | Routing, metadata filtering & observability (LangGraph + Langfuse) ✅ | A typed LangGraph state machine replacing the hand-written pipeline: query router (source + edition/supplier extraction), metadata filters, conditional query rewriting, structured fetch for multi-row tables, an evidence grader with one corrective retry, and Langfuse traces per node (latency, scores, tokens, cost) |
 | 6 | Production search backend (Qdrant in Docker) ✅ | Moving from in-memory NumPy/BM25 to a containerized vector + sparse store: payload indexes and filtered HNSW, sparse BM25 vectors, server vs client-side fusion, HNSW recall vs exact search, quantization, persistence and incremental updates. Switch only after retrieval parity on dev v2 |
 | 7 | Production API & portfolio documentation (FastAPI + README) ✅ | A FastAPI service (`POST /ask`, `GET /health`) returning the answer, citations, applied filters and per-stage latency; model loading, concurrency and timeouts; a portfolio README with the architecture diagram, the Phase 1–7 benchmark table and the key findings |
-| 8 | Generation | Prompting with citations, context ordering ("lost in the middle"), abstaining, long-context vs RAG, prompt caching |
-| 9 | Advanced architectures | Multi-step agentic RAG, GraphRAG / entity graphs, text-to-SQL for structured data (LARC edition diffs), embedding-model comparison and fine-tuning, multimodal |
-| 10 | Production hardening | Evals in CI, latency & cost budgets, caching, access control, prompt injection through retrieved documents |
+| 8 | Production architecture, conversational agent, experiment tracking ✅ | A domain-layered package (core, ingestion, retrieval, agent, api, eval; phases frozen under experiments) with parity proven by re-runs; an idiomatic LangGraph agent (StateGraph, ChatPromptTemplates, conditional edges) with per-thread memory through a checkpointer and follow-up rewriting; Langfuse Datasets and Experiments for the eval harness |
+| 9 | Generation | Prompting with citations, context ordering ("lost in the middle"), abstaining, long-context vs RAG, prompt caching, schema-constrained citations |
+| 10 | Advanced architectures | Multi-step agentic RAG, GraphRAG / entity graphs, text-to-SQL for structured data (LARC edition diffs), embedding-model comparison and fine-tuning, multimodal |
+| 11 | Production hardening | Evals in CI, latency & cost budgets, caching, access control, prompt injection through retrieved documents, deterministic tie-breaking in the served search |
 
 _Renumbered 2026-12-01: evaluation was built into Phase 1, and the order now follows
 the Phase 1 failure modes (largest, cheapest fix first)._
+
+_Revised 2026-12-05 (Phase 8): a production-architecture and conversation phase was inserted; the
+generation, advanced-architecture and hardening topics moved to Phases 9–11._
 
 _Revised 2026-12-03 (after Phase 4): Phases 5–7 now turn `rag_lab` into an end-to-end
 production stack (LangGraph, Langfuse, Qdrant, FastAPI). The old Phase 6–9 topics moved to

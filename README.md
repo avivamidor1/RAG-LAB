@@ -163,6 +163,16 @@ curl -s localhost:8000/threads/demo-1
 Status codes: `422` bad input, `401` key, `502` LLM failed, `503` busy / Qdrant down / no LLM key,
 `504` timeout. `/health` is `200` (ok, or degraded on the in-memory fallback) or `503`.
 
+Experiment tracking (self-hosted Langfuse on `localhost:3000`, keys in `.env`; refuses any other
+host and the held-out set):
+
+```bash
+uv run python -m rag_lab.eval.langfuse_datasets upload        # dev v2 -> dataset rag-lab-dev-v2 (idempotent)
+uv run python -m rag_lab.eval.run_eval --phase production --mode retrieval \
+       --set trace=true --langfuse-dataset rag-lab-dev-v2 --run-name my-run
+uv run python -m rag_lab.eval.langfuse_datasets backfill      # past phases as imported experiments
+```
+
 Evaluate and regenerate the table:
 
 ```bash

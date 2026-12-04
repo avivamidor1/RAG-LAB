@@ -1,0 +1,29 @@
+{
+  "loop_s": 30.73,
+  "sum_latency_s": 24.79,
+  "experiment_s": 24.97,
+  "items": 92,
+  "traces": 92,
+  "scores_per_item": [
+    2,
+    4
+  ],
+  "server_means": {
+    "hit_at_5": {
+      "n": 0,
+      "mean": null
+    },
+    "mrr": {
+      "n": 0,
+      "mean": null
+    },
+    "latency_ms": {
+      "n": 0,
+      "mean": null
+    },
+    "cost_usd": {
+      "n": 0,
+      "mean": null
+    }
+  }
+}

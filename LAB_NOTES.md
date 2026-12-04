@@ -2514,3 +2514,59 @@ needs a fresh, preferably blind, dialogue set to be measured honestly.
 - **H5 holds** (after the fix): isolated, survives a restart, < 20 KB per turn. The pre-fix
   number is kept here because H5 was written against ids-only state, which the first version
   wasn't.
+
+### Milestone 3 — Langfuse Datasets + Experiments (localhost:3000, free)
+- **`eval/langfuse_datasets.py`:**
+  - `upload`: dataset `rag-lab-dev-v2`, item id `rag-lab-dev-v2__<qid>`, so a re-upload updates
+    items instead of copying them.
+  - `run_experiment`: `Langfuse.run_experiment`, `max_concurrency=1`.
+  - `server_means`: reads every trace's scores back from the server.
+  - `backfill`: imports stored runs; the task returns the stored output.
+  - **Guards:** any `eval/holdout` path is refused before it is opened; a non-localhost
+    `LANGFUSE_BASE_URL` is refused before any request.
+- **`run_eval --langfuse-dataset NAME`:**
+  - The per-question work is unchanged (`retrieval_row` now shared with the plain path).
+  - It runs as the experiment task; `results/` files are written as before, plus `timing.json`.
+- **Scores:** `hit_at_5`, `mrr` (questions with evidence, as in results/), `latency_ms`,
+  `cost_usd`; `grounded` and `faithfulness` in full mode. Run-level: means, p50 latency, total
+  cost.
+- **A wrong first read-back.** My first version queried scores by `experiment_id` and got 0. The
+  scores are on the server but don't carry that id, so it now reads them per trace and waits for
+  the asynchronous ingestion.
+
+| check | result |
+|---|---|
+| L1: upload twice | 92 items after each upload |
+| L1: holdout path / remote URL | both refused, before reading the file / before any request |
+| L2: traces | 92/92 items traced and linked to their dataset item; agent nodes nested (trace=true) |
+| L2: scores per item | 4 on the 88 questions with evidence, 2 on the 4 without (same rule as results/) |
+| L2: server means vs `results/production/L2` | hit@5 0.863636 = 0.863636, MRR 0.694634 = 0.694634, latency mean 269.509 ms = 269.509 ms |
+| L2: top 5 vs G0 | 92/92 |
+| L2: overhead outside the measured latency | (24.97 − 24.79 s) / 92 = **2.0 ms per item** |
+| backfill: P1, P2, P3, P4, P6, P8 dev runs | server hit@5 / MRR equal `results/` to 6 decimals for all six. P4 grounded: 0.880435 on the first import (judge only), **0.869565** after applying the 2 approved hand grades = the README table. The judge-only P4 import is still in Langfuse under its original name. |
+
+- **Tracing cost inside the measured latency:** L2 (trace on) mean 269.5 ms vs L2-plain (off)
+  259.4 ms, p50 292.7 vs 283.5. Unpaired runs here differ by ~12 ms with no change, so this is
+  not resolved. Phase 5's paired measure was 0.2 ms.
+
+**H6 holds** with one wording fix: "4 scores per item" is true for the items with evidence; the
+other 4 get 2 scores by design. The Langfuse experiment runner is kept. `results/` remains the
+source of truth.
+
+### Phase 8 — Summary
+| H | verdict |
+|---|---|
+| H1 refactor parity | fails as written on one clause (C1 top 5 90/92 vs a pre-restart run). Verified BM25 rank-50 ties; the code is identical to the pre-refactor commit on the same Qdrant. Post-hoc reading: **needs your confirmation** |
+| H2 single-turn parity | holds (92/92 top 5 and prompts, 0 calls, +0.48 ms) |
+| H3 follow-ups | partly: 43 → 79% hit@5 (+36 points, adopted), but 21 points below the oracle and p = 0.12 |
+| H4 rewrite cost | holds (1.14 s, $0.00015) |
+| H5 memory | holds after removing the prompt from state (3.3 KB per turn, isolated, survives a restart) |
+| H6 Langfuse | holds (server = results/ to 6 decimals, 2.0 ms per item) |
+
+Spend in Phase 8: $0.1236 (M1 + M2). No test-set use.
+
+**Follow-ups:**
+- **Contextualize v2** (keep entity names verbatim; carry the last named entity), measured on a
+  new blind dialogue set.
+- **A deterministic tie-break** for the served first stage.
+- **Optional L3** (full-mode experiment, ~$0.65).
