@@ -1564,3 +1564,115 @@ Docker at `http://localhost:3000`):
 - **Still to do:** create a `rag-lab` project in that Langfuse, generate an API key pair, and
   add `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` to `.env` (steps in `tracing.py`). Until
   then `trace=true` is a no-op.
+
+## Live tracing check (2026-12-04, free)
+- **Langfuse connection:** the user's self-hosted Langfuse at `localhost:3000`, project
+  `rag-lab`. The auth check passed. One manual trace was read back through the API: 4 spans
+  (root, `rag_retrieve`, `route`, `retrieve`), and the `retrieve` span holds the top chunks
+  and rerank scores. All 94 traces from the benchmark arrived (92 questions + warm-up +
+  the manual check).
+- **Overhead:** three retrieval runs back to back on dev v2, tracing off / on / off
+  (`results/phase5_routing/B1`–`B3`):
+
+| run | top 20 = R1 | p50 latency | p95 | latency minus rerank, p50 | graph overhead p50 |
+|---|---|---|---|---|---|
+| off (B1) | 92/92 | 279 ms | 329 ms | 12.2 ms | 0.6 ms |
+| **on (B2)** | 92/92 | 281 ms | 335 ms | **12.4 ms** | 0.7 ms |
+| off (B3) | 92/92 | 287 ms | 349 ms | 12.2 ms | 0.7 ms |
+
+  Tracing costs about **0.2 ms per question** (3 spans; exported in the background). That is
+  smaller than the 8 ms drift between the two "off" runs, and outputs are identical. H6
+  (Langfuse overhead ≤ 10 ms, no output change): **✓**.
+
+## Phase 6 — Production search backend: Qdrant in Docker (plan, 2026-12-04, before any code; pending approval)
+
+### Goal
+Move first-stage search out of Python memory into a containerized Qdrant, behind Phase 5's
+`SearchBackend` interface. Change nothing the user sees: the reranker, the generator and the
+graph stay as they are. Then measure what a real vector database adds and costs at this corpus
+size: approximate (HNSW) search, server-side fusion, quantization, filtered search and
+incremental updates. **No LLM calls: everything in this phase is free.**
+
+### What we're moving (measured)
+- 81,164 chunks:
+  - dense: 384-dim float32, unit-normalised, so dot product = cosine (125 MB);
+  - BM25: float32 weights already holding `idf · saturated tf`, 9.43M nonzeros over 143,854
+    terms.
+- Filter fields: `source`, `edition`, `group` (LARC supplier), `kind`.
+- Ports 6333 (HTTP) and 6334 (gRPC) are free on this machine.
+
+### Design: `phases/phase6_qdrant/` (imports Phase 5; changes nothing in it)
+- **`docker-compose.yml`:** one `qdrant` service. The image tag is pinned at build time,
+  must be ≥ v1.16 (needed for RRF with an explicit k), and is checked against the current
+  release. It binds to `127.0.0.1:6333/6334` and keeps its data in a named volume.
+  Pulling the image is a download (roughly 200 MB, to confirm) and needs your OK.
+- **`indexer.py`:** builds collection `rag_lab_p3` from the Phase 3 index files (no
+  re-chunking or re-embedding).
+  - One point per chunk; the point id is the chunk's row number, so results map back exactly.
+  - Named vector `dense` (384, **DOT**, not cosine, to match NumPy exactly).
+  - Sparse vector `bm25`: the stored weights for that chunk's row, **no IDF modifier** (IDF is
+    already baked in).
+  - Payload: chunk id, doc id, title, text, header, source, edition, group, kind, with
+    keyword payload indexes on the four filter fields.
+  - Records build time, points, disk size and the container's memory.
+- **`backend.py`:** `QdrantBackend` implementing `dense` / `sparse` / `fetch`.
+  - `SearchFilter` is translated to a Qdrant `Filter`. Editions become "edition in {…} OR
+    no edition", the same rule as the NumPy mask.
+  - A sparse query is the query's BM25 term ids with weight 1.0 each, so the dot product
+    *is* our BM25 score.
+  - `fetch` is a filtered `scroll` in id order.
+  - Options:
+    - `search=exact|hnsw` (`hnsw_ef`);
+    - `fusion=client|server` (server: one `query_points` call with a dense and a sparse
+      prefetch of 50 each and `RrfQuery(k=60)`);
+    - `quantization=none|int8` (scalar, with rescoring);
+    - `bm25=baked|idf_modifier` (store only the saturated tf and let Qdrant compute IDF,
+      which is the variant that stays correct under updates).
+- **`config.py`:** `Phase6Config(Phase5Config)` with `backend=numpy|qdrant` plus the options
+  above. Defaults: Qdrant, exact, client-side fusion, no quantization, baked BM25. That is the
+  parity configuration.
+- **Tests (no Docker):** `qdrant-client`'s in-memory local mode does exact search.
+  - The Qdrant backend matches `NumpyBackend` on the tiny test corpus: dense, sparse, every
+    filter combination, and fetch.
+  - Filter translation units.
+  - Server-side fusion against our `rrf()`.
+  - The indexer is idempotent: re-running it doesn't duplicate points.
+- `pipeline.py` falls back to `NumpyBackend` with a clear message if Qdrant is unreachable.
+
+### Experiments (dev v2; reference R1 = Phase 5 with every node off; all free)
+| id | what |
+|---|---|
+| Q0 | Parity: Qdrant exact + client-side fusion vs R1. Top-20 ids and scores on 92 questions; latency per stage |
+| Q1 | HNSW (m=16, ef_construct=100; hnsw_ef 64 / 128 / 256): dense top-50 recall vs exact, end-to-end metrics, latency |
+| Q2 | Server-side RRF (k=60) vs client-side: top-20 agreement, latency |
+| Q3 | int8 scalar quantization (with rescoring): container memory, top-50 recall, metrics |
+| Q4 | Filtered search: S2's oracle filters, Qdrant vs NumPy masks (exact and HNSW), plus latency on small subsets (one LARC edition ≈ 1–1.5k rows) |
+| Q5 | Updates: `bm25=idf_modifier` vs baked (parity), and add / delete one document without a rebuild (searchable at once?) |
+
+### Hypotheses (pre-registered)
+| # | prediction | confidence |
+|---|---|---|
+| H1 | Q0: exact Qdrant + client-side RRF reproduces R1's top 20 on ≥ 91/92 questions. Any difference comes from float32 summation order breaking near-ties; hit@5 and MRR are identical | high |
+| H2 | Q1: HNSW with hnsw_ef=128 gives ≥ 0.99 mean dense top-50 recall vs exact and changes the reranked top 5 on ≤ 2 questions; no significant metric change. ef=64 loses measurably more | medium-high |
+| H3 | Q0/Q2 latency: Qdrant first stage (two queries over local HTTP) p50 is 15–40 ms vs NumPy's ~11 ms, so **slower** at this size. End-to-end p50 rises ≤ 10%, because the reranker (~270 ms) dominates. Server-side fusion (one round trip) cuts first-stage time by ≥ 30% and matches client-side top 20 on ≥ 88/92 (ties broken differently) | medium |
+| H4 | Q3: int8 quantization cuts the dense vectors' memory about 4× (≈ 125 → ≈ 32 MB), with top-50 recall ≥ 0.98 after rescoring and no metric change. At 81k chunks it's unnecessary; it's a lesson for 10× the size, not something to adopt | medium |
+| H5 | Q4: exact filtered search equals the NumPy masks on 92/92. With HNSW and payload indexes, filtered top-50 recall stays ≥ 0.98 even for one LARC edition, because Qdrant switches to a payload-index scan when a filter is very selective | medium |
+| H6 | Q5: the IDF-modifier variant matches baked BM25 on ≥ 88/92 top-20 lists (Qdrant's IDF formula is the same Lucene form; `avgdl` stays fixed at build time). A new document is searchable right after upsert with no rebuild, while baked IDF is only exact after a full reindex | medium-low |
+
+### Adoption rule (pre-registered; infrastructure tier, as in Phase 5)
+- **The Qdrant backend replaces NumPy** if H1 holds (≥ 91/92 identical top 20, no metric
+  change) **and** end-to-end p50 retrieval latency rises ≤ 10%.
+- **A variant** (HNSW, server-side fusion, int8, IDF modifier) is adopted if all of these hold:
+  - ranks vs the exact Qdrant run are not worse (better ≥ worse);
+  - no source loses more than 1 question from the top 5;
+  - it delivers its stated operational benefit (latency, memory or updatability).
+- **No paid answer eval and no test-set use**, unless an adopted variant changes the top 5 on
+  more than 2 dev questions. Then one answer eval on dev, asked for first.
+
+### Risks
+- Float ties: our NumPy argpartition and Qdrant may order equal scores differently. Q0 reports
+  every mismatch with its score gap.
+- Qdrant's default RRF k is 2, not 60: set explicitly (needs ≥ v1.16).
+- Qdrant `COSINE` re-normalises vectors; `DOT` is used for exact parity.
+- Docker on macOS runs a Linux VM, so latencies include the VM network hop. They are
+  reported as "this machine", not as a production number.
