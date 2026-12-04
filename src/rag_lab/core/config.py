@@ -71,8 +71,8 @@ class RAGConfig:
     bm25: str = "idf_modifier"
     # --- conversation (Phase 8) ---------------------------------------------------------------
     contextualize_model: str = "gpt-4.1-mini"  # rewrites a follow-up into a standalone question
-    history_turns: int = 4  # how many earlier turns the rewrite reads
-    checkpointer: str = "sqlite"  # sqlite: data/checkpoints.sqlite; memory: in-process
+    history_turns: int = 3  # earlier turns the rewrite reads (6 messages)
+    checkpointer: str = "memory"  # memory: in-process; sqlite: data/checkpoints.sqlite (the API sets it)
     # --- observability -------------------------------------------------------------------------
     trace: bool = False
 

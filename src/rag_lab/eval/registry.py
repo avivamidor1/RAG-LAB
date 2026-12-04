@@ -16,6 +16,7 @@ PHASES = {
     "phase4_rerank": "rag_lab.experiments.phases.phase4_rerank.pipeline:Phase4Pipeline",
     "phase5_routing": "rag_lab.experiments.phases.phase5_routing.pipeline:Phase5Pipeline",
     "phase6_qdrant": "rag_lab.experiments.phases.phase6_qdrant.pipeline:Phase6Pipeline",
+    "production": "rag_lab.agent.graph:RAGAgent",  # Phase 8+: the served agent (one stateless turn)
 }
 
 

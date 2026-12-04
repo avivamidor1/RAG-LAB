@@ -2411,3 +2411,106 @@ it is a verified tie.
 **Follow-up worth considering:** a deterministic tie-break. Fetch the sparse top `candidates + m`
 and cut it client-side by (score, chunk id), or sort ties by id in the server query. This would
 make the served pool reproducible across restarts. Not done here, because it changes C1.
+
+### Milestone 2 — The agent (LangGraph + LangChain prompts + per-thread memory)
+- **`agent/graph.py`:** `START →(thread has earlier turns)→ contextualize → retrieve → generate
+  → END`; first turns and stateless calls skip `contextualize`. One set of nodes, compiled three
+  ways:
+  - `chat`, with a checkpointer: `ask(question, thread_id)`;
+  - `single`: `answer()`, what run_eval scores;
+  - `retrieval`: `retrieve()` / `search()`.
+
+  `RAGAgent` has the phase-pipeline interface, so it is registry entry **`production`**.
+- **`agent/state.py`:** ids and scores only, plus the answer text and finished turns.
+  - The generator's prompt is rebuilt from the hits on demand.
+  - Conversations checkpoint once per finished turn (`durability="exit"`), so a turn that fails
+    midway leaves the thread at its last complete turn.
+- **`agent/prompts.py`:** `ANSWER_PROMPT` is a `ChatPromptTemplate` that renders the Phase 3–7
+  messages byte for byte (tested, including braces in chunk text). `CONTEXTUALIZE_PROMPT` v1 reads
+  the last 3 turns, i.e. 6 messages; answers in the history are cut at 600 characters.
+- **`agent/nodes.py`:** a failed rewrite searches the raw message. `[S#]` markers are parsed into
+  typed `Citation{label, rank, chunk_id}`, which agree with the Phase 3 parser (tested).
+- **`agent/memory.py`:** `InMemorySaver` by default; `SqliteSaver` at `data/checkpoints.sqlite`
+  for the API (D3; `langgraph-checkpoint-sqlite` 3.1.3 installed).
+- **`agent/tracing.py`:** Langfuse `CallbackHandler` per invoke, with the thread id as the
+  Langfuse session. Our own LLM calls are recorded as generations. Only a localhost server is
+  used.
+- **`retrieval/search.py`:** the served search path (embed → hybrid → rerank) and
+  `build_backend` with the NumPy fallback.
+- **`api/`:** the production API on the agent.
+  - `POST /ask` takes an optional `thread_id`; without one, a turn is stateless.
+  - New `GET /threads/{id}`; responses add `citation_refs`, `search_query` and `rewritten`; new
+    setting `RAG_LAB_MEMORY`.
+  - Phase 7's API stays frozen in `experiments/phases/phase7_api`.
+- Tests: 171 → 191 (agent 12, API 8).
+
+### G0 — Single-turn parity (free, against same-day C1 per the amendment above)
+| check | result |
+|---|---|
+| top 5 vs `R0-C1` / `G0-ref` (run_eval, retrieval) | 92/92 / 92/92; metrics 92/92; top 20 88/92 and 90/92 (the rank-50 BM25 ties) |
+| top 5 vs `Phase6Pipeline` in the same process (FakeLLM answers) | 92/92 |
+| messages sent to the generator, byte-identical | 92/92 (re-checked after the state change below) |
+| LLM calls before retrieval | 0 / 92 |
+| retrieval latency, paired and interleaved (276 pairs) | agent − Phase 6 median +0.48 ms (IQR −5.3 to +8.1), slower in 54% of pairs |
+
+Unpaired p50s were too noisy to test the +5 ms claim: two runs of the same C1 code differ by
+12.7 ms. Hence the paired measurement. Graph overhead inside the agent is 0.65 ms (p50).
+
+**H2 holds.** The agent replaces `Phase6Pipeline` in the API.
+
+### M1 + M2 — 18 dialogues, last turn (gpt-4.1-mini rewrites and answers, gpt-4.1 judge; $0.1236)
+| kind | n | raw hit@5 | contextualized | oracle | raw MRR | ctx MRR | oracle MRR |
+|---|---|---|---|---|---|---|---|
+| coreference | 6 | 67% | 83% | 100% | 0.26 | 0.83 | 0.89 |
+| ellipsis / edition switch | 5 | 0% | 100% | 100% | 0.00 | 0.84 | 0.84 |
+| cross-source | 3 | 67% | 33% | 100% | 0.40 | 0.33 | 0.73 |
+| **dependent (14)** | 14 | **43%** | **79%** | 100% | 0.20 | 0.73 | 0.84 |
+| topic switch | 4 | 75% | 75% | 75% | 0.62 | 0.62 | 0.62 |
+
+- **Contextualized vs raw (dependent):** 6 wins, 1 loss on hit@5, sign test p = 0.12. MRR 0.20 →
+  0.73.
+- **Topic switches:** the rewrite changed the top 5 on 1/4 and lost no hit.
+- **Rewrite cost:** 15/18 rewrites changed the message; p50 1.14 s, $0.00015 per rewrite.
+- **Where it fails:** all three dependent misses, and the one loss to raw, come from the rewrite
+  losing or changing an entity.
+  - **d06:** dropped the supplier ("Tuttle" sat two turns back).
+  - **d13:** dropped "Harmeet Desai", the anchor that retrieves the Commonwealth Games venue
+    passage.
+  - **d14:** "corrected" *Moregard* to *Möregårdh*, which BM25 no longer matches (raw ranked the
+    evidence 5th).
+
+  d14 breaks the prompt's own rule 2 ("keep every specific term unchanged").
+- **M2 answers (last turn, judged against the dev question):** grounded 72.2% contextualized vs
+  80.6% for the stored single-turn R1 answers to the same 18 questions; faithful 94% vs 100%.
+  - The gap sits in the dialogues whose retrieval moved: d10, d11, d14.
+  - d17's answer is better than the oracle's (partial vs wrong).
+- **Spend:** $0.1236 for M1 + M2. The plan estimated ~$0.11; history turns are answered for real,
+  which the estimate missed.
+
+| H | result | verdict |
+|---|---|---|
+| H3 | raw is 57 points below the oracle (predicted ≥ 30) ✓; contextualized recovers to 21 points below (predicted ≤ 10) ✗; p = 0.12 (predicted < 0.05) ✗; topic switches change the top 5 on 1/4 (≤ 1) ✓ | **partly holds** |
+| H4 | one gpt-4.1-mini call per follow-up: +1.14 s p50, $0.00015; first turns 0 calls | **holds** |
+
+**`contextualize_query` is adopted** by the pre-registered rule: +36 points hit@5 (≥ +20) and no
+topic-switch hit lost.
+
+**Not done, deliberately:** a v2 prompt that copies entity names verbatim and keeps the last named
+supplier or player. The 18 dialogues were written by me and are now spent as a tuning set. A v2
+needs a fresh, preferably blind, dialogue set to be measured honestly.
+
+### M3 — Memory (free; real index and Qdrant, FakeLLM, SqliteSaver)
+- **Isolation:** two threads interleaved A1 B1 A2 B2 A3 B3. First turns ran no rewrite and every
+  later turn did. Each thread's history held only its own turns.
+- **Restart:** a second process continued thread A from the same file. It saw A's 3 turns, not
+  B's, and rewrote the follow-up. Afterwards A had 4 turns and B still 3.
+- **Size, first version:** 43 KB of SQLite per turn, with the latest checkpoint at 12.5 KB.
+  - Cause 1: I had kept the generator's prompt in the state (~9 KB of source text). That broke
+    the plan's ids-only design.
+  - Cause 2: LangGraph checkpointed after every node, 4 per turn.
+- **Size, after the fix:** the prompt is rebuilt from hits and checkpoints are written per turn.
+  Now 2.4–3.3 KB per turn and ≤ 3.3 KB for the latest checkpoint. G0 was re-run afterwards: still
+  92/92.
+- **H5 holds** (after the fix): isolated, survives a restart, < 20 KB per turn. The pre-fix
+  number is kept here because H5 was written against ids-only state, which the first version
+  wasn't.

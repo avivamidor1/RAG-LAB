@@ -1,0 +1,110 @@
+{
+  "write": {
+    "turns": [
+      {
+        "thread": "thread-A",
+        "turn": 1,
+        "llm_nodes": [
+          "generate"
+        ],
+        "bytes_added": 2448,
+        "latest_checkpoint_bytes": 2404,
+        "history_questions": [
+          "Which rubber brands from Tuttle are in the LARC 2017A?"
+        ]
+      },
+      {
+        "thread": "thread-B",
+        "turn": 1,
+        "llm_nodes": [
+          "generate"
+        ],
+        "bytes_added": 2615,
+        "latest_checkpoint_bytes": 2571,
+        "history_questions": [
+          "Under the 2026 ITTF Handbook, who keeps a half-size replica of a World Championships trophy?"
+        ]
+      },
+      {
+        "thread": "thread-A",
+        "turn": 2,
+        "llm_nodes": [
+          "contextualize",
+          "generate"
+        ],
+        "bytes_added": 3010,
+        "latest_checkpoint_bytes": 2966,
+        "history_questions": [
+          "Which rubber brands from Tuttle are in the LARC 2017A?",
+          "Do they make rubbers named after the seasons?"
+        ]
+      },
+      {
+        "thread": "thread-B",
+        "turn": 2,
+        "llm_nodes": [
+          "contextualize",
+          "generate"
+        ],
+        "bytes_added": 3079,
+        "latest_checkpoint_bytes": 3035,
+        "history_questions": [
+          "Under the 2026 ITTF Handbook, who keeps a half-size replica of a World Championships trophy?",
+          "Which trophies does that apply to?"
+        ]
+      },
+      {
+        "thread": "thread-A",
+        "turn": 3,
+        "llm_nodes": [
+          "contextualize",
+          "generate"
+        ],
+        "bytes_added": 3318,
+        "latest_checkpoint_bytes": 3273,
+        "history_questions": [
+          "Which rubber brands from Tuttle are in the LARC 2017A?",
+          "Do they make rubbers named after the seasons?",
+          "What pimple type is each of those four season rubbers in that edition?"
+        ]
+      },
+      {
+        "thread": "thread-B",
+        "turn": 3,
+        "llm_nodes": [
+          "contextualize",
+          "generate"
+        ],
+        "bytes_added": 3315,
+        "latest_checkpoint_bytes": 3270,
+        "history_questions": [
+          "Under the 2026 ITTF Handbook, who keeps a half-size replica of a World Championships trophy?",
+          "Which trophies does that apply to?",
+          "Was it the same in the 2025 handbook?"
+        ]
+      }
+    ],
+    "rewrite_only_on_follow_ups": true,
+    "threads_isolated": true,
+    "max_bytes_added_per_turn": 3318,
+    "max_latest_checkpoint_bytes": 3273
+  },
+  "restart": {
+    "history_before": {
+      "A": 3,
+      "B": 3
+    },
+    "rewrote": true,
+    "history_after": {
+      "A": 4,
+      "B": 3
+    },
+    "a_questions": [
+      "Which rubber brands from Tuttle are in the LARC 2017A?",
+      "Do they make rubbers named after the seasons?",
+      "What pimple type is each of those four season rubbers in that edition?",
+      "Which of them is the slowest?"
+    ],
+    "ok": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "n": 92,
+  "same_top5": 92,
+  "same_messages": 92,
+  "llm_calls_before_retrieval": 0,
+  "differing": [],
+  "paired_latency_ms": {
+    "n_pairs": 276,
+    "median_agent_minus_p6": 0.48,
+    "p25": -5.32,
+    "p75": 8.11,
+    "agent_slower_share": 0.536
+  }
+}

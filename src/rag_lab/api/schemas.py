@@ -1,0 +1,105 @@
+"""Request and response bodies (the OpenAPI schema at /docs comes from these)."""
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+THREAD_ID = r"^[A-Za-z0-9_-]{1,64}$"  # chosen by the client; no user accounts here
+
+
+class SearchRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=1000)
+    top_k: int = Field(default=5, ge=1, le=20)
+    include_text: bool = False
+
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=1000)
+    top_k: int = Field(default=5, ge=1, le=10)
+    include_text: bool = False
+    # Optional. Absent: a stateless single turn. Present: the conversation with that id is continued
+    # (or started, if new); follow-ups are rewritten into standalone questions before the search.
+    thread_id: str | None = Field(default=None, pattern=THREAD_ID)
+
+
+class Source(BaseModel):
+    label: str  # "S1": the marker the answer cites
+    rank: int
+    chunk_id: str
+    doc_id: str
+    source: str  # rulebook | larc | wikipedia | reddit
+    title: str
+    header: str
+    edition: str | None = None
+    score: float  # cross-encoder score
+    cited: bool = False
+    text: str | None = None
+
+
+class Citation(BaseModel):
+    label: str  # "S2", as written in the answer
+    rank: int  # 2: the source it points at
+    chunk_id: str
+
+
+class Timings(BaseModel):
+    contextualize_ms: float = 0.0  # follow-up rewrite (0 on first turns and stateless calls)
+    search_ms: float  # query embedding + first-stage hybrid search
+    rerank_ms: float
+    generate_ms: float = 0.0
+    graph_overhead_ms: float
+    total_ms: float  # inside the pipeline, excluding queueing
+    queued_ms: float = 0.0
+
+
+class SearchResponse(BaseModel):
+    request_id: str
+    question: str
+    sources: list[Source]
+    latency: Timings
+    backend: str
+
+
+class AskResponse(SearchResponse):
+    answer: str
+    citations: list[str]  # labels cited, in order of first use
+    citation_refs: list[Citation]  # the same, resolved to chunks
+    invalid_citations: list[str]  # labels cited that weren't in the context
+    thread_id: str | None = None
+    search_query: str  # what was searched: the question, or its standalone rewrite on a follow-up
+    rewritten: bool
+    model: str
+    cost_usd: float
+    trace_id: str | None = None
+
+
+class TurnOut(BaseModel):
+    question: str
+    search_query: str
+    answer: str
+    cited: list[str]
+
+
+class ThreadResponse(BaseModel):
+    thread_id: str
+    turns: list[TurnOut]
+
+
+class HealthResponse(BaseModel):
+    status: Literal["ok", "degraded", "starting", "unavailable"]
+    backend: str
+    qdrant: dict
+    models_loaded: bool
+    llm_configured: bool
+    startup_s: float | None = None
+    warmup_s: float | None = None
+    max_concurrency: int
+    in_flight: int
+    config: dict
+    git: str | None = None
+
+
+class ErrorResponse(BaseModel):
+    error: str
+    detail: str
+    request_id: str

@@ -70,6 +70,9 @@ ROWS = [
     Row(7, "Served by FastAPI (`/ask`, `/search`, `/health`)",
         Cell("phase6_qdrant/P6-default", None, "the API's /search returns this run's top 5 on 92/92 (A0)"),
         Cell("phase6_qdrant/test-P7", "phase6_qdrant/test-P7")),
+    Row(8, "LangGraph agent, per-thread memory; single turn = Phase 7 (G0)",
+        Cell("production/G0", None, "single turn sends Phase 7's prompt byte for byte on 92/92 (G0), answers not re-run"),
+        Cell(None, None, "no test use: the single-turn system is unchanged")),
 ]
 
 
