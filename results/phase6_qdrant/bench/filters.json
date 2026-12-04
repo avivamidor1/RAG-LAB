@@ -1,0 +1,108 @@
+{
+ "container_mem_mib": 408.3,
+ "n_oracle_filtered": 90,
+ "exact": {
+  "dense_same_order": 90,
+  "dense_same_set": 90,
+  "sparse_same_order": 51,
+  "mean_recall@50": 1.0,
+  "min_recall@50": 1.0,
+  "numpy_masked": {
+   "p50_ms": 2.14,
+   "p95_ms": 2.77
+  },
+  "qdrant": {
+   "p50_ms": 2.15,
+   "p95_ms": 4.93
+  },
+  "one_larc_edition": {
+   "filters": [
+    {
+     "sources": [
+      "larc"
+     ],
+     "editions": [
+      "2017A"
+     ]
+    },
+    {
+     "sources": [
+      "larc"
+     ],
+     "editions": [
+      "2018B"
+     ]
+    },
+    {
+     "sources": [
+      "larc"
+     ],
+     "editions": [
+      "2026-04"
+     ]
+    }
+   ],
+   "rows": [
+    1527,
+    1566,
+    41
+   ],
+   "mean_recall@50": 1.0,
+   "min_recall@50": 1.0,
+   "p50_ms": 1.94,
+   "p95_ms": 3.37
+  }
+ },
+ "hnsw128": {
+  "dense_same_order": 71,
+  "dense_same_set": 71,
+  "sparse_same_order": 51,
+  "mean_recall@50": 0.984,
+  "min_recall@50": 0.78,
+  "numpy_masked": {
+   "p50_ms": 1.93,
+   "p95_ms": 2.69
+  },
+  "qdrant": {
+   "p50_ms": 1.93,
+   "p95_ms": 3.2
+  },
+  "one_larc_edition": {
+   "filters": [
+    {
+     "sources": [
+      "larc"
+     ],
+     "editions": [
+      "2017A"
+     ]
+    },
+    {
+     "sources": [
+      "larc"
+     ],
+     "editions": [
+      "2018B"
+     ]
+    },
+    {
+     "sources": [
+      "larc"
+     ],
+     "editions": [
+      "2026-04"
+     ]
+    }
+   ],
+   "rows": [
+    1527,
+    1566,
+    41
+   ],
+   "mean_recall@50": 1.0,
+   "min_recall@50": 1.0,
+   "p50_ms": 1.67,
+   "p95_ms": 3.04
+  }
+ }
+}

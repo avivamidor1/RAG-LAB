@@ -1,0 +1,172 @@
+{
+ "container_mem_mib": 408.1,
+ "exact": {
+  "p50_ms": 4.35,
+  "p95_ms": 5.81
+ },
+ "ef16": {
+  "mean_recall@50": 0.8302,
+  "min_recall@50": 0.12,
+  "questions_below_1": 77,
+  "mean_tie_recall@50": 0.8302,
+  "min_tie_recall@50": 0.12,
+  "questions_tie_below_1": 77,
+  "worst": [
+   [
+    0.12,
+    "n46"
+   ],
+   [
+    0.3,
+    "n33"
+   ],
+   [
+    0.32,
+    "n14"
+   ],
+   [
+    0.4,
+    "n21"
+   ],
+   [
+    0.4,
+    "q11"
+   ]
+  ],
+  "top10_changed": 40,
+  "p50_ms": 2.41,
+  "p95_ms": 4.02
+ },
+ "ef32": {
+  "mean_recall@50": 0.833,
+  "min_recall@50": 0.12,
+  "questions_below_1": 76,
+  "mean_tie_recall@50": 0.833,
+  "min_tie_recall@50": 0.12,
+  "questions_tie_below_1": 76,
+  "worst": [
+   [
+    0.12,
+    "n46"
+   ],
+   [
+    0.32,
+    "n14"
+   ],
+   [
+    0.32,
+    "n33"
+   ],
+   [
+    0.4,
+    "n21"
+   ],
+   [
+    0.4,
+    "q11"
+   ]
+  ],
+  "top10_changed": 40,
+  "p50_ms": 2.15,
+  "p95_ms": 4.88
+ },
+ "ef64": {
+  "mean_recall@50": 0.9017,
+  "min_recall@50": 0.34,
+  "questions_below_1": 63,
+  "mean_tie_recall@50": 0.9017,
+  "min_tie_recall@50": 0.34,
+  "questions_tie_below_1": 63,
+  "worst": [
+   [
+    0.34,
+    "n14"
+   ],
+   [
+    0.38,
+    "n33"
+   ],
+   [
+    0.38,
+    "n46"
+   ],
+   [
+    0.42,
+    "n21"
+   ],
+   [
+    0.52,
+    "q11"
+   ]
+  ],
+  "top10_changed": 27,
+  "p50_ms": 2.69,
+  "p95_ms": 5.42
+ },
+ "ef128": {
+  "mean_recall@50": 0.9546,
+  "min_recall@50": 0.44,
+  "questions_below_1": 46,
+  "mean_tie_recall@50": 0.9546,
+  "min_tie_recall@50": 0.44,
+  "questions_tie_below_1": 46,
+  "worst": [
+   [
+    0.44,
+    "n21"
+   ],
+   [
+    0.58,
+    "n33"
+   ],
+   [
+    0.66,
+    "q14"
+   ],
+   [
+    0.72,
+    "n14"
+   ],
+   [
+    0.78,
+    "n49"
+   ]
+  ],
+  "top10_changed": 18,
+  "p50_ms": 2.34,
+  "p95_ms": 4.73
+ },
+ "ef256": {
+  "mean_recall@50": 0.9761,
+  "min_recall@50": 0.46,
+  "questions_below_1": 33,
+  "mean_tie_recall@50": 0.9761,
+  "min_tie_recall@50": 0.46,
+  "questions_tie_below_1": 33,
+  "worst": [
+   [
+    0.46,
+    "n21"
+   ],
+   [
+    0.76,
+    "q14"
+   ],
+   [
+    0.82,
+    "n49"
+   ],
+   [
+    0.88,
+    "n46"
+   ],
+   [
+    0.9,
+    "n22"
+   ]
+  ],
+  "top10_changed": 12,
+  "p50_ms": 2.05,
+  "p95_ms": 3.85
+ }
+}

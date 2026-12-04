@@ -1584,7 +1584,7 @@ Docker at `http://localhost:3000`):
   smaller than the 8 ms drift between the two "off" runs, and outputs are identical. H6
   (Langfuse overhead ≤ 10 ms, no output change): **✓**.
 
-## Phase 6 — Production search backend: Qdrant in Docker (plan, 2026-12-04, before any code; pending approval)
+## Phase 6 — Production search backend: Qdrant in Docker (plan, 2026-12-04, before any code; approved)
 
 ### Goal
 Move first-stage search out of Python memory into a containerized Qdrant, behind Phase 5's
@@ -1676,3 +1676,221 @@ incremental updates. **No LLM calls: everything in this phase is free.**
 - Qdrant `COSINE` re-normalises vectors; `DOT` is used for exact parity.
 - Docker on macOS runs a Linux VM, so latencies include the VM network hop. They are
   reported as "this machine", not as a production number.
+
+## Phase 6 log — Build and experiments Q0–Q5 (2026-12-04, dev v2, free)
+
+### Build
+- **Qdrant:** `qdrant/qdrant:v1.20.3` (295 MB image, more than the ~200 MB estimate), pinned in
+  `docker-compose.yml`. Bound to 127.0.0.1, telemetry off, named volume, healthcheck through
+  bash's `/dev/tcp` (the image has no curl or wget). `qdrant-client` 1.20.0.
+- **`phases/phase6_qdrant/`:**
+  - `config.py`: `Phase6Config(Phase5Config)`, defaults to the parity configuration.
+  - `indexer.py`: Phase 3 index → collection, idempotent (fixed ids, completeness check).
+  - `backend.py`: `QdrantBackend` with `dense` / `sparse` / `fetch` and server-side `hybrid`.
+  - `pipeline.py`: Phase 5's graph; falls back to NumPy if Qdrant is unreachable or the
+    collection is incomplete.
+  - `bench.py`: first-stage measurements for Q0–Q5 → `results/phase6_qdrant/bench/`.
+- **Tests:** 12 new, no Docker (qdrant-client's in-memory mode). 147 tests pass.
+- **Indexing:** 80,341 points (the R1 variant `wk_windows`; R1 was always 80,341, not 81,164
+  as I wrote in a summary). Upload 33 s, optimise 2 s, 5 segments.
+  - On disk: 398 MB = dense 118 + payload 109 + BM25 vectors 60 + BM25 inverted index 59 +
+    payload indexes 9 + HNSW links 2.
+  - Container RAM with one collection: ~380 MB at rest.
+- **Found while testing — Qdrant's RRF counts ranks from 0:** score = 1/(k + rank₀), while
+  Phase 2's `rrf()` uses 1/(k + rank₁). Checked on both the server and local mode. So the
+  server-side query uses `Rrf(k = rrf_k + 1)`, which gives our formula to the last bit. Without
+  this, "k=60" on the server would silently be our k=59.
+- **Collections:**
+  - `rag_lab_p3`: baked BM25, float32.
+  - `rag_lab_p3_int8`: Q3.
+  - `rag_lab_p3_idf`: Q5.
+  - `rag_lab_p3_m32`: exploratory, see Q1.
+
+### Q0 — Parity: exact Qdrant + client-side RRF vs R1
+| | top-20 identical (ids) | top-5 identical | hit@5 / MRR | ranks better/worse | first stage (`retrieve_s`, incl. query embedding) p50 | end-to-end p50 |
+|---|---|---|---|---|---|---|
+| R1 (S0-parity) | — | — | 86% / 0.69 | — | 11.5 ms | 282 ms |
+| NumPy via Phase 6 (2 runs) | 92/92 | 92/92 | 86% / 0.69 | 0/0 | 11.3 / 11.1 ms | 276 / 280 ms |
+| **Qdrant exact (2 runs)** | **84/92** | **92/92** | 86% / 0.69 | 0/0 | 21.1 / 20.4 ms | 291 / 286 ms |
+
+What differs, by retriever (`bench parity`, top 50, before reranking):
+- **Dense:** identical on 92/92 (same order, max score difference 1.5e-7).
+- **BM25:** same order on 38/92 and same set on 77/92. Every disagreement is a near-tie
+  (|Δ| ≤ 1e-5): float32 sums in another order, then ties broken differently at the 50 cut.
+  - Such ties are common here. The same LARC row or rulebook section in several editions has
+    near-identical term weights.
+  - The 8 changed top-20 lists differ from rank 6 to 19, in LARC/rulebook rows of other
+    editions and one Wikipedia lead.
+- **Latency per call:**
+
+  | | NumPy | Qdrant over HTTP |
+  |---|---|---|
+  | dense | 2.5 ms | 4.6 ms |
+  | sparse | 0.8 ms | 2.2 ms |
+
+  The ~+3.5 ms per query pair is the Docker VM round trip plus serialisation.
+
+### Q1 — HNSW (m=16, ef_construct=100) vs exact, dense top-50 recall (`bench hnsw`)
+| hnsw_ef | mean recall@50 | min | questions < 1 | top-10 changed | dense p50 | e2e: top-20 identical / top-5 changed / ranks better–worse |
+|---|---|---|---|---|---|---|
+| exact | 1 | 1 | 0 | 0 | 4.4 ms | — |
+| 64 | 0.902 | 0.34 | 63 | 27 | 1.6–2.7 ms | 63/92 · 5 · 1/1 |
+| 128 | 0.955 | 0.44 | 46 | 18 | 2.2–2.5 ms | 77/92 · 2 · 0/2 (p=0.50) |
+| 256 | 0.976 | 0.46 | 33 | 12 | 2.1–2.6 ms | 84/92 · 0 · 0/0 |
+| 512 | 0.988 | 0.76 | 21 | 7 | 2.9 ms | — |
+
+- **Recall is much worse than typical** (≥ 0.99 at ef=128 is common at this size). Equal scores
+  don't explain it: a tie-aware recall, where any result scoring at least the exact 50th
+  counts, gives the same numbers.
+- Exact duplicate vectors don't explain it either: only 174 of 80,341 have one.
+- **The misses are near-duplicates:** n21 misses 25 LARC rows, q14 and n14 rulebook sections,
+  n33 Wikipedia. These are the same row or section in 10–30 editions, differing only in the
+  header. Dense clusters of near-copies fill each other's neighbour lists, which hurts how the
+  graph is traversed.
+- **Exploratory check (not pre-registered):** `m=32, ef_construct=256`.
+
+  | hnsw_ef | mean recall@50 | min |
+  |---|---|---|
+  | 128 | 0.981 | 0.76 |
+  | 256 | 0.992 | 0.88 |
+  | 512 | 0.996 | 0.94 |
+
+  A denser graph helps but is still not lossless.
+
+### Q2 — Server-side RRF (one request) vs client-side (two requests + `rrf()`)
+| | client p50 / p95 | server p50 / p95 | change |
+|---|---|---|---|
+| HTTP | 6.1 / 8.8 ms | 4.6 / 8.5 ms | −26% |
+| gRPC | 4.7 / 5.9 ms | 3.5 / 4.4 ms | −27% |
+
+- **Before reranking:** same top-20 order on 28/92 and same top-50 set on 73/92. Scores agree
+  to 3e-9.
+  - Every difference is an exact RRF tie: a chunk at rank r in dense only scores exactly the
+    same as one at rank r in BM25 only. Qdrant orders those differently.
+- **End to end:**
+  - top-20 identical 87/92; top 5 identical 92/92; 0/0 ranks;
+  - `retrieve_s` 17.3 vs 21.1 ms (−18%, including the embedding).
+
+### Q3 — int8 scalar quantization (quantile 0.99, `always_ram`, rescoring)
+- **Size:** the quantized copy is **29 MB vs 118 MB** of float32 (4.1×). But the originals are
+  kept for rescoring, so on disk the collection grows 398 → 426 MB. RAM only falls if the
+  originals move to disk (`on_disk=true`), which wasn't tested.
+- **Recall vs exact:**
+
+  | search | mean recall@50 | dense p50 |
+  |---|---|---|
+  | HNSW ef=128, int8 | 0.950 | 5.0 ms |
+  | HNSW ef=128, int8, oversampling 2 | 0.950 | 3.2 ms |
+  | HNSW ef=128, float32 | 0.955 | 2.2 ms |
+  | exact + int8 + rescore | 1.000 | 4.1 ms |
+
+  Almost all the loss is HNSW's, not int8's.
+- **End to end:** top 5 changed on 2 questions; ranks 0/1; slower (`retrieve_s` 23.7 ms).
+
+### Q4 — Filtered search, S2's oracle filters (90 filtered questions)
+| | dense same order as the NumPy mask | BM25 same order | dense mean recall@50 (min) | one LARC edition (41–1,566 rows): recall | p50 Qdrant / NumPy |
+|---|---|---|---|---|---|
+| exact | **90/90** | 51/90 (near-ties, as in Q0) | 1.000 (1.00) | 1.000 | 2.2 / 2.1 ms |
+| HNSW ef=128 | 71/90 | 51/90 | 0.984 (0.78) | **1.000** | 1.9 / 1.9 ms |
+
+For very selective filters, Qdrant's planner switches from the graph to a payload-index scan,
+so a single LARC edition is searched exactly even in HNSW mode.
+
+### Q5 — Updates: `bm25=idf_modifier` vs baked
+- **Same formula:** scores agree to 1e-5 (float32).
+  - BM25 top 50: same order on 42/92 and same set on 75/92, with every disagreement a near-tie.
+  - Fused top 20: 53/92.
+  - End to end: top-20 identical 83/92, top 5 changed on 1 (q07: a non-gold Wikipedia chunk at
+    rank 4 left the 50-candidate pool at a tie; gold still at rank 1), ranks 0/0.
+- **Live update** (one made-up document with a new term, upserted into `rag_lab_p3_idf`):
+  - Upsert took 8 ms and the document was found by the new term and by its vector at once.
+  - Its score was 20.507418 against my hand computation of 20.507417. That hand computation
+    uses N+1 documents, so Qdrant's IDF already counted the new point.
+  - Delete took 12 ms; the document was gone immediately and the count was back to 80,341.
+  - With baked weights, every other chunk's IDF would stay stale until a full re-index.
+
+### Combined (the variants that pass the variant rule, together)
+| run | top-5 changed vs exact | ranks | hit@5 / MRR | `retrieve_s` p50 | e2e p50 |
+|---|---|---|---|---|---|
+| C1: server fusion + idf_modifier, exact | 1 (q07) | 0/0 | 86% / 0.69 | 18.4 ms | 277 ms |
+| C2: C1 + HNSW ef=256 | 1 (q07) | 0/0 | 86% / 0.69 | 15.1 ms | 279 ms |
+
+### Hypotheses
+| # | prediction | result |
+|---|---|---|
+| H1 | ≥ 91/92 identical top 20, differences from float ties, metrics identical | **Failed as written: 84/92.** The mechanism was right (dense exact; every BM25 disagreement a near-tie ≤ 1e-5) but I underestimated how often it happens: near-duplicate chunks across editions tie often. Top 5 identical 92/92, metrics identical, 0/0 ranks |
+| H2 | ef=128: recall ≥ 0.99, top 5 changed ≤ 2, no metric change; ef=64 worse | **Recall failed (0.955).** Top 5 changed exactly 2 (holds), ranks 0/2 p=0.50 (no significant change), ef=64 worse (holds). Cause: near-duplicate clusters; m=32 helps |
+| H3 | Qdrant slower (15–40 ms first stage vs ~11); e2e +≤ 10%; server fusion −≥ 30% and ≥ 88/92 top-20 agreement | **Mostly held.** Slower: +9–10 ms per query (21 vs 11 ms). E2E +3–5% (286–291 vs 276–280 ms). Server fusion −26/27%: **missed 30%**. Agreement 87/92: **missed 88 by one**, and every difference is a tie |
+| H4 | int8 cuts dense memory ~4×, recall ≥ 0.98, no metric change, don't adopt | **Partly.** The quantized copy is 4.1× smaller, but with originals kept for rescoring nothing is saved. Recall 0.950 (fails) but that's HNSW's loss; int8 itself costs 0.005. No metric change; not adopted (as predicted) |
+| H5 | Exact filtered = masks; HNSW filtered recall ≥ 0.98 even for one LARC edition | **Held** for dense: 90/90 identical; HNSW 0.984 mean, 1.000 on single editions. BM25 differs only by Q0's near-ties |
+| H6 | IDF modifier ≈ baked (≥ 88/92 top 20); new doc searchable at once | **Formula and updates held** (scores agree to 1e-5; live IDF verified to 6 digits). **List agreement failed:** 83/92 top-20 identical, from the same near-ties |
+
+### Adoption (pre-registered rule, applied as written)
+- **Qdrant replaces NumPy:** needs H1 (≥ 91/92 identical top 20) **and** e2e p50 +≤ 10%.
+  Latency passes (+3–5%). **H1 fails (84/92), so by the rule as written, Qdrant does not
+  replace NumPy.**
+  - What the 8 differences are: chunks with near-equal BM25 scores ranked differently. They
+    show up at ranks 6–19 and never reach the top 5, which the generator reads.
+  - Proposed amendment, **post-hoc and so only on your approval:** define parity as
+    "dense identical, every sparse disagreement a near-tie (|Δ| ≤ 1e-5), top 5 identical,
+    metrics identical". Q0 meets that on 92/92.
+  - Without the amendment, NumPy stays the reference and Qdrant stays an option.
+- **Variants** (each against exact Qdrant: better ≥ worse, no source −>1 in the top 5, delivers
+  its benefit):
+
+  | variant | ranks | top 5 changed | benefit | rule |
+  |---|---|---|---|---|
+  | HNSW ef=64 | 1/1 | 5 | ~2 ms per query | passes on the letter; fails the "> 2 top-5 changes" eval trigger |
+  | HNSW ef=128 | 0/2 | 2 | ~3 ms | **fails** (better < worse) |
+  | HNSW ef=256 | 0/0 | 0 | −4.5 ms `retrieve_s` | passes |
+  | server fusion | 0/0 | 0 | −18% `retrieve_s`, one round trip | **passes** |
+  | int8 | 0/1 | 2 | none as configured | **fails** |
+  | idf_modifier | 0/0 | 1 | live IDF under upserts/deletes | **passes** |
+
+- **Recommendation:**
+  - Adopt **server fusion + idf_modifier on exact search (C1)** as the Phase 7 serving
+    configuration.
+  - Keep HNSW off at this size. ef=256 passes, but it saves 3–4 ms of ~280 and its recall loss
+    falls on exactly the small sources (LARC, rulebook, Wikipedia) that R1 is good at.
+  - Revisit HNSW with `m=32, ef_construct=256` past ~1M chunks, where exact search stops being
+    a few milliseconds.
+- **No paid answer eval and no test-set use:** no candidate changes the top 5 on more than 2
+  dev questions (C1: 1).
+
+### What this says
+1. **Exact search is a viable default at this size.** 4 ms for 80k × 384 dimensions.
+2. **"Identical results" is a stronger claim than "same quality".** Ranked retrieval over
+   near-duplicate documents has many ties, and any two engines break ties differently. The
+   parity test that holds up checks quality metrics plus the top k the generator reads, and
+   explains every remaining difference.
+3. **The surprises came from the data, not from Qdrant.** Edition-repeated content made HNSW
+   worse than usual. Qdrant's 0-based RRF ranks would have silently changed k.
+4. **Quantization only saves memory if the originals leave RAM.** Rescoring needs them
+   somewhere.
+
+## Phase 6 — Decision (2026-12-04, approved)
+1. **Parity amendment accepted (post-hoc, flagged as such).** Backend parity now means four
+   things:
+   - dense results identical;
+   - every BM25 disagreement a near-tie (|Δ| ≤ 1e-5);
+   - top 5 identical;
+   - metrics identical.
+
+   Q0 meets this on 92/92, so **Qdrant replaces NumPy** as the serving backend. NumPy stays
+   the fallback and the R1 reference.
+2. **C1 is the `Phase6Config` default:** exact search, server-side RRF (k + 1 for Qdrant's
+   0-based ranks), Qdrant's IDF modifier (collection `rag_lab_p3_idf`).
+   - Off at 80k chunks: HNSW (exact search takes ~4 ms) and int8 (no RAM saving while the
+     originals stay in RAM).
+   - The Q0 parity configuration remains `--set fusion=client --set bm25=baked`, and `bench.py`
+     measures against it.
+3. **Confirmation run `P6-default`:**
+   - top 20 identical to C1 on 91/92 (one tie reordered between runs: server-side ties aren't
+     ordered deterministically);
+   - top 5 vs R1 changed only on q07 (non-gold, gold still rank 1);
+   - hit@5 76/92 vs R1 76/92; e2e p50 291 ms.
+4. **No paid answer eval and no test-set use #3:** the top 5 changes on 1 dev question (≤ 2).
+5. **Phase 6 closed.**
+   - Collections left in Qdrant: `rag_lab_p3_idf` (default), plus `rag_lab_p3`,
+     `rag_lab_p3_int8` and `rag_lab_p3_m32` (experiments; they can be dropped).
+   - New tests: 13; suite 148 passed.

@@ -1,0 +1,31 @@
+{
+ "container_mem_mib": 397.9,
+ "http": {
+  "client": {
+   "p50_ms": 6.12,
+   "p95_ms": 8.83
+  },
+  "server": {
+   "p50_ms": 4.55,
+   "p95_ms": 8.53
+  },
+  "top20_same_order": 28,
+  "top50_same_set": 73,
+  "top50_diffs_all_ties": 90,
+  "max_score_diff": 2.7239609214080307e-09
+ },
+ "grpc": {
+  "client": {
+   "p50_ms": 4.74,
+   "p95_ms": 5.88
+  },
+  "server": {
+   "p50_ms": 3.47,
+   "p95_ms": 4.44
+  },
+  "top20_same_order": 32,
+  "top50_same_set": 74,
+  "top50_diffs_all_ties": 91,
+  "max_score_diff": 2.1948859882381377e-09
+ }
+}

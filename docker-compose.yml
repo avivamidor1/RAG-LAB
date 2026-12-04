@@ -1,8 +1,30 @@
 # Local infrastructure for rag_lab. Nothing here is needed to run the evals: every service is
-# optional and the code falls back to the in-memory index.
+# optional and the pipeline falls back to the in-memory index if it can't reach one.
 #
-# Phase 6 adds Qdrant here. Tracing does not run from this file: it uses the self-hosted
-# Langfuse already running at http://localhost:3000 (see src/rag_lab/phases/phase5_routing/tracing.py).
+#   docker compose up -d qdrant                            # start (data persists in a named volume)
+#   uv run python -m rag_lab.phases.phase6_qdrant.indexer  # load the Phase 3 index into it, once
+#   docker compose stop qdrant
+#
+# Tracing does not run from this file: it uses the self-hosted Langfuse already running at
+# http://localhost:3000 (see src/rag_lab/phases/phase5_routing/tracing.py).
 # Every port binds to 127.0.0.1: nothing is reachable from outside this machine.
 
-services: {}
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3  # pinned; >= v1.16 is required for RRF with an explicit k
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"  # HTTP
+      - "127.0.0.1:6334:6334"  # gRPC
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    healthcheck:  # the image has bash but no curl/wget
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333 && printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q 'ready' <&3"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  qdrant_storage:

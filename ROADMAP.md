@@ -24,7 +24,7 @@ The rule: **no technique gets adopted without a number that justifies it.**
 | 3 | Chunking ✅ | Fixed vs recursive vs structure-aware (rule numbers, sections, comments), row-level tables, parent-child / small-to-big, contextual chunk headers, late chunking |
 | 4 | Reranking & query transformation ✅ | Cross-encoder rerankers, query rewriting, multi-query, HyDE, query decomposition |
 | 5 | Routing, metadata filtering & observability (LangGraph + Langfuse) ✅ | A typed LangGraph state machine replacing the hand-written pipeline: query router (source + edition/supplier extraction), metadata filters, conditional query rewriting, structured fetch for multi-row tables, an evidence grader with one corrective retry, and Langfuse traces per node (latency, scores, tokens, cost) |
-| 6 | Production search backend (Qdrant in Docker) | Moving from in-memory NumPy/BM25 to a containerized vector + sparse store: payload indexes and filtered HNSW, sparse BM25 vectors, server vs client-side fusion, HNSW recall vs exact search, quantization, persistence and incremental updates. Switch only after retrieval parity on dev v2 |
+| 6 | Production search backend (Qdrant in Docker) ✅ | Moving from in-memory NumPy/BM25 to a containerized vector + sparse store: payload indexes and filtered HNSW, sparse BM25 vectors, server vs client-side fusion, HNSW recall vs exact search, quantization, persistence and incremental updates. Switch only after retrieval parity on dev v2 |
 | 7 | Production API & portfolio documentation (FastAPI + README) | A FastAPI service (`POST /ask`, `GET /health`) returning the answer, citations, applied filters and per-stage latency; model loading, concurrency and timeouts; a portfolio README with the architecture diagram, the Phase 1–7 benchmark table and the key findings |
 | 8 | Generation | Prompting with citations, context ordering ("lost in the middle"), abstaining, long-context vs RAG, prompt caching |
 | 9 | Advanced architectures | Multi-step agentic RAG, GraphRAG / entity graphs, text-to-SQL for structured data (LARC edition diffs), embedding-model comparison and fine-tuning, multimodal |
@@ -72,7 +72,11 @@ stays in our Python RRF at first (k=60, top 50 each), so the only thing that cha
 store. Server-side fusion is a separate, measured experiment. At 80k chunks × 384 dimensions,
 exact NumPy search already takes milliseconds: the point of Phase 6 is filters, persistence,
 updates and serving, not speed. Parity means the same top 20 (exact mode), and HNSW recall is
-measured against it. Postgres stays the better choice for the structured LARC diff questions
+measured against it. *Measured (Q0–Q5):* dense parity is exact, but BM25 near-ties (the same
+text in many editions) reorder 8/92 top-20 lists at ranks 6–19, with the top 5 and metrics
+identical. Qdrant's RRF counts ranks from 0, so `k + 1` on the server. HNSW at default
+settings loses recall on the near-duplicate editions, so exact search stays the default at
+this size. *Adopted (C1):* exact search + server-side RRF + Qdrant's live IDF modifier. Postgres stays the better choice for the structured LARC diff questions
 (text-to-SQL, Phase 9).
 
 **Phase 7 — FastAPI + README.** The service loads the embedder and cross-encoder once and runs

@@ -1,0 +1,53 @@
+{
+ "container_mem_mib": 1647.6,
+ "disk_mib": {
+  "float32": {
+   "total": 398.3,
+   "vector_storage-dense": 117.7,
+   "vector_storage-bm25": 60.0,
+   "payload_storage": 108.6
+  },
+  "int8": {
+   "total": 1408.1,
+   "vector_storage-dense": 415.1,
+   "vector_storage-bm25": 180.0,
+   "payload_storage": 326.7
+  }
+ },
+ "hnsw128_float": {
+  "mean_recall@50": 0.9546,
+  "min_recall@50": 0.44,
+  "mean_tie_recall@50": 0.9546,
+  "min_tie_recall@50": 0.44,
+  "top10_changed": 18,
+  "p50_ms": 2.18,
+  "p95_ms": 4.43
+ },
+ "hnsw128_int8": {
+  "mean_recall@50": 0.9504,
+  "min_recall@50": 0.52,
+  "mean_tie_recall@50": 0.9504,
+  "min_tie_recall@50": 0.52,
+  "top10_changed": 20,
+  "p50_ms": 5.01,
+  "p95_ms": 12.37
+ },
+ "hnsw128_int8_os2": {
+  "mean_recall@50": 0.9504,
+  "min_recall@50": 0.52,
+  "mean_tie_recall@50": 0.9504,
+  "min_tie_recall@50": 0.52,
+  "top10_changed": 20,
+  "p50_ms": 3.17,
+  "p95_ms": 7.01
+ },
+ "exact_int8": {
+  "mean_recall@50": 1.0,
+  "min_recall@50": 1.0,
+  "mean_tie_recall@50": 1.0,
+  "min_tie_recall@50": 1.0,
+  "top10_changed": 0,
+  "p50_ms": 4.1,
+  "p95_ms": 8.64
+ }
+}
