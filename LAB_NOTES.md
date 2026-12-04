@@ -1476,3 +1476,91 @@ evidence recall@5 is unchanged on n20, n23, n24 and n25.
   deterministic rules fire (33/34 precise: explicit "LARC 2018B" or "Handbook 2025" cues), and
   never on the LLM's guesses. It is principled, but it was conceived after seeing S1–S2, so it
   needs its own pre-registration and the test set to count.
+
+## Phase 5 log — S5: evidence grader + one retry, answer eval (2026-12-04, $0.72)
+
+Run: `results/phase5_routing/S5-grader-retry`. Retrieval = R1 (no router, no filter);
+grader = gpt-4.1-mini; fallback = generate (flagged). Reference: A1 (Phase 4 R1 answers,
+with the approved hand grades). S5's grades are the judge's; the 10 questions that changed
+were read by hand and the grades agree.
+
+| | A1 (R1) | S5 |
+|---|---|---|
+| grounded score | 87.0% | **84.8%** |
+| answer score | 89% (judge) | 86% |
+| faithful | 99% | 98% |
+| traps correct | 6/7 + q29 partial | 6/7 + q29 partial |
+| better / worse vs A1 | — | 2 / 4 (p=0.69) |
+| retries | — | **31 of 92** (first grade: partial on most; final grades 63 sufficient / 22 partial / 7 insufficient) |
+| added cost / latency | — | $0.095 (13% of the run); grader p50 0.85 s, plus a retry on a third of questions |
+
+**Changes, split by cause:**
+- **The context changed (the grader's doing) on 8 questions: 1 better, 3 worse.**
+  - **n62 better** (wrong → partial): the retry query found the Paris 2024 gold. The only one
+    of the 4 target abstentions recovered.
+  - **n02 worse** (correct → wrong): A1's top 5 had the Athletes' Commission composition.
+    The grader called it "insufficient", and the retry's new candidates (Executive
+    Committee, Council) outranked it in the reranked pool. A false abstention *created* by
+    the grader.
+  - **n43 worse** (partial → wrong): after the retry the answer no longer names the winner.
+  - **n09 worse** (correct → partial): the retry pulled youth-championship rules over the
+    general eligibility rule.
+  - q30, n30, n38, n61: different context, same grade.
+- **The context was unchanged on 84 questions:** 1 better (n24), 1 worse (q03). This is
+  generation noise. Only 39 of the 92 answer texts are identical to A1's, even at
+  temperature 0 with a seed.
+- **The targets:** n20, n25 and n50 were retried and stayed wrong. q13, the confident wrong
+  answer, was graded "sufficient", so the grader can't see a topically related but wrong
+  context.
+
+**H5:** ≥ 2 of the 4 missed-evidence abstentions recovered → **1 (n62) ✗**; ≤ 1 new false
+abstention → **2 (n02, n43) ✗**; traps ≥ 6/7 → ✓; grounded +1 to +3 → **−2.2 ✗**. **Not adopted.**
+
+**Why it failed:**
+- **The grader is too strict.** It sees five chunks and asks for all of the answer, so it
+  says "partial" on about a third of answerable questions; a retry for each is expensive
+  and risky.
+- **A retry makes the pool bigger, not better.** The old and new candidates are reranked
+  together, and as with R4 (pool of 100), a bigger pool gives the cross-encoder more
+  plausible-but-wrong chunks to promote. Retrying without verifying that the new context is
+  better can only shuffle.
+- **The grader shares the reranker's blind spot.** It judges topical relevance, so q13's
+  "high toss" threads look sufficient.
+
+## Phase 5 — Decision (2026-12-04)
+- **Adopted:**
+  - the LangGraph pipeline, the `SearchBackend` interface, the rules-first router (recorded
+    in every trace, used by no quality node), and Langfuse tracing hooks;
+  - exact parity with R1 and 0.7 ms of graph overhead.
+- **Not adopted:**
+  - metadata filters (S2);
+  - rulebook rewrite (S3);
+  - LARC structured fetch (S4);
+  - evidence grader + retry (S5).
+
+  Each was measured against R1 on dev v2 under the pre-registered rule, and none improved
+  on it.
+- **The Phase 5 system answers exactly like R1.** Test-set use #3 would re-measure R1
+  (already done in use #2), so **it is skipped**: the held-out set is kept for a phase that
+  changes the system.
+- **What Phase 5 taught:**
+  - A component that can *remove* the right evidence — a wrong hard filter, a too-strict
+    grader that triggers a retry — has a cost the reranker can't undo. Every gate needs to be
+    measured for its false positives first.
+  - At this corpus size, the cross-encoder already captures most of what routing would add.
+- **Candidate experiments, written after seeing results (each needs its own
+  pre-registration):**
+  - a hard filter only when the deterministic rules fire;
+  - a retry that is kept only if a second grade improves;
+  - a generator prompt that lists *every* matching row (n20).
+
+## Tracing setup change (2026-12-04)
+rag_lab no longer runs its own Langfuse stack (the user already runs a self-hosted Langfuse in
+Docker at `http://localhost:3000`):
+- **Removed:** the six Langfuse services from `docker-compose.yml` (now an empty shell for
+  Phase 6's Qdrant), `docker/langfuse/init_env.py`, and the 11 generated `LANGFUSE_*` values
+  in `.env`.
+- **Added:** `.env` has `LANGFUSE_BASE_URL=http://localhost:3000`.
+- **Still to do:** create a `rag-lab` project in that Langfuse, generate an API key pair, and
+  add `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` to `.env` (steps in `tracing.py`). Until
+  then `trace=true` is a no-op.

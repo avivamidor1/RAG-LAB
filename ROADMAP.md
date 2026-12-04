@@ -23,7 +23,7 @@ The rule: **no technique gets adopted without a number that justifies it.**
 | 2 | Hybrid search ✅ | BM25 (and how it scores), analyzers/tokenization for codes and names, dense vs lexical failure modes, fusion: RRF vs weighted score fusion |
 | 3 | Chunking ✅ | Fixed vs recursive vs structure-aware (rule numbers, sections, comments), row-level tables, parent-child / small-to-big, contextual chunk headers, late chunking |
 | 4 | Reranking & query transformation ✅ | Cross-encoder rerankers, query rewriting, multi-query, HyDE, query decomposition |
-| 5 | Routing, metadata filtering & observability (LangGraph + Langfuse) | A typed LangGraph state machine replacing the hand-written pipeline: query router (source + edition/supplier extraction), metadata filters, conditional query rewriting, structured fetch for multi-row tables, an evidence grader with one corrective retry, and Langfuse traces per node (latency, scores, tokens, cost) |
+| 5 | Routing, metadata filtering & observability (LangGraph + Langfuse) ✅ | A typed LangGraph state machine replacing the hand-written pipeline: query router (source + edition/supplier extraction), metadata filters, conditional query rewriting, structured fetch for multi-row tables, an evidence grader with one corrective retry, and Langfuse traces per node (latency, scores, tokens, cost) |
 | 6 | Production search backend (Qdrant in Docker) | Moving from in-memory NumPy/BM25 to a containerized vector + sparse store: payload indexes and filtered HNSW, sparse BM25 vectors, server vs client-side fusion, HNSW recall vs exact search, quantization, persistence and incremental updates. Switch only after retrieval parity on dev v2 |
 | 7 | Production API & portfolio documentation (FastAPI + README) | A FastAPI service (`POST /ask`, `GET /health`) returning the answer, citations, applied filters and per-stage latency; model loading, concurrency and timeouts; a portfolio README with the architecture diagram, the Phase 1–7 benchmark table and the key findings |
 | 8 | Generation | Prompting with citations, context ordering ("lost in the middle"), abstaining, long-context vs RAG, prompt caching |
@@ -51,9 +51,10 @@ With every node switched off it must return exactly R1's top 20 for all 92 dev q
 Phase 4 did against Phase 3. Retrieval goes through a `SearchBackend` interface (dense search,
 sparse search and fetch-by-filter, each taking a metadata filter). Phase 5 implements it over
 the current NumPy/BM25 arrays with boolean masks, so Phase 6 only adds a second implementation.
-Langfuse is self-hosted in Docker by default: traces contain questions, chunks and answers, and
-nothing has to leave this machine. Tracing is off unless configured, and it never changes an
-output.
+Langfuse is self-hosted: traces contain questions, chunks and answers, and nothing has to leave
+this machine. rag_lab reuses the Langfuse instance already running in Docker at
+`http://localhost:3000` (its own `rag-lab` project) instead of running a second stack.
+Tracing is off unless configured, and it never changes an output.
 
 **Phase 6 — Qdrant, not Postgres (recommendation).**
 
@@ -89,6 +90,7 @@ and the held-out test set.
 | Weighted score fusion vs RRF on a small eval set | RRF: no weight to fit to the test set | Phase 2: no weight beat RRF; best weight changed with the metric |
 | Structured documents (numbered rules, sections) chunked as fixed windows | Split at section titles, drop contents/index, header = book › chapter › section | Phase 3: with LARC rows, hit@5 64→79%, MRR 0.53→0.67, and 26% fewer tokens read; answer score 72→82% (hand 73→83%). **Held-out test: hit@5 68% (no gain over P1), MRR rulebook 0.60→0.74, tokens −21%, answers 76% (n.s.). Blind dev: P2→P3 ranks 20/13 (p=0.30); front-page slots 57→14** |
 | First-stage ranking puts the right chunk at ranks 6–50 (wording mismatch, near-duplicates) | Cross-encoder rerank of the top 50 (ms-marco-MiniLM-L-6, header + chunk vs the original question); not bigger rerankers, not a 100 pool, not HyDE/multi-query/decompose | Phase 4 dev v2: hit@5 73→86%, MRR 0.58→0.69, ranks 27/11 (p=0.01), +262 ms; grounded answers 81.5→87.0% (11/5, p=0.21). bge-m3 no better (16/15) at 5.8 s; query transforms help rulebooks but hurt Reddit/LARC and HyDE invents facts on traps. **Held-out test: hit@5 68→75%, but ranks 10/11 and rulebook 1/4; grounded answers 74→82% (6/3, p=0.51)** |
+| Metadata filtering / source routing on top of a cross-encoder | Don't hard-filter on an LLM's guess; measure the router's misroute cost first. A corrective retry needs its own check that the new context is better | Phase 5 dev v2: LLM router 79/92; LLM + hard filter 9/11 ranks vs R1 (Reddit −6 from misroutes), perfect routing only 8/2 (p=0.11). Grader + retry: 31/92 retries, grounded 87.0→84.8% (2/4), a false abstention created (n02). Nothing adopted; the LangGraph graph is kept (exact R1 parity, 0.7 ms) |
 | Lookup tables (one fact per row) | One chunk per row, header = table + edition + group; not one chunk per group | Phase 3: LARC rows beat supplier blocks on dev (q17 rank 1 vs 12). **Not confirmed on held-out test (LARC hit@5 33%, same as baseline)** |
 | Contextual chunk headers | Only with structure: a header must say something specific about its chunk | Phase 3: headers on plain windows gave hit@5 +7 but MRR −0.02, and q01/q02 left the top 5 (8 editions tie) |
 | Smaller chunks to "save context" | Only if the evidence stays together; measure recall, not just tokens | Phase 3: Reddit comment / Wikipedia paragraph packing cut tokens 1,493→1,142 but split q21/q28 evidence (hit@5 79→71%) |

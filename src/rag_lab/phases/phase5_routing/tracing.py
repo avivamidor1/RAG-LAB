@@ -1,12 +1,18 @@
 """Langfuse tracing, or nothing.
 
 Every graph node runs inside `tracer.span(...)`. When tracing is enabled AND Langfuse keys are
-configured AND the server answers an auth check, spans go to Langfuse (self-hosted in Docker:
-see docker/langfuse/). Otherwise `span()` yields a no-op object: no network, no exceptions, and
-the outputs are the same either way (a test checks this).
+configured AND the server answers an auth check, spans go to Langfuse. Otherwise `span()` yields
+a no-op object: no network, no exceptions, and the outputs are the same either way (a test
+checks this).
 
-Keys come from the environment or the git-ignored .env:
-  LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_BASE_URL (e.g. http://localhost:3100)
+Server: the self-hosted Langfuse already running in Docker at http://localhost:3000 (shared
+with another project; rag_lab does not run its own stack). One-time setup:
+  1. In the Langfuse UI, create a project named "rag-lab" and an API key pair for it.
+  2. Put them in the git-ignored .env, next to the URL that is already there:
+       LANGFUSE_BASE_URL=http://localhost:3000
+       LANGFUSE_PUBLIC_KEY=pk-lf-...
+       LANGFUSE_SECRET_KEY=sk-lf-...
+  3. Run with `--set trace=true`. Traces land in the rag-lab project, separate from the other one.
 
 Langfuse computes nothing for us: latency, tokens and cost are measured in the pipeline and
 attached to the spans, so a trace and an eval run report the same numbers.

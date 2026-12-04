@@ -55,7 +55,7 @@ class Phase5Config(Phase4Config):
     fallback: str = "generate"  # after a failed retry: generate anyway (flagged) or a fixed abstention
 
     # --- observability ------------------------------------------------------------------
-    trace: bool = False  # Langfuse spans per node; needs LANGFUSE_* in .env and a running server
+    trace: bool = False  # Langfuse spans per node (localhost:3000, project rag-lab; see tracing.py)
 
     def __post_init__(self):
         super().__post_init__()
