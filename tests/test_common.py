@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from rag_lab.common import llm as llm_mod
-from rag_lab.common.embeddings import EmbeddingCache, Embedder
+from rag_lab.core import llm as llm_mod
+from rag_lab.core.embeddings import EmbeddingCache, Embedder
 from rag_lab.eval.judge import RUBRIC, Verdict, build_judge_messages, judge
 
 

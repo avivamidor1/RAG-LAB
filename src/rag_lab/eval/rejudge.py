@@ -18,7 +18,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from rag_lab.common.llm import make_llm
+from rag_lab.core.llm import make_llm
 from rag_lab.eval.judge import JUDGE_PROMPT_VERSION, Verdict, apply_rules, judge
 
 POINTS = {"correct": 1.0, "partial": 0.5, "wrong": 0.0}
@@ -29,9 +29,9 @@ def rebuild_sources(run_dir: Path, answers: list[dict], questions: dict) -> dict
     cfg = json.loads((run_dir / "config.json").read_text())
     phase = cfg["args"]["phase"]
     index_dir = cfg["args"].get("index_dir")
-    from rag_lab.phases import load_pipeline
+    from rag_lab.eval.registry import load_pipeline
     pipeline = load_pipeline(phase, **({"index_dir": Path(index_dir)} if index_dir not in (None, "None") else {}))
-    gen = importlib.import_module(f"rag_lab.phases.{phase}.generation")  # convention: each phase has one
+    gen = importlib.import_module(f"rag_lab.experiments.phases.{phase}.generation")  # convention: each phase has one
     top_k = pipeline.describe()["config"]["top_k"]
     out = {}
     for a in answers:

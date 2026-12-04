@@ -1,6 +1,6 @@
 import pytest
 
-from rag_lab.common.types import Chunk, RetrievedChunk
+from rag_lab.core.types import Chunk, RetrievedChunk
 from rag_lab.eval.metrics import build_gold, chunk_hits_span, locate, score_question, squash_with_map
 
 DOC = "The ITTF has 226 member\nAssociations   in the world. Later text about rubbers."

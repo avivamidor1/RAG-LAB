@@ -1,6 +1,6 @@
 import pytest
 
-from rag_lab.phases.phase2_hybrid.fusion import minmax, rrf, weighted
+from rag_lab.experiments.phases.phase2_hybrid.fusion import minmax, rrf, weighted
 
 
 def test_rrf_scores_and_order():

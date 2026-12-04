@@ -24,7 +24,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from rag_lab.common.config import RESULTS_ROOT, ROOT
+from rag_lab.core.paths import RESULTS_ROOT, ROOT
 from rag_lab.eval.compare import load_answers
 from rag_lab.eval.stats import grounded_points
 

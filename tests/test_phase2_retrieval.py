@@ -1,11 +1,11 @@
 import numpy as np
 import pytest
 
-from rag_lab.common.types import Chunk
-from rag_lab.phases import apply_overrides
-from rag_lab.phases.phase2_hybrid.bm25 import BM25Index
-from rag_lab.phases.phase2_hybrid.config import Phase2Config
-from rag_lab.phases.phase2_hybrid.retrieval import DenseIndex, HybridRetriever
+from rag_lab.core.types import Chunk
+from rag_lab.experiments.phases import apply_overrides
+from rag_lab.experiments.phases.phase2_hybrid.bm25 import BM25Index
+from rag_lab.experiments.phases.phase2_hybrid.config import Phase2Config
+from rag_lab.experiments.phases.phase2_hybrid.retrieval import DenseIndex, HybridRetriever
 
 TEXTS = ["serve toss rules ball", "Rasanter R47 inverted rubber", "blade wood carbon", "rubber sponge hardness"]
 

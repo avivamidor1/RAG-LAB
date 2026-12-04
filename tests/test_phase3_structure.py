@@ -1,11 +1,11 @@
 import pytest
 
-from rag_lab.common.types import Chunk, RetrievedChunk
+from rag_lab.core.types import Chunk, RetrievedChunk
 from rag_lab.eval.metrics import context_tokens, is_front_page
-from rag_lab.phases.phase1_baseline.chunking import chunk_document as phase1_chunk_document
-from rag_lab.phases.phase3_chunking.config import Phase3Config
-from rag_lab.phases.phase3_chunking.generation import build_messages
-from rag_lab.phases.phase3_chunking.structure import (
+from rag_lab.experiments.phases.phase1_baseline.chunking import chunk_document as phase1_chunk_document
+from rag_lab.experiments.phases.phase3_chunking.config import Phase3Config
+from rag_lab.experiments.phases.phase3_chunking.generation import build_messages
+from rag_lab.experiments.phases.phase3_chunking.structure import (
     TokenMap, chunk_doc, contents_and_index, embed_text, find_headings, pack, parse_larc_2026, parse_larc_old,
 )
 from tests.conftest import make_doc

@@ -26,13 +26,13 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from rag_lab.common.config import DEFAULT_QUESTIONS, RESULTS_ROOT, ROOT
-from rag_lab.common.corpus import corpus_fingerprint, load_documents
-from rag_lab.common.llm import make_llm
+from rag_lab.core.paths import DEFAULT_QUESTIONS, RESULTS_ROOT, ROOT
+from rag_lab.core.corpus import corpus_fingerprint, load_documents
+from rag_lab.core.llm import make_llm
 from rag_lab.eval.judge import JUDGE_MODEL, JUDGE_PROMPT_VERSION, apply_rules, judge
 from rag_lab.eval.metrics import KS, build_gold, context_tokens, mean, score_question
 from rag_lab.eval.stats import GRADE_POINTS, grounded_points
-from rag_lab.phases import load_pipeline
+from rag_lab.eval.registry import load_pipeline
 
 
 def git_commit() -> str | None:

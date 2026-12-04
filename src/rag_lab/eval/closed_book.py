@@ -19,8 +19,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from rag_lab.common.config import DEFAULT_QUESTIONS, RESULTS_ROOT
-from rag_lab.common.llm import make_llm
+from rag_lab.core.paths import DEFAULT_QUESTIONS, RESULTS_ROOT
+from rag_lab.core.llm import make_llm
 from rag_lab.eval.judge import JUDGE_MODEL, JUDGE_PROMPT_VERSION, apply_rules, judge
 from rag_lab.eval.stats import grade_points
 

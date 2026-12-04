@@ -1,19 +1,19 @@
 import numpy as np
 import pytest
 
-from rag_lab.common.types import Chunk, LLMResult
-from rag_lab.phases import load_pipeline
-from rag_lab.phases.phase3_chunking.bm25 import BM25Index
-from rag_lab.phases.phase3_chunking.retrieval import DenseIndex, HybridRetriever
-from rag_lab.phases.phase4_rerank.config import Phase4Config
-from rag_lab.phases.phase4_rerank.pipeline import Phase4Pipeline
-from rag_lab.phases.phase4_rerank.rerank import CrossEncoderReranker
-from rag_lab.phases.phase5_routing.backend import NumpyBackend, SearchFilter, hybrid
-from rag_lab.phases.phase5_routing.config import Phase5Config
-from rag_lab.phases.phase5_routing.graph import ABSTAIN_TEXT, EvidenceGrade, route_filter
-from rag_lab.phases.phase5_routing.pipeline import Phase5Pipeline
-from rag_lab.phases.phase5_routing.router import LLMRoute, Router, Vocab, rules_route, supplier_names
-from rag_lab.phases.phase5_routing.tracing import NOOP, Tracer
+from rag_lab.core.types import Chunk, LLMResult
+from rag_lab.experiments.phases import load_pipeline
+from rag_lab.experiments.phases.phase3_chunking.bm25 import BM25Index
+from rag_lab.experiments.phases.phase3_chunking.retrieval import DenseIndex, HybridRetriever
+from rag_lab.experiments.phases.phase4_rerank.config import Phase4Config
+from rag_lab.experiments.phases.phase4_rerank.pipeline import Phase4Pipeline
+from rag_lab.experiments.phases.phase4_rerank.rerank import CrossEncoderReranker
+from rag_lab.experiments.phases.phase5_routing.backend import NumpyBackend, SearchFilter, hybrid
+from rag_lab.experiments.phases.phase5_routing.config import Phase5Config
+from rag_lab.experiments.phases.phase5_routing.graph import ABSTAIN_TEXT, EvidenceGrade, route_filter
+from rag_lab.experiments.phases.phase5_routing.pipeline import Phase5Pipeline
+from rag_lab.experiments.phases.phase5_routing.router import LLMRoute, Router, Vocab, rules_route, supplier_names
+from rag_lab.experiments.phases.phase5_routing.tracing import NOOP, Tracer
 
 # (source, text, metadata): a tiny corpus with every kind of chunk Phase 5 filters on
 DOCS = [

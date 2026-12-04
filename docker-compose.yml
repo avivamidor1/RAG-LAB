@@ -2,11 +2,11 @@
 # optional and the pipeline falls back to the in-memory index if it can't reach one.
 #
 #   docker compose up -d qdrant                            # start (data persists in a named volume)
-#   uv run python -m rag_lab.phases.phase6_qdrant.indexer  # load the Phase 3 index into it, once
+#   uv run python -m rag_lab.experiments.phases.phase6_qdrant.indexer  # load the Phase 3 index into it, once
 #   docker compose stop qdrant
 #
 # Tracing does not run from this file: it uses the self-hosted Langfuse already running at
-# http://localhost:3000 (see src/rag_lab/phases/phase5_routing/tracing.py).
+# http://localhost:3000 (see src/rag_lab/experiments/phases/phase5_routing/tracing.py).
 # Every port binds to 127.0.0.1: nothing is reachable from outside this machine.
 
 services:

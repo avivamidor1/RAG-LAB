@@ -48,7 +48,7 @@ def test_rule_does_not_fire_when_llm_already_said_wrong():
 
 
 def test_closed_book_runs_offline_and_sends_no_sources():
-    from rag_lab.common.llm import FakeLLM
+    from rag_lab.core.llm import FakeLLM
     from rag_lab.eval.closed_book import NO_SOURCES, answer_and_judge, build_messages, summary
 
     msgs = build_messages("Who won?")

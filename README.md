@@ -164,12 +164,12 @@ uv run python -m rag_lab.eval.benchmark_table                                  #
 
 ```bash
 uv sync
-uv run python -m rag_lab.ingest.download_pdfs
-uv run python -m rag_lab.ingest.wikipedia --depth 3
-uv run python -m rag_lab.ingest.reddit posts
-uv run python -m rag_lab.ingest.reddit comments --after 2022-01-01
-uv run python -m rag_lab.ingest.normalize
-uv run python -m rag_lab.explore
+uv run python -m rag_lab.ingestion.sources.download_pdfs
+uv run python -m rag_lab.ingestion.sources.wikipedia --depth 3
+uv run python -m rag_lab.ingestion.sources.reddit posts
+uv run python -m rag_lab.ingestion.sources.reddit comments --after 2022-01-01
+uv run python -m rag_lab.ingestion.sources.normalize
+uv run python -m rag_lab.ingestion.explore
 uv run python -m rag_lab.eval.check_gold
 ```
 
@@ -212,4 +212,4 @@ tests/               uv run pytest
 docker-compose.yml   Qdrant
 ```
 
-To see what a phase changed: `diff -ru src/rag_lab/phases/phase2_hybrid src/rag_lab/phases/phase3_chunking`.
+To see what a phase changed: `diff -ru src/rag_lab/experiments/phases/phase2_hybrid src/rag_lab/experiments/phases/phase3_chunking`.

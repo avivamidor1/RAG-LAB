@@ -1,6 +1,6 @@
 import pytest
 
-from rag_lab.phases.phase1_baseline.chunking import chunk_document, page_of, token_windows
+from rag_lab.experiments.phases.phase1_baseline.chunking import chunk_document, page_of, token_windows
 from tests.conftest import make_doc
 
 

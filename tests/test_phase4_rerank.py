@@ -4,17 +4,17 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from rag_lab.common.config import INDEX_ROOT
-from rag_lab.common.types import Chunk, LLMResult, RetrievedChunk
-from rag_lab.phases import apply_overrides, load_pipeline
-from rag_lab.phases.phase3_chunking.bm25 import BM25Index
-from rag_lab.phases.phase3_chunking.config import Phase3Config
-from rag_lab.phases.phase3_chunking.retrieval import DenseIndex, HybridRetriever
-from rag_lab.phases.phase4_rerank.config import Phase4Config
-from rag_lab.phases.phase4_rerank.pipeline import Phase4Pipeline
-from rag_lab.phases.phase4_rerank.query import (QUERY_PROMPT_VERSION, QueryCache, build_queries, cache_key,
+from rag_lab.core.paths import INDEX_ROOT
+from rag_lab.core.types import Chunk, LLMResult, RetrievedChunk
+from rag_lab.experiments.phases import apply_overrides, load_pipeline
+from rag_lab.experiments.phases.phase3_chunking.bm25 import BM25Index
+from rag_lab.experiments.phases.phase3_chunking.config import Phase3Config
+from rag_lab.experiments.phases.phase3_chunking.retrieval import DenseIndex, HybridRetriever
+from rag_lab.experiments.phases.phase4_rerank.config import Phase4Config
+from rag_lab.experiments.phases.phase4_rerank.pipeline import Phase4Pipeline
+from rag_lab.experiments.phases.phase4_rerank.query import (QUERY_PROMPT_VERSION, QueryCache, build_queries, cache_key,
                                                 parse_lines, transform)
-from rag_lab.phases.phase4_rerank.rerank import CrossEncoderReranker
+from rag_lab.experiments.phases.phase4_rerank.rerank import CrossEncoderReranker
 
 TEXTS = ["serve toss rules ball", "Rasanter R47 inverted rubber", "blade wood carbon", "rubber sponge hardness"]
 
@@ -156,7 +156,7 @@ def test_rerank_stage_runs_on_the_original_question(index):
 
 
 def test_registered_phase_builds_from_overrides():
-    from rag_lab.phases import PHASES
+    from rag_lab.experiments.phases import PHASES
     assert "phase4_rerank" in PHASES
     with pytest.raises(SystemExit):
         load_pipeline("phase4_rerank", {"no_such_knob": "1"})

@@ -9,11 +9,11 @@ import pytest
 from fastapi.testclient import TestClient
 from qdrant_client import QdrantClient
 
-from rag_lab.phases.phase6_qdrant import indexer
-from rag_lab.phases.phase6_qdrant.config import Phase6Config
-from rag_lab.phases.phase7_api.app import ApiError, Gate, create_app
-from rag_lab.phases.phase7_api.service import RAGService
-from rag_lab.phases.phase7_api.settings import Settings
+from rag_lab.experiments.phases.phase6_qdrant import indexer
+from rag_lab.experiments.phases.phase6_qdrant.config import Phase6Config
+from rag_lab.experiments.phases.phase7_api.app import ApiError, Gate, create_app
+from rag_lab.experiments.phases.phase7_api.service import RAGService
+from rag_lab.experiments.phases.phase7_api.settings import Settings
 from tests.test_phase5_routing import ScriptedLLM
 from tests.test_phase6_qdrant import index, make6  # noqa: F401  (fixture)
 

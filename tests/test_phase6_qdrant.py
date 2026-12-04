@@ -5,15 +5,15 @@ import numpy as np
 import pytest
 from qdrant_client import QdrantClient, models
 
-from rag_lab.phases import load_pipeline
-from rag_lab.phases.phase4_rerank.rerank import CrossEncoderReranker
-from rag_lab.phases.phase5_routing.backend import NumpyBackend, SearchFilter, hybrid
-from rag_lab.phases.phase6_qdrant import indexer
-from rag_lab.phases.phase6_qdrant.backend import QdrantBackend, to_qdrant_filter
-from rag_lab.phases.phase6_qdrant.config import Phase6Config
-from rag_lab.phases.phase6_qdrant.pipeline import Phase6Pipeline
-from rag_lab.phases.phase3_chunking.bm25 import BM25Index
-from rag_lab.phases.phase3_chunking.retrieval import DenseIndex
+from rag_lab.experiments.phases import load_pipeline
+from rag_lab.experiments.phases.phase4_rerank.rerank import CrossEncoderReranker
+from rag_lab.experiments.phases.phase5_routing.backend import NumpyBackend, SearchFilter, hybrid
+from rag_lab.experiments.phases.phase6_qdrant import indexer
+from rag_lab.experiments.phases.phase6_qdrant.backend import QdrantBackend, to_qdrant_filter
+from rag_lab.experiments.phases.phase6_qdrant.config import Phase6Config
+from rag_lab.experiments.phases.phase6_qdrant.pipeline import Phase6Pipeline
+from rag_lab.experiments.phases.phase3_chunking.bm25 import BM25Index
+from rag_lab.experiments.phases.phase3_chunking.retrieval import DenseIndex
 from tests.test_phase5_routing import FakeCrossEncoder, FakeEmbedder, make, make_chunks
 
 QUERIES = ["service toss height", "tuttle spring rubber", "Ma Long Olympic", "mx-k tibhar code", "dragon in dhs",
@@ -156,7 +156,7 @@ def test_pipeline_falls_back_to_numpy_without_the_collection(index, capsys):
 
 
 def test_registered():
-    assert "phase6_qdrant" in __import__("rag_lab.phases", fromlist=["PHASES"]).PHASES
+    assert "phase6_qdrant" in __import__("rag_lab.experiments.phases", fromlist=["PHASES"]).PHASES
     assert load_pipeline.__name__ == "load_pipeline"
 
 

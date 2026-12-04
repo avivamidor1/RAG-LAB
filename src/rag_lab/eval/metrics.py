@@ -23,7 +23,7 @@ compared with each chunk's [char_start, char_end).
 import re
 from dataclasses import dataclass, field
 
-from rag_lab.common.types import RetrievedChunk
+from rag_lab.core.types import RetrievedChunk
 
 KS = (1, 3, 5, 10, 20)
 

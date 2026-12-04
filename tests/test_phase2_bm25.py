@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from rag_lab.phases.phase2_hybrid.bm25 import BM25Index, analyze_codes, analyze_simple
+from rag_lab.experiments.phases.phase2_hybrid.bm25 import BM25Index, analyze_codes, analyze_simple
 
 
 def test_simple_analyzer_lowercases_and_drops_stopwords():

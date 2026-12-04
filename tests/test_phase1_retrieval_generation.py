@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from rag_lab.common.types import Chunk, RetrievedChunk
-from rag_lab.phases.phase1_baseline.generation import build_messages, parse_citations, source_header
-from rag_lab.phases.phase1_baseline.retrieval import DenseIndex
+from rag_lab.core.types import Chunk, RetrievedChunk
+from rag_lab.experiments.phases.phase1_baseline.generation import build_messages, parse_citations, source_header
+from rag_lab.experiments.phases.phase1_baseline.retrieval import DenseIndex
 
 
 def chunk(i, source="wikipedia", **meta):
