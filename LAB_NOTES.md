@@ -2353,3 +2353,61 @@ agent isn't adopted, so test use #4 isn't needed either.
   CPU-bound pipeline thrashes and latency scores become meaningless.
 - **The dialogue set is small (18) and written by me.** M1's sign test has little power, so
   results are reported per dialogue.
+
+## Phase 8 log
+
+### Milestone 1 — Domain layout (commits `3b29c38`, then this one)
+- `common` → `core` (`config.py` → `core/paths.py`; new `core/config.py` holds `apply_overrides`
+  and `RAGConfig`); `ingest` → `ingestion/sources`; `phases` → `experiments/phases`; the phase
+  registry → `eval/registry.py`.
+- Adopted code moved with `git mv` (history kept): BM25, fusion and dense search →
+  `retrieval/{bm25,fusion,dense}.py`; NumPy and Qdrant backends → `retrieval/{backends,qdrant}.py`;
+  the MiniLM reranker → `retrieval/rerank.py`; chunkers → `ingestion/chunking/`; index build/load
+  → `ingestion/index.py`; the Qdrant loader → `ingestion/qdrant_indexer.py`; prompt and citation
+  parsing → `agent/sources.py`.
+- Every old module path still works. Pure modules are aliases (`sys.modules[old] = new`: the
+  same object, so a monkeypatch through either name hits both); `phase3_chunking.index` and
+  `phase6_qdrant.indexer` re-export and keep their phase-config command lines.
+- `RAGConfig`: one flat dataclass of the served settings, typed by production modules. A test
+  checks every field equals `Phase6Config()`'s, except the three new conversation settings.
+- A test parses every production file (core, ingestion, retrieval, agent, api, eval) and fails if
+  any imports `rag_lab.experiments`.
+- Tests: 159 → 171 (12 architecture tests). Existing test files changed in import lines only
+  (one `__import__("rag_lab.experiments.phases")` string included).
+
+### R0 — Refactor parity (free)
+| re-run | vs | top 5 | metrics | top 20 |
+|---|---|---|---|---|
+| `R0-P3` (phase3_chunking) | `v2-P3-latency` | 92/92 | 92/92 | 92/92 |
+| `R0-R1` (phase4_rerank, minilm) | `A1-minilm` | 92/92 | 92/92 | 92/92 |
+| `R0-C1` (phase6_qdrant) | `P6-default` | **90/92** | 90/92 | 76/92 |
+| `R0-C1` | `R0-C1-pre`: the commit before M1, run today on the same Qdrant | 92/92 | 92/92 | 89/92 |
+| `R0-C1` | `R0-C1b`: the refactored code, run again | 92/92 | 92/92 | 90/92 |
+
+- **C1 drifted, the code didn't.** The pre-refactor code run today matches the refactored code
+  (top 5 and metrics 92/92, identical scores on every shared chunk). Both differ from the
+  stored `P6-default` by the same amount.
+- **Mechanism (verified on all 12 affected questions):** every difference in Qdrant's sparse
+  top 50 is an exact BM25 tie at rank 50 (q05: a 46-way tie; q07: 5-way). Single-term IDF and
+  every per-chunk score equal the NumPy BM25 to float precision. Qdrant orders tied points by
+  internal segment order. That order changed when Phase 7's A3 drill restarted the container
+  (23:28, after `P6-default` at 22:33 and A0; `test-P7` ran after it). The reranker then sees a
+  different 50th candidate. On q05 and q07 that candidate lands in the top 5, without changing
+  the hit or rank of the evidence.
+- Aggregates are unchanged: dev hit@5 86.4%, MRR 0.695 for `P6-default`, `R0-C1` and `R0-C1b`
+  alike. `benchmark_table --check` passes untouched.
+- Re-running the same code also varies (top 20 on 90/92), from the same ties.
+
+**H1 fails as written** on one clause ("C1 reproduces the top 5 on 92/92": 90/92). The adoption
+rule's test passes: every difference is a verified tie, and none comes from the refactor. M1 is
+committed under that reading. It is a post-hoc reading and **needs your confirmation**, like the
+Phase 6 parity amendment.
+
+**Pre-registered before G0 (amendment):** G0 compares the agent with a same-day C1 run
+(`R0-C1`), not `P6-default`, because the stored run predates the tie reshuffle. The criterion is
+unchanged: top 5 92/92 and byte-identical prompts. A residual top-20 difference counts only if
+it is a verified tie.
+
+**Follow-up worth considering:** a deterministic tie-break. Fetch the sparse top `candidates + m`
+and cut it client-side by (score, chunk id), or sort ties by id in the server query. This would
+make the served pool reproducible across restarts. Not done here, because it changes C1.

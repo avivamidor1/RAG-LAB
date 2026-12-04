@@ -113,8 +113,8 @@ Dev v2: 92 questions (88 with retrievable evidence; 60 written blind). Test: 42 
 uv sync
 cp .env.example .env                                   # add OPENAI_API_KEY (Langfuse keys optional)
 docker compose up -d qdrant                            # Qdrant v1.20.3 on 127.0.0.1:6333
-uv run python -m rag_lab.phases.phase3_chunking.index  # chunk + embed the corpus (~13 min cold)
-uv run python -m rag_lab.phases.phase6_qdrant.indexer  # load it into Qdrant (~30 s)
+uv run python -m rag_lab.ingestion.index  # chunk + embed the corpus (~13 min cold)
+uv run python -m rag_lab.ingestion.qdrant_indexer  # load it into Qdrant (~30 s)
 uv run uvicorn rag_lab.phases.phase7_api.app:app --host 127.0.0.1 --port 8000
 ```
 
