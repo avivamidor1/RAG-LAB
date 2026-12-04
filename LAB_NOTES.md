@@ -2140,3 +2140,216 @@ return what `run_eval` returns.
   on the same 30 questions, plus one answer from model memory. Fixed before committing.
 - **Phase 7 closed.**
 - **Cost this phase:** $0.31 (T1) + $0.004 (A4).
+
+## Phase 8 — Production architecture, conversational agent, Langfuse experiments (plan, 2026-12-05, before any code; approved)
+
+Checkpoint before this phase: `v1.0` (tag on `91d388a`).
+
+### What the codebase looks like now (inspected)
+- **Size:** 7,171 lines under `src/rag_lab`, of which 4,630 are in `phases/`. 159 tests (135
+  test functions + parametrisations) in 14 files.
+- **The served path (C1) spans five phase folders:**
+  - Phase 3: chunkers (`structure.py`, `windows.py`), BM25, `DenseIndex`, RRF, the generation
+    prompt, index build/load.
+  - Phase 4: the cross-encoder reranker; `SearchQuery` / `QueryCache`.
+  - Phase 5: `SearchBackend` / `SearchFilter`, the LangGraph graph, the router, tracing.
+  - Phase 6: `QdrantBackend`, the indexer.
+  - Phase 7: the API.
+- **Config is a 4-level inheritance chain:** `Phase6Config ← Phase5Config ← Phase4Config ←
+  Phase3Config`. To know the served settings you have to read four files.
+- **Phases 1–2 are self-contained historical copies.** Phase 2 has its own `bm25.py` and
+  `fusion.py`, nearly identical to Phase 3's.
+- **`eval/` depends on `phases/` only through the registry** (`load_pipeline` in `run_eval` and
+  `rejudge`). `benchmark_table` reads only `results/` paths, so moving code can't affect it.
+- **Installed:** langgraph 1.2.25, langgraph-checkpoint 4.3.2 (`InMemorySaver`), langchain-core
+  1.9.0 (`ChatPromptTemplate`), langfuse 5.3.0 (`create_dataset`, `create_dataset_item(id=…)`,
+  `run_experiment(task, evaluators)`, `create_score`, `langfuse.langchain.CallbackHandler`).
+- **Not installed:** `langgraph-checkpoint-sqlite` (persistent memory), `langchain-openai`.
+
+### Milestone 1 — Domain-layered refactor (no behaviour change)
+Target layout. Every module named here is existing code moved with `git mv`, so `git log --follow`
+keeps its history, unless marked *new*.
+
+```
+src/rag_lab/
+  core/        config.py (new: one flat RAGConfig with the adopted values), types.py, paths.py,
+               llm.py, embeddings.py, corpus.py             <- common/*
+  ingestion/   sources/ (download_pdfs, wikipedia, reddit, normalize) <- ingest/*
+               chunking/ (structure.py, windows.py)          <- phase3_chunking
+               index.py (embed + BM25 build/load of the Phase 3 index) <- phase3_chunking/index.py
+               qdrant_indexer.py                             <- phase6_qdrant/indexer.py
+  retrieval/   bm25.py, dense.py (DenseIndex), fusion.py (rrf) <- phase3_chunking
+               backends.py (SearchFilter, SearchBackend, NumpyBackend, hybrid) <- phase5_routing/backend.py
+               qdrant.py (QdrantBackend)                      <- phase6_qdrant/backend.py
+               rerank.py (CrossEncoderReranker)               <- phase4_rerank/rerank.py
+  agent/       state.py, nodes.py, graph.py, prompts.py, memory.py, tracing.py (new; Milestone 2)
+  api/         app.py, schemas.py, service.py, settings.py    <- phase7_api
+  eval/        unchanged files, plus langfuse_datasets.py and the experiment runner (Milestone 3)
+  experiments/ phases/phase1_baseline … phase7_api (frozen), bench scripts, the router / grader /
+               filters / query transforms that were measured and not adopted
+```
+
+- **How the frozen phases keep working.** When a file moves into a production module, its old
+  path in `experiments/phases/` becomes a short re-export (`from rag_lab.retrieval.bm25 import *
+  # moved in Phase 8`).
+  - No other line of experiment code changes, so the `phase*` registry names, `run_eval
+    --phase phase4_rerank` and every `results/*/config.json` stay valid.
+  - Phases 1–2 keep their own copies untouched.
+- **Index data stays where it is** (`data/indexes/phase3_chunking/<variant>`, Qdrant
+  `rag_lab_p3_idf`). Those are artifacts, not code.
+- **`core/config.py` `RAGConfig`:** one frozen dataclass with every value the served system uses
+  (chunk variant, models, BM25 params, RRF k, rerank depth, Qdrant C1 options, generation).
+  - A test asserts each field equals `Phase6Config()`'s, and that `index_dir` and the collection
+    name match, so the flat config can't drift from the measured one.
+- **Dependency rule:**
+  - Allowed: `core ← ingestion ← retrieval ← agent ← api`; `eval` may use all of them;
+    `experiments` may import production code.
+  - Forbidden: production code importing `experiments`. A test walks the AST of every
+    production module to enforce this.
+- **Tests:**
+  - All 159 keep passing. Test files change only in import lines. A check shows the diff of
+    `tests/` contains nothing but `from rag_lab…` lines.
+  - Tests stay in place; no test is deleted or weakened.
+  - New: the config-equality test and the import-rule test.
+- **Done in small steps,** each a commit with a green suite: `core` → `retrieval` →
+  `ingestion` → `api` → `experiments`.
+
+### Milestone 2 — Idiomatic LangGraph + LangChain, multi-turn memory
+- **`agent/state.py`:**
+
+  ```python
+  class AgentState(TypedDict):
+      messages: Annotated[list[AnyMessage], add_messages]  # the conversation (checkpointed)
+      question: str        # this turn, as typed
+      search_query: str    # = question on standalone turns; the rewrite on follow-ups
+      retrieved: list[dict]  # chunk ids + scores (small, JSON-safe); text is loaded from the index by id
+      answer: dict         # text, citations [{label, chunk_id}], invalid_citations
+      timings: Annotated[dict, add_numbers]; costs: Annotated[dict, add_numbers]
+  ```
+
+  Retrieved chunks are stored by id, not as objects, so checkpoints stay small and serialisable.
+- **`agent/prompts.py`:** `ChatPromptTemplate`s.
+  - `ANSWER_PROMPT` reproduces R1's system and user messages byte for byte; a test compares it
+    with `build_messages` on all 92 dev questions.
+  - `CONTEXTUALIZE_PROMPT` (v1): "rewrite the latest question as a standalone search query using
+    the conversation; if it is already standalone, return it unchanged". It sees the last 6
+    messages.
+- **`agent/nodes.py`:** `contextualize_query`, `retrieve` (embed → Qdrant hybrid, server-side
+  RRF), `rerank` (MiniLM, top 50 → k), `generate` (R1 prompt → answer + citations parsed into
+  `{label, chunk_id}` objects).
+- **`agent/graph.py`:** `START →(conditional)→ contextualize_query | retrieve → rerank →
+  generate → END`.
+  - The edge routes to `contextualize_query` only if the thread has earlier turns (prior
+    messages exist before this question).
+  - First turns and stateless calls never run it: zero LLM calls before retrieval, which keeps
+    R1's latency and output.
+- **`agent/memory.py`:** a checkpointer keyed by `thread_id`.
+  - `InMemorySaver` in tests and by default.
+  - `SqliteSaver` (decision D3) so conversations survive an API restart.
+  - The API's `POST /ask` takes an optional `thread_id` and returns it. No `thread_id` means a
+    stateless single turn.
+- **`agent/tracing.py`:** Langfuse's LangChain `CallbackHandler`, so every node and LLM call is a
+  span with no hand-written span code. Off unless configured, as now.
+- **The API's service switches** from `Phase6Pipeline` to the agent. `run_eval` gets a
+  `production` registry entry (an adapter with the same `retrieve`/`answer` interface), so every
+  existing eval tool works on it.
+
+**Multi-turn eval set `eval/dialogues_v1.jsonl`** (18 dialogues, dev only, written by me, so not
+blind):
+- **Every final turn's gold is a dev v2 question's gold**, referenced by id, so evidence and
+  `check_gold` are reused and no new gold is invented. Earlier turns set up the context.
+- **Four kinds:**
+
+  | kind | count | example |
+  |---|---|---|
+  | pronoun / coreference | 6 | "Who won it in 2019?" |
+  | ellipsis / edition switch | 5 | "And in the 2018 handbook?" |
+  | entity carried across sources | 3 | LARC row → rulebook rule |
+  | topic switch | 4 | a standalone question in turn 2, which tests that rewriting does no harm |
+
+- **Never touches `eval/holdout/`.**
+
+### Milestone 3 — Langfuse Datasets + Experiments (self-hosted, localhost:3000)
+- **`eval/langfuse_datasets.py`** uploads the 92 dev v2 questions (and later the dialogues) as
+  dataset `rag-lab-dev-v2`:
+  - item id = question id, so re-running updates instead of duplicating;
+  - input = the question;
+  - expected output = gold answer + evidence snippets;
+  - metadata = type, set (blind/v1), sources, answerability.
+- **Guards:**
+  - It refuses any path under `eval/holdout/`.
+  - It refuses a `LANGFUSE_BASE_URL` that isn't localhost, so the data never leaves this machine.
+- **`run_eval --langfuse-dataset rag-lab-dev-v2 --run-name …`** wraps each item in
+  `langfuse.run_experiment(task=…, evaluators=…)`:
+  - **The task** runs the pipeline (traced through the CallbackHandler).
+  - **The evaluators** return `Evaluation`s computed by our existing `metrics.py` and judge:
+    `hit_at_5`, `mrr`, `latency_ms` and `cost_usd` always; `grounded` and `faithfulness` in full
+    mode.
+  - **Run-level evaluators** give the means.
+  - `max_concurrency` is 1–2, because the pipeline is CPU-bound.
+  - `results/` stays the source of truth: the same `retrieval.jsonl` / `answers_run1.jsonl` are
+    written as today, so `compare`, `benchmark_table` and the tests are unaffected.
+- **Optional, free backfill:** import the canonical historical runs (P1–P4 and P6 on dev v2)
+  as Langfuse dataset runs, using a task that returns the stored output for each item. Phases
+  1–7 then sit side by side in the Experiments UI. These are marked "imported": they have scores
+  but no live spans.
+
+### Experiments
+| id | what | cost |
+|---|---|---|
+| R0 | Refactor parity: 159 tests; re-run dev retrieval for P3 (`v2-P3`), R1 (`A1-minilm`) and C1 (`P6-default`) through the moved code; `benchmark_table --check`; import rule; test diff shows imports only | free |
+| G0 | Agent single-turn parity on 92 dev questions vs `P6-default`: top 5, top 20 up to ties, the messages sent to the LLM (captured with FakeLLM), LLM calls before retrieval, latency | free |
+| M1 | Multi-turn retrieval, last turn of 18 dialogues, three conditions: **raw** (follow-up text as typed, no memory), **contextualized** (the agent), **oracle** (the original standalone dev question = R1) → hit@5, MRR, wins/losses, per kind; rewrite latency and cost | ~$0.01 |
+| M2 | Multi-turn answers: judge the contextualized last turns, compare with the oracle answers | ~$0.10, optional (D5) |
+| M3 | Memory: two threads interleaved stay isolated; checkpoint size per turn; persistence across an API restart (only with SqliteSaver) | free |
+| L1 | Dataset upload twice → still 92 items; holdout and non-localhost guards refuse | free |
+| L2 | Experiment run, retrieval mode: 92 traces each linked to its item, 4 scores each; Langfuse aggregates = local `results/` to rounding; per-item overhead | free |
+| L3 | Experiment run, full mode: + `grounded`, `faithfulness` | ~$0.65, optional (D5) |
+
+No test-set use is planned: the single-turn system doesn't change. If G0 shows that it did, the
+agent isn't adopted, so test use #4 isn't needed either.
+
+### Hypotheses (pre-registered)
+| # | prediction | confidence |
+|---|---|---|
+| H1 | R0: the refactor is behaviour-neutral. 159/159 pass with only import lines changed in tests; re-runs of P3/R1 reproduce the stored top 20 on 92/92; C1 reproduces the top 5 on 92/92 (top 20 up to the known RRF ties); `benchmark_table --check` passes untouched | high |
+| H2 | G0: the agent's single turn equals C1. Top 5 92/92; LLM messages byte-identical on 92/92; 0 LLM calls before retrieval; p50 retrieval latency within +5 ms of `P6-default` (LangGraph + CallbackHandler overhead) | high |
+| H3 | M1: without memory, follow-ups fail. Raw last-turn hit@5 is ≥ 30 points below the oracle on the 14 dependent dialogues. Contextualizing recovers to within 10 points of the oracle and beats raw by a sign test p < 0.05. On the 4 topic switches it changes the top 5 on ≤ 1 | medium |
+| H4 | M1: a follow-up costs one gpt-4.1-mini call: +0.5–1.5 s p50 and < $0.0005. First turns pay nothing (by construction, checked in G0) | medium-high |
+| H5 | M3: threads never leak into each other. With ids-only state a checkpoint is < 20 KB per turn; with SqliteSaver a conversation continues correctly after an API restart | medium-high |
+| H6 | L1/L2: the upload is idempotent (92 after two uploads). Every run item has a trace and 4 scores, Langfuse's means equal `results/` to 3 decimals, and logging adds ≤ 5 ms per item outside the measured pipeline latency | medium |
+
+### Adoption rules
+- **Milestone 1 merges** only if H1 holds completely. Any non-tie difference stops it and gets
+  investigated.
+- **The agent replaces `Phase6Pipeline`** in the API only if H2 holds: top 5 92/92 and identical
+  prompts.
+- **`contextualize_query` is adopted for follow-ups** if it beats raw (p < 0.05, or ≥ +20 points
+  hit@5) and costs the topic switches ≤ 1 question.
+- **The Langfuse experiment runner is kept** if H6's aggregates match `results/`. If they don't,
+  `results/` stays authoritative and the mismatch is reported.
+
+### Decisions needed from you
+| # | question | my recommendation |
+|---|---|---|
+| D1 | Test files may change in import lines only (they must, if modules move)? | yes, with the imports-only diff check |
+| D2 | Model calls: keep our `common.llm` client behind the `ChatPromptTemplate`s, or switch to `langchain-openai` `ChatOpenAI`? | keep ours: it has the cost table, seeds, caching, FakeLLM for $0 tests, and no new dependency. Prompts are LangChain-native either way; the CallbackHandler traces the nodes |
+| D3 | Add `langgraph-checkpoint-sqlite` (one small download) so conversations survive restarts? | yes (`data/checkpoints.sqlite`, git-ignored); `InMemorySaver` stays for tests |
+| D4 | "Structured citation generation": parse `[S#]` into typed `{label, chunk_id}` objects (no prompt change, keeps parity), or a schema-constrained output prompt (a new generator, needs a paid A/B ~$0.65)? | parse now (parity holds); the schema-constrained variant is a candidate for a later phase |
+| D5 | Paid runs: M2 (~$0.10) and L3 (~$0.65)? | M2 yes, since it's what tells us follow-up *answers* work; L3 optional |
+| D6 | Backfill historical runs into Langfuse as imported experiments (free)? | yes |
+
+**Approved 2026-12-05:** D1 yes; D2 keep our client; D3 add the SQLite checkpointer; D4 parse
+`[S#]` now; D5 run M2 and skip L3; D6 yes.
+
+### Risks
+- **A big refactor hides behaviour changes.** Mitigated by small commits, re-export shims and
+  R0's reproduction runs.
+- **Checkpointing `RetrievedChunk` / numpy objects** fails serialisation or bloats the database.
+  Mitigated by storing ids only.
+- **Rewriting a standalone follow-up can change a working query.** The topic-switch dialogues
+  measure exactly that.
+- **Langfuse `run_experiment` runs tasks concurrently** (default 50). It must be capped, or the
+  CPU-bound pipeline thrashes and latency scores become meaningless.
+- **The dialogue set is small (18) and written by me.** M1's sign test has little power, so
+  results are reported per dialogue.
