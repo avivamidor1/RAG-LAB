@@ -8,7 +8,10 @@ Errors are classified so the HTTP layer can map them:
 
   BackendUnavailable  Qdrant unreachable or failing         -> 503
   LLMNotConfigured    no OPENAI_API_KEY                      -> 503 (/search still works)
-  UpstreamLLMError    the LLM call failed                    -> 502
+  UpstreamLLMError    the LLM call failed, by OpenAI's error code:
+                        insufficient_quota (no credit / spend limit)  -> 503 llm_quota_exhausted
+                        rate limit (429, any other code)              -> 429 llm_rate_limited + Retry-After
+                        anything else                                 -> 502 llm_error
 """
 
 import subprocess
@@ -37,7 +40,22 @@ class LLMNotConfigured(Exception):
 
 
 class UpstreamLLMError(Exception):
-    pass
+    def __init__(self, message: str, status: int = 502, error: str = "llm_error", retry_after: int | None = None):
+        super().__init__(message)
+        self.status, self.error, self.retry_after = status, error, retry_after
+
+
+def classify_llm_error(e: Exception) -> UpstreamLLMError:
+    """OpenAI's error code -> a status and a message a user can act on (never the key or request body)."""
+    code, status = getattr(e, "code", None), getattr(e, "status_code", None)
+    if code == "insufficient_quota":
+        return UpstreamLLMError("OpenAI quota exhausted (insufficient_quota): add credit or raise the spend limit "
+                                "at platform.openai.com > Settings > Billing. /search still works.",
+                                503, "llm_quota_exhausted")
+    if status == 429 or type(e).__name__ == "RateLimitError":
+        return UpstreamLLMError("OpenAI rate limit reached: wait a few seconds and try again.", 429, "llm_rate_limited",
+                                retry_after=10)
+    return UpstreamLLMError(f"LLM call failed: {type(e).__name__}" + (f" ({code})" if code else ""))
 
 
 def _is_backend_error(e: Exception) -> bool:
@@ -154,7 +172,7 @@ class RAGService:
             if _is_backend_error(e):
                 raise BackendUnavailable(f"search backend failed: {type(e).__name__}") from e
             if _is_llm_error(e):
-                raise UpstreamLLMError(f"LLM call failed: {type(e).__name__}") from e
+                raise classify_llm_error(e) from e
             raise
         info = ans.info
         cited = set(ans.cited_chunk_ids)

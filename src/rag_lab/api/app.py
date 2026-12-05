@@ -11,8 +11,8 @@ thread behind a gate:
     only released when it really finishes: a timeout never lets more work in than the cap.
 
 Errors map to status codes and never leak stack traces or secrets: 422 bad input, 401 bad or
-missing key (when RAG_LAB_API_KEY is set), 502 LLM failed, 503 busy / backend down / no LLM key,
-504 timeout, 500 anything else (with the request id, logged).
+missing key (when RAG_LAB_API_KEY is set), 429 OpenAI rate limit, 502 LLM failed, 503 busy / backend
+down / no LLM key / OpenAI quota exhausted, 504 timeout, 500 anything else (with the request id, logged).
 """
 
 import asyncio
@@ -25,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Header, Path, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 
 from rag_lab.api.schemas import (THREAD_ID, AskRequest, AskResponse, HealthResponse, SearchRequest, SearchResponse,
                                  ThreadResponse)
@@ -131,7 +131,7 @@ def create_app(settings: Settings | None = None, service: RAGService | None = No
         except LLMNotConfigured as e:
             raise ApiError(503, "llm_not_configured", str(e)) from None
         except UpstreamLLMError as e:
-            raise ApiError(502, "llm_error", str(e)) from None
+            raise ApiError(e.status, e.error, str(e), {"Retry-After": str(e.retry_after)} if e.retry_after else None) from None
         out["latency"]["queued_ms"] = round(1000 * queued_s, 2)
         request.state.log_extra = {"rewritten": out.get("rewritten"), "backend": out.get("backend"),
                                    "pipeline_ms": out["latency"]["total_ms"], "queued_ms": out["latency"]["queued_ms"],
@@ -142,6 +142,10 @@ def create_app(settings: Settings | None = None, service: RAGService | None = No
     async def ui():
         """The chat UI: one static page that calls /ask and /threads (it holds no data or keys itself)."""
         return FileResponse(UI_FILE, media_type="text/html", headers={"Cache-Control": "no-cache"})
+
+    @app.get("/favicon.ico", include_in_schema=False)
+    async def favicon():
+        return Response(status_code=204)
 
     @app.post("/search", response_model=SearchResponse, dependencies=[Depends(check_key)])
     async def search(body: SearchRequest, request: Request):

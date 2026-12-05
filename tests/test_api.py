@@ -161,3 +161,36 @@ def test_trace_url_only_for_a_local_langfuse(monkeypatch):
     monkeypatch.setenv("LANGFUSE_BASE_URL", "https://cloud.langfuse.com")
     assert t.trace_url("abc") is None
     assert AgentTracer(enabled=False).trace_url("abc") is None
+
+
+def openai_429(code: str | None) -> openai.RateLimitError:
+    request = httpx.Request("POST", "https://api.openai.com/v1/chat/completions")
+    body = {"message": "You exceeded your current quota", "type": code or "requests", "code": code}
+    return openai.RateLimitError("429", response=httpx.Response(429, request=request), body=body)
+
+
+@pytest.mark.parametrize("exc, status, error", [
+    (openai_429("insufficient_quota"), 503, "llm_quota_exhausted"),
+    (openai_429("rate_limit_exceeded"), 429, "llm_rate_limited"),
+    (openai.APIConnectionError(request=httpx.Request("POST", "https://api.openai.com")), 502, "llm_error"),
+])
+def test_openai_errors_are_classified(index, exc, status, error):
+    class FailingLLM(ConversationLLM):
+        def chat(self, *a, **k):
+            raise exc
+
+    c, _ = client_for(index, llm=FailingLLM())
+    with c:
+        r = c.post("/ask", json={"question": "service toss height"})
+        assert r.status_code == status and r.json()["error"] == error
+        assert ("Retry-After" in r.headers) == (status == 429)
+        if error == "llm_quota_exhausted":
+            assert "Billing" in r.json()["detail"] and "/search still works" in r.json()["detail"]
+        assert c.post("/search", json={"question": "service toss height"}).status_code == 200
+
+
+def test_favicon_is_empty(index):
+    c, _ = client_for(index)
+    with c:
+        r = c.get("/favicon.ico")
+        assert r.status_code == 204 and r.content == b""

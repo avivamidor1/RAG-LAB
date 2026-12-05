@@ -146,7 +146,9 @@ async function api(path, opts = {}) {
   if (!res.ok) {
     const detail = body?.detail;
     const msg = Array.isArray(detail) ? detail.map((d) => d.msg).join("; ") : detail || res.statusText;
-    throw new Error(`${res.status} ${body?.error || ""} ${msg}`.trim());
+    const err = new Error(`${res.status} ${body?.error || ""} ${msg}`.trim());
+    Object.assign(err, { status: res.status, code: body?.error, detail: msg });
+    throw err;
   }
   return body;
 }
@@ -303,8 +305,19 @@ function addPending() {
   return n;
 }
 
+const FRIENDLY = {
+  llm_quota_exhausted: "OpenAI quota exhausted",
+  llm_rate_limited: "OpenAI rate limit",
+  llm_not_configured: "No OpenAI key configured",
+  busy: "Server busy",
+  timeout: "Timed out",
+};
 function showError(e) {
-  const n = el("div", "rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-200 ring-1 ring-rose-400/20", `Request failed: ${e.message}`);
+  const title = FRIENDLY[e.code];
+  const warn = e.code === "llm_quota_exhausted" || e.code === "llm_rate_limited";
+  const n = el("div", `rounded-lg px-3 py-2 text-sm ring-1 ${warn ? "bg-amber-500/10 text-amber-100 ring-amber-400/30" : "bg-rose-500/10 text-rose-200 ring-rose-400/20"}`);
+  if (title) n.append(el("div", "font-semibold", title), el("div", "mt-0.5 text-[13px] opacity-90", e.detail));
+  else n.textContent = `Request failed: ${e.message}`;
   $("#thread").append(n);
   scrollDown();
 }

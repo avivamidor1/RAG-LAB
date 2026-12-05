@@ -178,8 +178,9 @@ curl -s localhost:8000/threads/demo-1
 | `RAG_LAB_WARMUP` | 1 | run one search at startup (first request 4.0 s → 0.3 s) |
 | `RAG_LAB_MEMORY` | sqlite | conversation memory: `sqlite` (`data/checkpoints.sqlite`) or `memory` |
 
-Status codes: `422` bad input, `401` key, `502` LLM failed, `503` busy / Qdrant down / no LLM key,
-`504` timeout. `/health` is `200` (ok, or degraded on the in-memory fallback) or `503`.
+Status codes: `422` bad input, `401` key, `429` OpenAI rate limit (`llm_rate_limited`, with
+`Retry-After`), `502` LLM failed, `503` busy / Qdrant down / no LLM key / OpenAI quota exhausted
+(`llm_quota_exhausted`), `504` timeout. `/health` is `200` (ok, or degraded on the in-memory fallback) or `503`.
 
 Experiment tracking (self-hosted Langfuse on `localhost:3000`, keys in `.env`; refuses any other
 host and the held-out set):
