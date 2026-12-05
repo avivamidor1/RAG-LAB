@@ -1,0 +1,12 @@
+{"id": "d19", "kind": "coreference", "gold_id": "q04", "turns": ["Is Andro Force 6 on the April 2026 LARC?", "What is its approval code and pimple type there?"]}
+{"id": "d20", "kind": "coreference", "gold_id": "n24", "turns": ["Which TSP rubbers are in the LARC 2018B?", "What about Spectol Red and Spectol Blue specifically?", "What are their LARC codes, and are those two short pips or long pips?"]}
+{"id": "d21", "kind": "coreference", "gold_id": "n27", "turns": ["Does Tibhar have an MX-K rubber in LARC 2018B?", "Is it a pimples-in rubber, and what's the code for it?"]}
+{"id": "d22", "kind": "coreference", "gold_id": "q15", "turns": ["What do the 2026 ITTF Statutes say about racket coverings?", "May that covering be physically or chemically treated under those rules?"]}
+{"id": "d23", "kind": "ellipsis", "gold_id": "q12", "turns": ["What racket covering colours did the 2020 ITTF Handbook require?", "And what changed from 1 October 2021?"]}
+{"id": "d24", "kind": "ellipsis", "gold_id": "n29", "turns": ["What pimple type does the Nittaku Royalcrown have in the 2026 LARC?", "Its approval code and sponge hardness?"]}
+{"id": "d25", "kind": "ellipsis", "gold_id": "n21", "turns": ["What type of rubber is the Sunflex Dr. Freeze?", "Is it already in the 2017A edition, or only a later one?"]}
+{"id": "d26", "kind": "cross_source", "gold_id": "n43", "turns": ["Who won the women's singles at the 2016 Japan Open?", "Was anything unusual about the first game of that final?"]}
+{"id": "d27", "kind": "cross_source", "gold_id": "q28", "turns": ["What was Ping Pong Diplomacy in the 1970s?", "Which Japanese player and which American player in the corpus are connected to it?"]}
+{"id": "d28", "kind": "topic_switch", "gold_id": "q23", "turns": ["What does the LARC say about the colours BU and V?", "Different question: how many World Cup titles had Fan Zhendong won by age 23, in 2020?"]}
+{"id": "d29", "kind": "topic_switch", "gold_id": "n37", "turns": ["Who is Jenny Hung?", "Why did Paris end up hosting the 2013 World Table Tennis Championships?"]}
+{"id": "d30", "kind": "topic_switch", "gold_id": "n57", "turns": ["Which Donic rubbers were only valid until the end of 2018 in LARC 2018B?", "Separately, I'm gluing Yinhe rubbers at 38 degrees hardness with DHS No. 15. Do they need booster?"]}

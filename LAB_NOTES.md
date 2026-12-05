@@ -2556,7 +2556,7 @@ source of truth.
 ### Phase 8 — Summary
 | H | verdict |
 |---|---|
-| H1 refactor parity | fails as written on one clause (C1 top 5 90/92 vs a pre-restart run). Verified BM25 rank-50 ties; the code is identical to the pre-refactor commit on the same Qdrant. Post-hoc reading: **needs your confirmation** |
+| H1 refactor parity | fails as written on one clause (C1 top 5 90/92 vs a pre-restart run). Verified BM25 rank-50 ties; the code is identical to the pre-refactor commit on the same Qdrant. Post-hoc reading **accepted** (2026-12-05) |
 | H2 single-turn parity | holds (92/92 top 5 and prompts, 0 calls, +0.48 ms) |
 | H3 follow-ups | partly: 43 → 79% hit@5 (+36 points, adopted), but 21 points below the oracle and p = 0.12 |
 | H4 rewrite cost | holds (1.14 s, $0.00015) |
@@ -2570,3 +2570,31 @@ Spend in Phase 8: $0.1236 (M1 + M2). No test-set use.
   new blind dialogue set.
 - **A deterministic tie-break** for the served first stage.
 - **Optional L3** (full-mode experiment, ~$0.65).
+
+**Decision (2026-12-05):** H1's post-hoc reading is accepted: the q05/q07 differences are BM25
+rank-50 ties after the Qdrant restart, and the code matches the pre-refactor commit on the same
+Qdrant. L3 is not run. **Phase 8 is complete.**
+
+## Phase 8 follow-up: contextualize prompt v2 (entity-preserving)
+
+**Why:** M1's three dependent misses (d06, d13, d14) came from the rewrite dropping or altering a
+named entity. v2 is written from those cases, so d01–d18 can't judge it fairly.
+
+**Blind set first:** `eval/dialogues_v2.jsonl` (d19–d30) is written from 12 dev v2 questions
+unused by v1: 4 coreference, 3 ellipsis, 2 cross-source, 3 topic switches. It is committed before
+v2 is written and before any retrieval is run on it. It is never edited after this commit.
+
+**Design (controlled, cheap):**
+- Each dialogue's earlier turns are answered once, by the current agent (v1). d01–d18 reuse the
+  stored M1 history (free); d19–d30 generate theirs (~16 gpt-4.1-mini turns).
+- On identical history, the last turn is rewritten by v1 and by v2. Each rewrite's query is
+  retrieved (free) and scored against the gold question (hit@5, MRR), as in M1.
+- So only the last-turn rewrite differs. Intermediate rewrites in 3-turn dialogues stay v1.
+- Spend cap $0.05 (expected ~$0.025). No answer generation or judging for the last turn.
+
+**H7 (pre-registered):** on d19–d30, v2's dependent hit@5 is at least v1's + 10 points
+(9 dependent dialogues, so +1 dialogue = 11 points), and v2 loses no hit@5 on topic switches.
+- Adopt v2 as the served default only if H7 holds; otherwise v1 stays.
+- d01–d18 (v1 vs v2) is reported, not decisive. The v1 re-run there also shows rewrite noise
+  against the stored M1 rewrites.
+- With 9 dependent dialogues, a pass is a direction, not significance.
