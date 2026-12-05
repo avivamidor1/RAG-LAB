@@ -78,6 +78,20 @@ class AgentTracer:
             meta["langfuse_session_id"] = thread_id
         return {"callbacks": [handler], "metadata": meta}
 
+    def trace_url(self, trace_id: str | None) -> str | None:
+        """Link to a trace in the local Langfuse UI (the project id is looked up once)."""
+        if not (self.active and trace_id and is_local(langfuse_host())):
+            return None
+        if not hasattr(self, "_project_id"):
+            try:
+                projects = self.client.api.projects.get().data
+                self._project_id = projects[0].id if projects else None
+            except Exception:
+                self._project_id = None
+        if not self._project_id:
+            return None
+        return f"{langfuse_host().rstrip('/')}/project/{self._project_id}/traces/{trace_id}"
+
     @contextmanager
     def generation(self, name: str, **kwargs):
         if not self.active:

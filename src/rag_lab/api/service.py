@@ -91,6 +91,17 @@ def timings(report: dict) -> dict:
             "graph_overhead_ms": ms(report["graph_overhead_s"]), "total_ms": ms(report["wall_s"])}
 
 
+def graph_path(calls: list[dict]) -> list[str]:
+    """The nodes one /ask ran, from its LLM call records (retrieve makes no LLM call)."""
+    return (["contextualize"] if any(c.get("node") == "contextualize" for c in calls) else []) + ["retrieve", "generate"]
+
+
+def llm_call(c: dict) -> dict:
+    return {"node": c.get("node"), "model": c.get("model"), "input_tokens": c.get("in", 0), "output_tokens": c.get("out", 0),
+            "cost_usd": c.get("cost_usd", 0.0), "latency_ms": round(1000 * (c.get("latency_s") or 0.0), 1),
+            "error": c.get("error")}
+
+
 class RAGService:
     def __init__(self, settings: Settings, factory: Callable[[Settings], RAGAgent] = default_factory,
                  llm_check: Callable[[], bool] = llm_configured):
@@ -154,7 +165,8 @@ class RAGService:
                 "thread_id": thread_id, "search_query": info["search_query"], "rewritten": info["rewritten"],
                 "latency": timings({**info, "generate_s": ans.llm.latency_s}), "backend": self.backend_name,
                 "model": ans.llm.model, "cost_usd": round(ans.llm.cost_usd + info["extra_cost_usd"], 6),
-                "trace_id": info.get("trace_id")}
+                "trace_id": info.get("trace_id"), "trace_url": self.agent.tracer.trace_url(info.get("trace_id")),
+                "graph_path": graph_path(info["llm_calls"]), "llm_calls": [llm_call(c) for c in info["llm_calls"]]}
 
     def thread(self, thread_id: str) -> dict:
         return {"thread_id": thread_id, "turns": self.agent.history(thread_id)}
@@ -183,7 +195,7 @@ class RAGService:
                 "llm_configured": self.llm_ok, "startup_s": self.startup_s, "warmup_s": self.warmup_s,
                 "config": {k: getattr(cfg, k) for k in ("search", "fusion", "bm25", "reranker", "rerank_depth",
                                                         "gen_model", "contextualize_model", "checkpointer")} if cfg else {},
-                "git": self.git}
+                "git": self.git, "tracing": bool(self.ready and self.agent.tracer.active)}
 
 
 def new_request_id() -> str:

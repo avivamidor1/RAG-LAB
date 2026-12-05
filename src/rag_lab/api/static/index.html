@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rag-lab · table tennis RAG</title>
+<!-- Tailwind Play CDN (v4 browser build): no build step; the browser fetches it from the CDN. -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @utility chip { @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-semibold leading-none align-middle; }
+  @utility cite { @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-semibold leading-none align-middle mx-0.5 cursor-pointer bg-sky-500/15 text-sky-300 ring-1 ring-sky-400/30 hover:bg-sky-500/30; }
+  @utility cite-bad { @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-semibold leading-none align-middle mx-0.5 bg-rose-500/15 text-rose-300 ring-1 ring-rose-400/30; }
+  @utility panel-title { @apply text-[11px] font-semibold uppercase tracking-wider text-slate-400; }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(51 65 85) transparent; }
+</style>
+</head>
+<body class="h-full bg-slate-950 font-sans text-slate-200 antialiased">
+<div id="app" class="flex h-full">
+
+  <!-- Threads -->
+  <aside class="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-900/60 md:flex">
+    <div class="flex items-center gap-2 px-4 pb-3 pt-4">
+      <div class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-orange-400 to-rose-500 text-sm font-bold text-white">TT</div>
+      <div>
+        <div class="text-sm font-semibold text-white">rag-lab</div>
+        <div class="text-[11px] text-slate-400">table tennis RAG</div>
+      </div>
+    </div>
+    <div class="px-3">
+      <button id="new-chat" class="flex w-full items-center justify-center gap-2 rounded-lg bg-white/5 px-3 py-2 text-sm font-medium text-white ring-1 ring-white/10 transition hover:bg-white/10">
+        <span class="text-lg leading-none">+</span> New chat
+      </button>
+    </div>
+    <div class="panel-title px-4 pb-1 pt-5">Conversations</div>
+    <nav id="thread-list" class="scroll-thin flex-1 space-y-0.5 overflow-y-auto px-2 pb-3"></nav>
+    <div id="health" class="border-t border-slate-800 px-4 py-3 text-[11px] text-slate-400">checking server…</div>
+  </aside>
+
+  <!-- Chat -->
+  <main class="flex min-w-0 flex-1 flex-col">
+    <header class="flex items-center justify-between border-b border-slate-800 px-5 py-3">
+      <div class="min-w-0">
+        <div id="chat-title" class="truncate text-sm font-semibold text-white">New chat</div>
+        <div id="chat-sub" class="font-mono text-[11px] text-slate-500"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="new-chat-sm" class="rounded-lg bg-white/5 px-3 py-1.5 text-xs text-white ring-1 ring-white/10 hover:bg-white/10 md:hidden">New chat</button>
+        <button id="toggle-inspector" class="rounded-lg bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 ring-1 ring-white/10 hover:bg-white/10">Inspector</button>
+      </div>
+    </header>
+
+    <section id="messages" class="scroll-thin flex-1 overflow-y-auto px-4 py-6 sm:px-8">
+      <div id="empty" class="mx-auto mt-16 max-w-xl text-center">
+        <div class="text-2xl font-semibold text-white">Ask about table tennis</div>
+        <p class="mt-2 text-sm text-slate-400">ITTF rules and statutes (2018–2026), authorised rubbers (LARC), players and tournaments, and r/tabletennis. Answers cite their sources; follow-ups keep the context.</p>
+        <div id="examples" class="mt-6 grid gap-2 sm:grid-cols-2"></div>
+      </div>
+      <div id="thread" class="mx-auto max-w-3xl space-y-6"></div>
+    </section>
+
+    <form id="composer" class="border-t border-slate-800 px-4 py-4 sm:px-8">
+      <div class="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl bg-slate-900 p-2 ring-1 ring-slate-700 focus-within:ring-sky-500/60">
+        <textarea id="input" rows="1" maxlength="1000" placeholder="Ask a question…" title="Enter to send, Shift+Enter for a new line"
+          class="max-h-40 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none"></textarea>
+        <button id="send" type="submit" class="rounded-xl bg-sky-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-40">Send</button>
+      </div>
+      <div class="mx-auto mt-1.5 max-w-3xl text-[11px] text-slate-500">Answers come only from the indexed sources and may be incomplete. Each answer costs a fraction of a cent (gpt-4.1-mini).</div>
+    </form>
+  </main>
+
+  <!-- Pipeline Inspector -->
+  <aside id="inspector" class="scroll-thin w-[400px] max-w-full shrink-0 overflow-y-auto border-l border-slate-800 bg-slate-900/95">
+    <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-slate-900/95 px-4 py-3 backdrop-blur">
+      <div>
+        <div class="text-sm font-semibold text-white">Pipeline Inspector</div>
+        <div id="insp-sub" class="text-[11px] text-slate-500">select an answer</div>
+      </div>
+      <a id="trace-link" target="_blank" rel="noopener noreferrer" class="hidden rounded-lg bg-violet-500/15 px-2.5 py-1 text-[11px] font-medium text-violet-300 ring-1 ring-violet-400/30 hover:bg-violet-500/25">Langfuse trace ↗</a>
+    </div>
+    <div id="insp-body" class="space-y-6 px-4 py-4">
+      <p class="text-sm text-slate-500">Each answer's graph path, query rewrite, sources, latency and cost show here. Click an answer to inspect it.</p>
+    </div>
+  </aside>
+</div>
+
+<template id="tpl-user">
+  <div class="flex justify-end"><div class="msg max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-sky-600 px-4 py-2.5 text-sm text-white"></div></div>
+</template>
+<template id="tpl-bot">
+  <div class="group flex gap-3">
+    <div class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-orange-400 to-rose-500 text-[11px] font-bold text-white">TT</div>
+    <div class="min-w-0 flex-1">
+      <div class="bubble cursor-pointer rounded-2xl rounded-tl-md bg-slate-900 px-4 py-3 ring-1 ring-slate-800 transition hover:ring-slate-600">
+        <div class="rewrite mb-2 hidden rounded-lg bg-amber-500/10 px-2.5 py-1.5 text-[12px] text-amber-200 ring-1 ring-amber-400/20"></div>
+        <div class="msg whitespace-pre-wrap text-sm leading-relaxed text-slate-100"></div>
+        <div class="meta mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500"></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+"use strict";
+// Everything from the server (answers, sources, questions) goes into the page as text, never as HTML.
+const $ = (sel) => document.querySelector(sel);
+const KEY_STORE = "rag-lab:api-key";      // sessionStorage: only if the server has RAG_LAB_API_KEY set
+const THREADS = "rag-lab:threads";        // localStorage: [{id, title, updated}]
+const TURNS = (id) => `rag-lab:turns:${id}`;  // localStorage: this browser's full /ask responses for a thread
+const EXAMPLES = [
+  "How high must the ball be tossed in a legal service?",
+  "Is Hexer Pips 44 inverted or pips-out in LARC 2018B?",
+  "Who won the mixed doubles at the 1948 World Championships?",
+  "What do players on Reddit say about Donic Bluegrip C2?",
+];
+
+const state = { thread: null, selected: null, busy: false, tracing: false };
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = String(text);
+  return e;
+}
+const newId = () => "t-" + crypto.getRandomValues(new Uint8Array(8)).reduce((s, b) => s + b.toString(16).padStart(2, "0"), "");
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full: keep going */ } };
+const ms = (x) => (x >= 1000 ? `${(x / 1000).toFixed(2)} s` : `${Math.round(x)} ms`);
+const usd = (x) => (x < 0.01 ? `$${x.toFixed(5)}` : `$${x.toFixed(3)}`);
+
+// ------------------------------------------------------------------ API
+async function api(path, opts = {}) {
+  const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+  const key = sessionStorage.getItem(KEY_STORE);
+  if (key) headers["X-API-Key"] = key;
+  const res = await fetch(path, { ...opts, headers });
+  if (res.status === 401) {
+    const k = prompt("This server needs an API key (X-API-Key). It is kept only for this browser tab:");
+    if (k) { sessionStorage.setItem(KEY_STORE, k); return api(path, opts); }
+  }
+  let body = null;
+  try { body = await res.json(); } catch { /* non-JSON */ }
+  if (!res.ok) {
+    const detail = body?.detail;
+    const msg = Array.isArray(detail) ? detail.map((d) => d.msg).join("; ") : detail || res.statusText;
+    throw new Error(`${res.status} ${body?.error || ""} ${msg}`.trim());
+  }
+  return body;
+}
+
+async function health() {
+  const box = $("#health");
+  try {
+    const res = await fetch("/health");
+    const h = await res.json();
+    state.tracing = !!h.tracing;
+    const dot = h.status === "ok" ? "bg-emerald-400" : h.status === "degraded" ? "bg-amber-400" : "bg-rose-400";
+    box.replaceChildren();
+    const row = el("div", "flex items-center gap-2");
+    row.append(el("span", `h-2 w-2 rounded-full ${dot}`), el("span", "text-slate-300", `${h.status} · ${h.backend}`));
+    box.append(row, el("div", "mt-1", `${h.config?.reranker ?? ""} · ${h.config?.gen_model ?? ""}`),
+      el("div", "", `memory: ${h.config?.checkpointer ?? "?"} · tracing: ${h.tracing ? "on" : "off"}`));
+    if (!h.llm_configured) box.append(el("div", "mt-1 text-amber-300", "no OPENAI_API_KEY: /ask is unavailable"));
+  } catch {
+    box.textContent = "server unreachable";
+  }
+}
+
+// ------------------------------------------------------------------ threads
+function threads() { return load(THREADS, []); }
+
+function renderThreads() {
+  const nav = $("#thread-list");
+  nav.replaceChildren();
+  const list = threads().sort((a, b) => b.updated - a.updated);
+  if (!list.length) nav.append(el("div", "px-2 py-2 text-xs text-slate-500", "No conversations yet"));
+  for (const t of list) {
+    const active = t.id === state.thread;
+    const row = el("div", `group flex items-center rounded-lg ${active ? "bg-white/10" : "hover:bg-white/5"}`);
+    const b = el("button", `min-w-0 flex-1 truncate px-2.5 py-2 text-left text-[13px] ${active ? "text-white" : "text-slate-300"}`, t.title);
+    b.title = t.title;
+    b.onclick = () => openThread(t.id);
+    const del = el("button", "mr-1 hidden rounded px-1.5 text-slate-500 hover:text-rose-300 group-hover:block", "×");
+    del.title = "Remove from this list (the server keeps the thread)";
+    del.onclick = (e) => { e.stopPropagation(); forget(t.id); };
+    row.append(b, del);
+    nav.append(row);
+  }
+}
+
+function touchThread(id, firstQuestion) {
+  const list = threads();
+  const t = list.find((x) => x.id === id);
+  if (t) t.updated = Date.now();
+  else list.push({ id, title: firstQuestion.slice(0, 60), updated: Date.now() });
+  save(THREADS, list);
+  renderThreads();
+}
+
+function forget(id) {
+  save(THREADS, threads().filter((t) => t.id !== id));
+  localStorage.removeItem(TURNS(id));
+  if (id === state.thread) newChat(); else renderThreads();
+}
+
+function newChat() {
+  state.thread = newId();
+  state.selected = null;
+  $("#thread").replaceChildren();
+  $("#empty").classList.remove("hidden");
+  setHeader("New chat");
+  renderInspector(null);
+  renderThreads();
+  $("#input").focus();
+}
+
+function setHeader(title) {
+  $("#chat-title").textContent = title;
+  $("#chat-sub").textContent = state.thread ? `thread ${state.thread}` : "";
+}
+
+async function openThread(id) {
+  state.thread = id;
+  state.selected = null;
+  $("#thread").replaceChildren();
+  $("#empty").classList.add("hidden");
+  const meta = threads().find((t) => t.id === id);
+  setHeader(meta?.title || id);
+  renderThreads();
+  let turns = load(TURNS(id), null);
+  if (!turns) {  // not in this browser: the server's checkpointed history (no inspector details)
+    try {
+      const r = await api(`/threads/${encodeURIComponent(id)}`);
+      turns = r.turns.map((t) => ({ question: t.question, answer: t.answer, search_query: t.search_query,
+        rewritten: t.search_query !== t.question, restored: true }));
+    } catch (e) { turns = []; showError(e); }
+  }
+  if (!turns.length) $("#empty").classList.remove("hidden");
+  let last = null;
+  for (const t of turns) { addUser(t.question); last = addBot(t); }
+  if (last) select(last.resp, last.node);
+}
+
+// ------------------------------------------------------------------ messages
+function scrollDown() { const m = $("#messages"); m.scrollTop = m.scrollHeight; }
+
+function addUser(text) {
+  const n = $("#tpl-user").content.firstElementChild.cloneNode(true);
+  n.querySelector(".msg").textContent = text;
+  $("#thread").append(n);
+  scrollDown();
+}
+
+function answerNodes(text, resp) {
+  // "[S2]" markers become chips that highlight the source; everything else stays plain text.
+  const known = new Set((resp.sources || []).map((s) => s.label));
+  const frag = document.createDocumentFragment();
+  let last = 0;
+  for (const m of text.matchAll(/\[(S\d+)\]/g)) {
+    frag.append(document.createTextNode(text.slice(last, m.index)));
+    const ok = known.has(m[1]) || resp.restored;
+    const chip = el("span", ok ? "cite" : "cite-bad", m[1]);
+    if (ok && !resp.restored) chip.onclick = (e) => { e.stopPropagation(); select(resp, chip.closest(".group")); flashSource(m[1]); };
+    if (!ok) chip.title = "cited, but not one of the sources given";
+    frag.append(chip);
+    last = m.index + m[0].length;
+  }
+  frag.append(document.createTextNode(text.slice(last)));
+  return frag;
+}
+
+function addBot(resp) {
+  const n = $("#tpl-bot").content.firstElementChild.cloneNode(true);
+  n.querySelector(".msg").append(answerNodes(resp.answer, resp));
+  if (resp.rewritten) {
+    const rw = n.querySelector(".rewrite");
+    rw.classList.remove("hidden");
+    rw.append(el("span", "font-semibold", "Searched as: "), document.createTextNode(resp.search_query));
+  }
+  const meta = n.querySelector(".meta");
+  if (resp.restored) meta.append(el("span", "", "restored from the server · no inspector details"));
+  else {
+    meta.append(el("span", "", ms(resp.latency.total_ms)), el("span", "", usd(resp.cost_usd)),
+      el("span", "", `${resp.citations.length} source${resp.citations.length === 1 ? "" : "s"} cited`));
+    if (resp.invalid_citations?.length) meta.append(el("span", "text-rose-300", `invalid: ${resp.invalid_citations.join(", ")}`));
+  }
+  n.querySelector(".bubble").onclick = () => select(resp, n);
+  $("#thread").append(n);
+  scrollDown();
+  return { resp, node: n };
+}
+
+function addPending() {
+  const n = $("#tpl-bot").content.firstElementChild.cloneNode(true);
+  const msg = n.querySelector(".msg");
+  msg.className = "msg flex items-center gap-2 text-sm text-slate-400";
+  msg.append(el("span", "inline-block h-2 w-2 animate-pulse rounded-full bg-sky-400"), el("span", "", "contextualize → retrieve → rerank → generate…"));
+  $("#thread").append(n);
+  scrollDown();
+  return n;
+}
+
+function showError(e) {
+  const n = el("div", "rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-200 ring-1 ring-rose-400/20", `Request failed: ${e.message}`);
+  $("#thread").append(n);
+  scrollDown();
+}
+
+async function send(question) {
+  question = question.trim();
+  if (state.busy || question.length < 3) return;
+  state.busy = true;
+  $("#send").disabled = true;
+  $("#empty").classList.add("hidden");
+  const isFirst = !$("#thread").children.length;
+  addUser(question);
+  const pending = addPending();
+  try {
+    const resp = await api("/ask", { method: "POST", body: JSON.stringify({ question, thread_id: state.thread, include_text: true }) });
+    pending.remove();
+    const turns = load(TURNS(state.thread), []);
+    turns.push(resp);
+    save(TURNS(state.thread), turns);
+    touchThread(state.thread, question);
+    if (isFirst) setHeader(question.slice(0, 60));
+    const { node } = addBot(resp);
+    select(resp, node);
+  } catch (e) {
+    pending.remove();
+    showError(e);
+  } finally {
+    state.busy = false;
+    $("#send").disabled = false;
+    $("#input").focus();
+  }
+}
+
+// ------------------------------------------------------------------ inspector
+function select(resp, node) {
+  document.querySelectorAll("#thread .bubble").forEach((b) => b.classList.remove("ring-sky-500/60"));
+  node?.querySelector(".bubble")?.classList.add("ring-sky-500/60");
+  state.selected = resp;
+  renderInspector(resp);
+}
+
+function flashSource(label) {
+  const card = document.getElementById(`src-${label}`);
+  if (!card) return;
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  card.classList.add("ring-sky-400");
+  setTimeout(() => card.classList.remove("ring-sky-400"), 1200);
+}
+
+function section(title, ...children) {
+  const s = el("section", "space-y-2");
+  s.append(el("div", "panel-title", title), ...children);
+  return s;
+}
+
+function graphPath(resp) {
+  const steps = ["contextualize", "retrieve", "rerank", "generate"];
+  const ran = new Set([...(resp.graph_path || []), "rerank"]);  // rerank runs inside the retrieve node
+  const row = el("div", "flex flex-wrap items-center gap-1.5");
+  steps.forEach((s, i) => {
+    const on = ran.has(s);
+    const label = s === "rerank" ? "rerank (in retrieve)" : s;
+    row.append(el("span", `chip ${on ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30" : "bg-slate-800 text-slate-500 line-through"}`, label));
+    if (i < steps.length - 1) row.append(el("span", "text-slate-600", "→"));
+  });
+  const note = el("div", "text-[12px] text-slate-400",
+    ran.has("contextualize") ? "Follow-up in a thread: rewritten into a standalone question before the search."
+      : "First turn: no history, so the graph skips contextualize.");
+  return [row, note];
+}
+
+function rewriteBlock(resp) {
+  const box = el("div", "space-y-1.5 rounded-lg bg-slate-950/60 p-3 text-[12.5px] ring-1 ring-slate-800");
+  const line = (k, v, cls) => { const d = el("div", ""); d.append(el("span", "text-slate-500", `${k}  `), el("span", cls, v)); return d; };
+  box.append(line("asked", resp.question, "text-slate-200"));
+  box.append(line("searched", resp.search_query, resp.rewritten ? "text-amber-200" : "text-slate-200"));
+  const err = (resp.llm_calls || []).find((c) => c.node === "contextualize" && c.error);
+  if (err) box.append(el("div", "text-rose-300", `rewrite failed (${err.error}); searched the message as typed`));
+  return box;
+}
+
+function sourcesBlock(resp) {
+  const wrap = el("div", "space-y-2");
+  const max = Math.max(...resp.sources.map((s) => s.score));
+  const min = Math.min(...resp.sources.map((s) => s.score));
+  for (const s of resp.sources) {
+    const card = el("div", `rounded-lg bg-slate-950/60 p-3 ring-1 transition ${s.cited ? "ring-sky-500/40" : "ring-slate-800"}`);
+    card.id = `src-${s.label}`;
+    const top = el("div", "flex items-center gap-2");
+    top.append(el("span", `chip ${s.cited ? "bg-sky-500/20 text-sky-200" : "bg-slate-800 text-slate-400"}`, s.label),
+      el("span", "chip bg-slate-800 text-slate-300", s.source), s.edition ? el("span", "chip bg-slate-800 text-slate-300", s.edition) : "",
+      el("span", "ml-auto font-mono text-[11px] text-slate-400", `score ${s.score.toFixed(3)}`));
+    const bar = el("div", "mt-2 h-1 overflow-hidden rounded bg-slate-800");
+    const fill = el("div", `h-full rounded ${s.cited ? "bg-sky-400" : "bg-slate-500"}`);
+    fill.style.width = `${max === min ? 100 : 15 + (85 * (s.score - min)) / (max - min)}%`;
+    bar.append(fill);
+    card.append(top, el("div", "mt-2 text-[13px] font-medium text-slate-100", s.title));
+    if (s.header) card.append(el("div", "mt-0.5 line-clamp-2 text-[12px] text-slate-400", s.header));
+    card.append(bar);
+    if (s.text) {
+      const d = el("details", "mt-2 text-[12px] text-slate-300");
+      d.append(el("summary", "cursor-pointer select-none text-slate-500 hover:text-slate-300", "chunk text"),
+        el("div", "mt-1.5 max-h-60 overflow-y-auto whitespace-pre-wrap rounded bg-slate-900 p-2 font-mono text-[11.5px] leading-relaxed scroll-thin", s.text));
+      card.append(d);
+    }
+    card.append(el("div", "mt-1.5 truncate font-mono text-[10.5px] text-slate-600", `rank ${s.rank} · ${s.chunk_id}`));
+    wrap.append(card);
+  }
+  return wrap;
+}
+
+function latencyBlock(resp) {
+  const l = resp.latency;
+  const parts = [["contextualize", l.contextualize_ms, "bg-amber-400"], ["search", l.search_ms, "bg-emerald-400"],
+    ["rerank", l.rerank_ms, "bg-violet-400"], ["generate", l.generate_ms, "bg-sky-400"], ["graph overhead", l.graph_overhead_ms, "bg-slate-500"]];
+  const total = Math.max(l.total_ms, 1);
+  const bar = el("div", "flex h-2.5 overflow-hidden rounded-full bg-slate-800");
+  const rows = el("div", "space-y-1 text-[12px]");
+  for (const [name, v, color] of parts) {
+    const seg = el("div", color);
+    seg.style.width = `${(100 * v) / total}%`;
+    seg.title = `${name}: ${ms(v)}`;
+    bar.append(seg);
+    const r = el("div", "flex items-center gap-2");
+    r.append(el("span", `h-2 w-2 rounded-sm ${color}`), el("span", "text-slate-400", name), el("span", "ml-auto font-mono text-slate-200", ms(v)));
+    rows.append(r);
+  }
+  const tot = el("div", "flex border-t border-slate-800 pt-1 text-[12px]");
+  tot.append(el("span", "text-slate-300", "total in pipeline"), el("span", "ml-auto font-mono text-white", ms(l.total_ms)));
+  rows.append(tot);
+  if (l.queued_ms > 1) rows.append(el("div", "text-[11px] text-slate-500", `+ ${ms(l.queued_ms)} queued`));
+  return [bar, rows];
+}
+
+function costBlock(resp) {
+  const t = el("div", "overflow-hidden rounded-lg ring-1 ring-slate-800");
+  const table = el("table", "w-full text-[12px]");
+  const head = el("tr", "bg-slate-950/60 text-left text-slate-500");
+  ["call", "tokens in / out", "latency", "cost"].forEach((h) => head.append(el("th", "px-2.5 py-1.5 font-medium", h)));
+  table.append(head);
+  for (const c of resp.llm_calls || []) {
+    const r = el("tr", "border-t border-slate-800 text-slate-300");
+    r.append(el("td", "px-2.5 py-1.5", `${c.node}${c.model ? ` · ${c.model.replace(/-\d{4}-\d{2}-\d{2}$/, "")}` : ""}`),
+      el("td", "px-2.5 py-1.5 font-mono", c.error ? c.error : `${c.input_tokens} / ${c.output_tokens}`),
+      el("td", "px-2.5 py-1.5 font-mono", ms(c.latency_ms)), el("td", "px-2.5 py-1.5 font-mono", usd(c.cost_usd)));
+    table.append(r);
+  }
+  const tot = el("tr", "border-t border-slate-700 font-semibold text-white");
+  tot.append(el("td", "px-2.5 py-1.5", "total"), el("td", ""), el("td", ""), el("td", "px-2.5 py-1.5 font-mono", usd(resp.cost_usd)));
+  table.append(tot);
+  t.append(table);
+  return t;
+}
+
+function renderInspector(resp) {
+  const body = $("#insp-body");
+  const link = $("#trace-link");
+  body.replaceChildren();
+  link.classList.add("hidden");
+  if (!resp) {
+    $("#insp-sub").textContent = "select an answer";
+    body.append(el("p", "text-sm text-slate-500", "Each answer's graph path, query rewrite, sources, latency and cost show here. Click an answer to inspect it."));
+    return;
+  }
+  if (resp.restored) {
+    $("#insp-sub").textContent = "restored turn";
+    body.append(section("Query", rewriteBlock({ ...resp, llm_calls: [] })),
+      el("p", "text-sm text-slate-500", "This turn was answered in another browser or before a reload cleared it; the server keeps the conversation (so follow-ups still work) but not the sources and timings."));
+    return;
+  }
+  $("#insp-sub").textContent = `request ${resp.request_id} · ${resp.backend}`;
+  if (resp.trace_url) { link.href = resp.trace_url; link.classList.remove("hidden"); }
+  body.append(
+    section("LangGraph path", ...graphPath(resp)),
+    section("Query", rewriteBlock(resp)),
+    section(`Sources · top ${resp.sources.length} after MiniLM rerank`, sourcesBlock(resp)),
+    section("Latency", ...latencyBlock(resp)),
+    section("LLM calls & cost", costBlock(resp)),
+  );
+  const tr = el("div", "text-[11px] text-slate-500");
+  tr.textContent = resp.trace_url ? `Langfuse trace ${resp.trace_id}` : state.tracing ? "No trace link for this answer."
+    : "Tracing is off. Start the server with RAG_LAB_SET=trace=true and a local Langfuse to get trace links.";
+  body.append(tr);
+}
+
+// ------------------------------------------------------------------ wiring
+$("#composer").addEventListener("submit", (e) => { e.preventDefault(); const v = $("#input").value; $("#input").value = ""; autosize(); send(v); });
+$("#input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#composer").requestSubmit(); }
+});
+function autosize() { const t = $("#input"); t.style.height = "auto"; t.style.height = `${Math.min(t.scrollHeight, 160)}px`; }
+$("#input").addEventListener("input", autosize);
+$("#new-chat").onclick = newChat;
+$("#new-chat-sm").onclick = newChat;
+let inspectorOpen = window.innerWidth >= 1024;
+function applyInspector() {
+  const i = $("#inspector");
+  const overlay = window.innerWidth < 1024;
+  i.style.display = inspectorOpen ? "block" : "none";
+  i.classList.toggle("fixed", overlay);
+  i.classList.toggle("inset-y-0", overlay);
+  i.classList.toggle("right-0", overlay);
+  i.classList.toggle("z-20", overlay);
+  $("#toggle-inspector").classList.toggle("bg-sky-500/20", inspectorOpen);
+}
+$("#toggle-inspector").onclick = () => { inspectorOpen = !inspectorOpen; applyInspector(); };
+window.addEventListener("resize", applyInspector);
+applyInspector();
+for (const q of EXAMPLES) {
+  const b = el("button", "rounded-xl bg-slate-900 px-3 py-2.5 text-left text-[13px] text-slate-300 ring-1 ring-slate-800 transition hover:text-white hover:ring-slate-600", q);
+  b.onclick = () => send(q);
+  $("#examples").append(b);
+}
+
+health();
+const recent = threads().sort((a, b) => b.updated - a.updated)[0];
+if (recent) openThread(recent.id); else newChat();
+</script>
+</body>
+</html>

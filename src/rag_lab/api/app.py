@@ -1,4 +1,4 @@
-"""FastAPI layer: POST /ask, POST /search, GET /threads/{thread_id}, GET /health.
+"""FastAPI layer: GET / (web UI), POST /ask, POST /search, GET /threads/{thread_id}, GET /health.
 
   uv run uvicorn rag_lab.api.app:app --host 127.0.0.1 --port 8000
 
@@ -19,12 +19,13 @@ import asyncio
 import hmac
 import json
 import logging
+import pathlib
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Header, Path, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from rag_lab.api.schemas import (THREAD_ID, AskRequest, AskResponse, HealthResponse, SearchRequest, SearchResponse,
                                  ThreadResponse)
@@ -32,6 +33,7 @@ from rag_lab.api.service import BackendUnavailable, LLMNotConfigured, RAGService
 from rag_lab.api.settings import Settings
 
 log = logging.getLogger("rag_lab.api")
+UI_FILE = pathlib.Path(__file__).parent / "static" / "index.html"
 
 
 class ApiError(Exception):
@@ -135,6 +137,11 @@ def create_app(settings: Settings | None = None, service: RAGService | None = No
                                    "pipeline_ms": out["latency"]["total_ms"], "queued_ms": out["latency"]["queued_ms"],
                                    "cost_usd": out.get("cost_usd", 0.0)}
         return {"request_id": request.state.request_id, **out}
+
+    @app.get("/", include_in_schema=False)
+    async def ui():
+        """The chat UI: one static page that calls /ask and /threads (it holds no data or keys itself)."""
+        return FileResponse(UI_FILE, media_type="text/html", headers={"Cache-Control": "no-cache"})
 
     @app.post("/search", response_model=SearchResponse, dependencies=[Depends(check_key)])
     async def search(body: SearchRequest, request: Request):

@@ -125,6 +125,23 @@ uv run python -m rag_lab.ingestion.qdrant_indexer  # load it into Qdrant (~30 s)
 uv run uvicorn rag_lab.api.app:app --host 127.0.0.1 --port 8000
 ```
 
+Then open **http://localhost:8000/** for the web UI:
+
+![rag-lab web UI: a two-turn chat with the Pipeline Inspector](docs/web-ui.jpg)
+
+- **Chat:** multi-turn, one `thread_id` per conversation. "New chat" starts a new thread; the
+  conversation list stays in the browser, and the server's SQLite memory restores a thread's turns.
+- **Pipeline Inspector** for each answer:
+  - the LangGraph path, and whether `contextualize` ran;
+  - the question as asked vs as searched;
+  - the five sources with reranker scores, metadata and chunk text; cited ones are highlighted,
+    and clicking `[S2]` in the answer jumps to that source;
+  - per-stage latency, tokens and cost per LLM call;
+  - a link to the Langfuse trace, when started with `RAG_LAB_SET=trace=true` and a local Langfuse.
+- **No build step:** one static file (`src/rag_lab/api/static/index.html`) with Tailwind's Play
+  CDN. The browser loads Tailwind from jsDelivr, so the UI needs internet for styling.
+- Answers, sources and questions are inserted as text, never as HTML.
+
 ```bash
 curl -s localhost:8000/health
 curl -s localhost:8000/search -H 'content-type: application/json' \
@@ -134,7 +151,8 @@ curl -s localhost:8000/ask -H 'content-type: application/json' \
 ```
 
 `/ask` returns the answer, the citations it used (labels and the chunks they resolve to), the five
-sources (with `cited` flags), per-stage latency, cost and the Langfuse trace id. `/search` is the
+sources (with `cited` flags), per-stage latency, the LLM calls (tokens, cost), the LangGraph
+`graph_path`, and the Langfuse trace id and `trace_url`. `/search` is the
 same without the LLM call (free). OpenAPI docs: `localhost:8000/docs`.
 
 Conversations: pass any `thread_id` you choose (`[A-Za-z0-9_-]`, up to 64 characters). The same id

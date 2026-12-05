@@ -52,6 +52,16 @@ class Timings(BaseModel):
     queued_ms: float = 0.0
 
 
+class LLMCall(BaseModel):
+    node: str  # contextualize | generate
+    model: str | None = None
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cost_usd: float = 0.0
+    latency_ms: float = 0.0
+    error: str | None = None  # a failed rewrite falls back to the message as typed
+
+
 class SearchResponse(BaseModel):
     request_id: str
     question: str
@@ -71,6 +81,9 @@ class AskResponse(SearchResponse):
     model: str
     cost_usd: float
     trace_id: str | None = None
+    trace_url: str | None = None  # the trace in the local Langfuse UI, when tracing is on
+    graph_path: list[str] = []  # LangGraph nodes run: [contextualize,] retrieve, generate
+    llm_calls: list[LLMCall] = []
 
 
 class TurnOut(BaseModel):
@@ -97,6 +110,7 @@ class HealthResponse(BaseModel):
     in_flight: int
     config: dict
     git: str | None = None
+    tracing: bool = False
 
 
 class ErrorResponse(BaseModel):

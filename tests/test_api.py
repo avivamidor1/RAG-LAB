@@ -124,3 +124,40 @@ def test_settings_memory(monkeypatch):
     assert Settings().memory == "sqlite"
     with pytest.raises(ValueError):
         Settings(memory="redis")
+
+
+def test_ui_page_is_served_without_a_key(index):
+    c, _ = client_for(index, Settings(api_key="k-test", memory="memory"))
+    with c:
+        r = c.get("/")
+        assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+        assert "Pipeline Inspector" in r.text and "/ask" in r.text and "innerHTML" not in r.text  # text only, no HTML injection
+        assert "/" not in c.get("/openapi.json").json()["paths"]
+
+
+def test_ask_reports_graph_path_calls_and_trace_url(index):
+    c, _ = client_for(index, llm=ConversationLLM(rewrite="tuttle spring rubber"))
+    with c:
+        first = c.post("/ask", json={"question": "service toss height", "thread_id": "g-1"}).json()
+        second = c.post("/ask", json={"question": "and the rubber?", "thread_id": "g-1"}).json()
+        assert first["graph_path"] == ["retrieve", "generate"]
+        assert second["graph_path"] == ["contextualize", "retrieve", "generate"]
+        assert [x["node"] for x in second["llm_calls"]] == ["contextualize", "generate"]
+        assert second["llm_calls"][1]["input_tokens"] == 500 and second["llm_calls"][1]["cost_usd"] == 0.002
+        assert sum(x["cost_usd"] for x in second["llm_calls"]) == pytest.approx(second["cost_usd"])
+        assert second["trace_url"] is None and c.get("/health").json()["tracing"] is False  # tracing off
+
+
+def test_trace_url_only_for_a_local_langfuse(monkeypatch):
+    from types import SimpleNamespace
+
+    from rag_lab.agent.tracing import AgentTracer
+
+    client = SimpleNamespace(api=SimpleNamespace(projects=SimpleNamespace(get=lambda: SimpleNamespace(data=[SimpleNamespace(id="p1")]))))
+    t = AgentTracer(client=client)
+    monkeypatch.setenv("LANGFUSE_BASE_URL", "http://localhost:3000/")
+    assert t.trace_url("abc") == "http://localhost:3000/project/p1/traces/abc"
+    assert t.trace_url(None) is None
+    monkeypatch.setenv("LANGFUSE_BASE_URL", "https://cloud.langfuse.com")
+    assert t.trace_url("abc") is None
+    assert AgentTracer(enabled=False).trace_url("abc") is None

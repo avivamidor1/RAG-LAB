@@ -2617,3 +2617,20 @@ in the code as `contextualize_prompt="v2"`, off.
 - **What the blind set shows:** the remaining gap to the oracle on M1 is mostly retrieval and
   answer wording, not lost entities. A better test of rewriting would need dialogues where v1
   measurably loses the entity, which this blind set didn't produce.
+
+### Web UI (`GET /`)
+- **What it is:** one static page in `api/static/index.html`, Tailwind v4 Play CDN, plain JS,
+  no build step. It shows a chat with threads and a Pipeline Inspector.
+- **API additions (backward compatible):**
+  - `/ask` adds `graph_path`, `llm_calls` (tokens, cost, latency per call) and `trace_url`. The
+    trace URL is only set for a localhost Langfuse; the project id is looked up once.
+  - `/health` adds `tracing`.
+  - `GET /` needs no key; the page asks for one if `/ask` returns 401.
+- **Checked in the browser pane against the real stack:** Qdrant, gpt-4.1-mini, tracing on,
+  spend ≈ $0.0005.
+  - Turn 1 ran `retrieve → generate`. The follow-up "What about in the 2017A edition?" ran
+    `contextualize` and was searched as "Is Hexer Pips 44 inverted or pips-out in LARC 2017A?".
+  - Sources, latency and cost rendered; the trace link opened the right Langfuse trace (8
+    observations: contextualize, retrieve, generate…).
+  - With the browser's copy cleared, a reload restored both turns from the SQLite checkpoint.
+- **Follow-up spend:** C2 $0.0182 + UI check ≈ $0.0005.
