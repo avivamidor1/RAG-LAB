@@ -2598,3 +2598,22 @@ v2 is written and before any retrieval is run on it. It is never edited after th
 - d01–d18 (v1 vs v2) is reported, not decisive. The v1 re-run there also shows rewrite noise
   against the stored M1 rewrites.
 - With 9 dependent dialogues, a pass is a direction, not significance.
+
+### C2 result (`results/production/C2-contextualize-v2`, spend $0.0182)
+| set | dependent hit@5 v1 → v2 | oracle | wins / losses | topic-switch hits lost |
+|---|---|---|---|---|
+| blind d19–d30 (decides H7) | 67% → 67% (+0) | 67% | 0 / 0 | 0 / 3 |
+| d01–d18 (in-sample) | 79% → 86% (+7) | 100% | 1 / 0 (d06: >20 → 5) | 0 / 4 |
+
+**H7 fails.** v2 doesn't beat v1 on the blind set, so **v1 stays the served default**. v2 stays
+in the code as `contextualize_prompt="v2"`, off.
+- **No room to win on the blind set.** v1 already equals the oracle there on hit@5: every
+  dependent miss (d21, d25, d26) is a miss for the dev question itself too. Those are retrieval
+  misses, not rewrite misses. v1 and v2 rewrites differ only in small wording changes.
+- **In-sample:** v2 fixes d06 by carrying "Tuttle" forward, the case it was written for. It
+  doesn't fix d13 or d14: those rewrites already kept every name, so a prompt rule doesn't help.
+- **Rewrite noise:** re-running v1 at temperature 0 gives the stored M1 rewrite on 15/18;
+  hit@5 is the same on all 18.
+- **What the blind set shows:** the remaining gap to the oracle on M1 is mostly retrieval and
+  answer wording, not lost entities. A better test of rewriting would need dialogues where v1
+  measurably loses the entity, which this blind set didn't produce.

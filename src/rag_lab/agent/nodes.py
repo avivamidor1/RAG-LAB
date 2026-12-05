@@ -77,7 +77,7 @@ class AgentNodes:
     # ------------------------------------------------------------------ nodes
     def contextualize(self, state: AgentState) -> dict:
         q, turns = state["question"], state["turns"][-self.cfg.history_turns:]
-        messages = contextualize_messages(q, turns, self.cfg.history_turns)
+        messages = contextualize_messages(q, turns, self.cfg.history_turns, self.cfg.contextualize_prompt)
         t0 = time.perf_counter()
         try:
             res = self._chat("contextualize", messages, self.cfg.contextualize_model, 0.0, 120)

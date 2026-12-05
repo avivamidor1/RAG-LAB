@@ -9,7 +9,7 @@ from qdrant_client import QdrantClient
 from rag_lab.agent.graph import RAGAgent
 from rag_lab.agent.memory import make_checkpointer, thread_config
 from rag_lab.agent.nodes import parse_citations
-from rag_lab.agent.prompts import ANSWER_PROMPT, CONTEXTUALIZE_SYSTEM, answer_messages
+from rag_lab.agent.prompts import ANSWER_PROMPT, CONTEXTUALIZE_SYSTEM, CONTEXTUALIZE_SYSTEM_V2, answer_messages
 from rag_lab.agent.sources import build_messages
 from rag_lab.agent.sources import parse_citations as parse_citation_ids
 from rag_lab.agent.tracing import AgentTracer, is_local
@@ -32,7 +32,7 @@ class ConversationLLM:
         self.rewrite, self.fail_rewrite, self.calls = rewrite, fail_rewrite, []
 
     def chat(self, messages, model, temperature=0.0, max_tokens=800, seed=None):
-        is_rewrite = messages[0]["content"] == CONTEXTUALIZE_SYSTEM
+        is_rewrite = messages[0]["content"] in (CONTEXTUALIZE_SYSTEM, CONTEXTUALIZE_SYSTEM_V2)
         self.calls.append(("contextualize" if is_rewrite else "generate", messages))
         if is_rewrite:
             if self.fail_rewrite:
@@ -194,3 +194,29 @@ def test_registry_and_config():
     with pytest.raises(ValueError):
         RAGConfig(checkpointer="redis")
     assert Phase6Config().collection_name == RAGConfig().collection_name
+
+
+def test_contextualize_prompt_versions():
+    from rag_lab.agent import prompts
+    from rag_lab.core.config import RAGConfig
+
+    turns = [{"question": "Which Tuttle rubbers are in LARC 2017A?", "answer": "Spring, Summer [S1]"}]
+    v1 = prompts.contextualize_messages("and their pimple type?", turns)
+    assert v1 == prompts.contextualize_messages("and their pimple type?", turns, version="v1")
+    assert v1[0]["content"] == prompts.CONTEXTUALIZE_SYSTEM  # the default is still exactly v1
+    v2 = prompts.contextualize_messages("and their pimple type?", turns, version="v2")
+    assert v2[0]["content"] == prompts.CONTEXTUALIZE_SYSTEM_V2 and v2[1] == v1[1]  # only the system prompt differs
+    assert RAGConfig().contextualize_prompt == "v1"
+    with pytest.raises(KeyError):
+        prompts.contextualize_messages("x", turns, version="v9")
+
+
+def test_agent_uses_configured_contextualize_prompt(index):
+    from rag_lab.agent import prompts
+
+    llm = ConversationLLM(rewrite="tuttle spring rubber")
+    agent = make8(index, qdrant_client(index), llm=llm, contextualize_prompt="v2")
+    _, thread = agent.ask("service toss height", None)
+    agent.ask("and the rubber?", thread)
+    sent = [m for k, m in llm.calls if k == "contextualize"][0]
+    assert sent[0]["content"] == prompts.CONTEXTUALIZE_SYSTEM_V2

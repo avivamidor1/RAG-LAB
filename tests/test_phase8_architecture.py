@@ -12,7 +12,7 @@ from rag_lab.experiments.phases.phase6_qdrant.config import Phase6Config
 
 SRC = Path(__file__).resolve().parents[1] / "src" / "rag_lab"
 PRODUCTION = ("core", "ingestion", "retrieval", "agent", "api", "eval")
-PHASE8_FIELDS = {"contextualize_model", "history_turns", "checkpointer"}
+PHASE8_FIELDS = {"contextualize_model", "contextualize_prompt", "history_turns", "checkpointer"}
 
 
 def imported_modules(path: Path) -> list[str]:

@@ -1,0 +1,23 @@
+{
+  "spend_usd": 0.0182372,
+  "dev-v1 (d01-d18, in-sample for v2)": {
+    "dependent_n": 14,
+    "dependent_hit5_v1": 0.7857142857142857,
+    "dependent_hit5_v2": 0.8571428571428571,
+    "delta_points": 7.14285714285714,
+    "wins": 1,
+    "losses": 0,
+    "topic_switch_hits_lost": 0,
+    "h7_criterion_met": false
+  },
+  "blind (d19-d30, decides H7)": {
+    "dependent_n": 9,
+    "dependent_hit5_v1": 0.6666666666666666,
+    "dependent_hit5_v2": 0.6666666666666666,
+    "delta_points": 0.0,
+    "wins": 0,
+    "losses": 0,
+    "topic_switch_hits_lost": 0,
+    "h7_criterion_met": false
+  }
+}
