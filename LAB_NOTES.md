@@ -2932,3 +2932,75 @@ routing bug. Recorded as a caveat for every replayed comparison.
 **Open for review with the user (before Step 2):** freezing v1.3 as is would very likely fail the
 gate on criterion 1. The descriptions caused one new confident error (n04) and made another
 confident (n16). Any edit now would also be tuned on dev.
+
+### C4b — soft routing (Option A), offline replay on dev v2 (2026-12-06, $0)
+Run `results/production/C4b-soft-route/` (script `phase8_agent/c4b_soft_route.py`). It replays C4's
+saved Jev v2 answers with no API calls. Post-hoc on dev, so it picks a candidate, not evidence.
+
+**Policy tested (as proposed by the user):**
+- A confident edition (P ≥ 0.9) keeps the hard source + edition filter.
+- A confident source with no edition **boosts** that source instead of filtering, by ×1.10,
+  ×1.15 or ×1.25.
+- Dedupe when P(`none`) ≥ 0.9.
+- **`rrf_x*` (the requested variant):** the boost multiplies the RRF score before the top-50 cut,
+  and the reranker then runs unboosted.
+- **`rerank_x*` (an extra, beyond the request):** the boost multiplies sigmoid(cross-encoder
+  logit) after reranking.
+- **`edition_dedupe` (control):** the edition filter and dedupe with no source boost, to separate
+  the effect of the boost from the edition filter.
+
+| variant | hit@5 | MRR | off-source / q | better / worse vs C1 | vs C1+dedupe | hit@5 lost | hit@5 gained |
+|---|---|---|---|---|---|---|---|
+| C1 | 86.36% | 0.6946 | 0.41 | – | 0 / 2 | – | – |
+| C1 + dedupe | 87.50% | 0.6984 | 0.50 | 2 / 0 | – | – | n09 |
+| v1.3 (hard filter) | 85.23% | 0.6905 | 0.26 | 7 / 4 | 5 / 4 | q23, n04, n16 | q13, n09 |
+| **edition + dedupe** | 87.50% | **0.7037** | 0.47 | **5 / 0** (p=0.06) | 3 / 0 | – | n09 |
+| rrf ×1.10 | 87.50% | 0.7037 | 0.46 | 5 / 0 | 3 / 0 | – | n09 |
+| rrf ×1.15 / ×1.25 | 87.50% | 0.7018 | 0.46 | 5 / 1 | 3 / 1 | – | n09 |
+| rerank ×1.10 | 87.50% | 0.7032 | **0.40** | 6 / 2 | 4 / 2 | – | n09 |
+| rerank ×1.15 | 86.36% | 0.7003 | 0.42 | 6 / 2 | 4 / 2 | n16 | n09 |
+| rerank ×1.25 | 85.23% | 0.6943 | 0.43 | 6 / 3 | 4 / 3 | q23, n16 | n09 |
+
+**Watched questions (first evidence rank):**
+
+| id | C1 | C1+dedupe | v1.3 | edition+dedupe | rrf ×1.10 | rerank ×1.10 |
+|---|---|---|---|---|---|---|
+| q23 | 2 | 2 | >20 | 2 | 2 | 4 |
+| n04 | 1 | 1 | >20 | 1 | 1 | 1 |
+| n16 | 2 | 2 | >20 | 2 | 2 | 5 |
+| n14 | 2 | 2 | 3 | 2 | 2 (3 at ×1.15+) | 2 |
+| q13 | >20 | >20 | 2 | >20 | >20 | >20 |
+| n09 | 6 | 4 | 4 | 4 | 4 | 4 |
+
+**Findings:**
+1. **The RRF boost is close to inert.**
+   - It changes the reranker's pool on about 30 of 47 questions, but at ×1.10 it changes no
+     first-evidence rank. Each change swaps 1–3 chunks at the cut, and the reranker ranks those
+     low.
+   - At ×1.15 and above, it costs n14 one rank.
+   - The RRF variants owe all their gain over C1 + dedupe to the **edition hard filter**
+     (n15 3 → 2, n19 5 → 2, n21 13 → 12).
+2. **Soft routing rescues q23, n04 and n16.** Their evidence stays at C1's rank.
+   - The price: q13 goes back to >20. Only the hard rulebook filter found it, because its
+     evidence sits outside C1's top-50 pool.
+   - n09 is kept by dedupe.
+3. **The rerank boost** pulls more of the routed source into the top 5, so off-source drops to
+   0.40. But a misrouted question pays at once:
+   - at ×1.10, q23 2 → 4 and n16 2 → 5, both still in the top 5;
+   - at ×1.15, n16 drops out of the top 5.
+   - It is fragile, and each misroute moves evidence down.
+4. **Against the unchanged H9 gate (dev only):**
+   - **edition + dedupe** (= rrf ×1.10) passes rules 1, 2, 3 and 5, but **fails rule 4**:
+     off-source 0.47 vs 0.41.
+     - The cause is dedupe. Collapsed rulebook copies make room for chunks from outside the
+       gold source.
+     - Rule 4 counts those as harm, even though they replace duplicates.
+   - **rerank ×1.10** passes all five on dev, but only by margins that a single misroute closes.
+5. **Caveat:** the RRF pools come from a fused query with a higher limit. Their top 50 matches
+   C1's pool as a set in 77 of 92 questions; the rest differ at the cut by RRF ties (see C4).
+   This tie noise moved n14 between rank 2 and 3 across two identical runs of rrf ×1.10.
+
+**Decision needed before Step 2 (with the user):**
+- Which policy to freeze.
+- Whether rule 4 stays as written. Any change to it would be made after seeing dev, and must be
+  stated as such.
