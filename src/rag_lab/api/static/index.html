@@ -5,99 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rag-lab · table tennis RAG</title>
 <!-- Tailwind Play CDN (v4 browser build): no build step; the browser fetches it from the CDN. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style type="text/tailwindcss">
+  /* Editorial, warm minimal: cotton paper, sand cards, charcoal ink; terracotta for actions, sage for
+     links and badges. 1px #D6D0C4 borders instead of shadows, 4-6px radii, flat colours, no gradients. */
   @theme {
     --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --color-paper: #F7F5F0;
+    --color-sand: #EBE6DC;
+    --color-sand-2: #E2DCCF;
+    --color-ink: #1E1E1C;
+    --color-ink-2: #55524B;
+    --color-ink-3: #8A857A;
+    --color-line: #D6D0C4;
+    --color-terra: #C45335;
+    --color-terra-dark: #A8452B;
+    --color-sage: #3A5A40;
+    --color-ochre: #B0812F;
+    --color-slateblue: #56687A;
+    --color-plum: #7A5C6E;
+    --color-stone: #A39E93;
   }
-  @utility chip { @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-semibold leading-none align-middle; }
-  @utility cite { @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-semibold leading-none align-middle mx-0.5 cursor-pointer bg-sky-500/15 text-sky-300 ring-1 ring-sky-400/30 hover:bg-sky-500/30; }
-  @utility cite-bad { @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-semibold leading-none align-middle mx-0.5 bg-rose-500/15 text-rose-300 ring-1 ring-rose-400/30; }
-  @utility panel-title { @apply text-[11px] font-semibold uppercase tracking-wider text-slate-400; }
-  .scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(51 65 85) transparent; }
+  @utility chip { @apply inline-flex items-center rounded-[4px] border px-1.5 py-0.5 font-mono text-[10.5px] font-medium leading-none align-middle; }
+  @utility chip-sage { @apply border-sage/35 bg-sage/10 text-sage; }
+  @utility chip-plain { @apply border-line bg-paper text-ink-2; }
+  @utility chip-off { @apply border-line bg-transparent text-ink-3 line-through; }
+  @utility cite { @apply mx-0.5 inline-flex cursor-pointer items-center rounded-[4px] border border-sage/35 bg-sage/10 px-1.5 py-0.5 font-mono text-[10.5px] font-medium leading-none text-sage align-middle hover:bg-sage hover:text-paper; }
+  @utility cite-bad { @apply mx-0.5 inline-flex items-center rounded-[4px] border border-terra/40 bg-terra/10 px-1.5 py-0.5 font-mono text-[10.5px] font-medium leading-none text-terra align-middle; }
+  @utility panel-title { @apply font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-ink-3; }
+  @utility card { @apply rounded-[6px] border border-line bg-sand; }
+  @utility btn { @apply rounded-[5px] border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-sand; }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: #D6D0C4 transparent; }
+  ::selection { background: rgb(196 83 53 / 0.18); }
 </style>
 </head>
-<body class="h-full bg-slate-950 font-sans text-slate-200 antialiased">
+<body class="h-full bg-paper font-sans text-ink antialiased">
 <div id="app" class="flex h-full">
 
   <!-- Threads -->
-  <aside class="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-900/60 md:flex">
-    <div class="flex items-center gap-2 px-4 pb-3 pt-4">
-      <div class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-orange-400 to-rose-500 text-sm font-bold text-white">TT</div>
+  <aside class="hidden w-64 shrink-0 flex-col border-r border-line bg-sand/60 md:flex">
+    <div class="flex items-center gap-2.5 px-4 pb-4 pt-5">
+      <div class="grid h-8 w-8 place-items-center rounded-[5px] bg-terra font-mono text-[12px] font-medium text-paper">TT</div>
       <div>
-        <div class="text-sm font-semibold text-white">rag-lab</div>
-        <div class="text-[11px] text-slate-400">table tennis RAG</div>
+        <div class="text-[15px] font-semibold tracking-tight">rag-lab</div>
+        <div class="font-mono text-[10.5px] text-ink-3">table tennis RAG</div>
       </div>
     </div>
     <div class="px-3">
-      <button id="new-chat" class="flex w-full items-center justify-center gap-2 rounded-lg bg-white/5 px-3 py-2 text-sm font-medium text-white ring-1 ring-white/10 transition hover:bg-white/10">
-        <span class="text-lg leading-none">+</span> New chat
+      <button id="new-chat" class="flex w-full items-center justify-center gap-2 rounded-[5px] bg-terra px-3 py-2 text-sm font-medium text-paper transition-colors hover:bg-terra-dark">
+        <span class="text-base leading-none">+</span> New chat
       </button>
     </div>
-    <div class="panel-title px-4 pb-1 pt-5">Conversations</div>
+    <div class="panel-title px-4 pb-1.5 pt-6">Conversations</div>
     <nav id="thread-list" class="scroll-thin flex-1 space-y-0.5 overflow-y-auto px-2 pb-3"></nav>
-    <div id="health" class="border-t border-slate-800 px-4 py-3 text-[11px] text-slate-400">checking server…</div>
+    <div id="health" class="border-t border-line px-4 py-3 font-mono text-[10.5px] leading-relaxed text-ink-3">checking server…</div>
   </aside>
 
   <!-- Chat -->
   <main class="flex min-w-0 flex-1 flex-col">
-    <header class="flex items-center justify-between border-b border-slate-800 px-5 py-3">
+    <header class="flex items-center justify-between border-b border-line px-6 py-3.5">
       <div class="min-w-0">
-        <div id="chat-title" class="truncate text-sm font-semibold text-white">New chat</div>
-        <div id="chat-sub" class="font-mono text-[11px] text-slate-500"></div>
+        <div id="chat-title" class="truncate text-[15px] font-semibold tracking-tight">New chat</div>
+        <div id="chat-sub" class="font-mono text-[10.5px] text-ink-3"></div>
       </div>
       <div class="flex items-center gap-2">
-        <button id="new-chat-sm" class="rounded-lg bg-white/5 px-3 py-1.5 text-xs text-white ring-1 ring-white/10 hover:bg-white/10 md:hidden">New chat</button>
-        <button id="toggle-inspector" class="rounded-lg bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 ring-1 ring-white/10 hover:bg-white/10">Inspector</button>
+        <button id="new-chat-sm" class="btn md:hidden">New chat</button>
+        <button id="toggle-inspector" class="btn">Inspector</button>
       </div>
     </header>
 
-    <section id="messages" class="scroll-thin flex-1 overflow-y-auto px-4 py-6 sm:px-8">
-      <div id="empty" class="mx-auto mt-16 max-w-xl text-center">
-        <div class="text-2xl font-semibold text-white">Ask about table tennis</div>
-        <p class="mt-2 text-sm text-slate-400">ITTF rules and statutes (2018–2026), authorised rubbers (LARC), players and tournaments, and r/tabletennis. Answers cite their sources; follow-ups keep the context.</p>
-        <div id="examples" class="mt-6 grid gap-2 sm:grid-cols-2"></div>
+    <section id="messages" class="scroll-thin flex-1 overflow-y-auto px-4 py-8 sm:px-8">
+      <div id="empty" class="mx-auto mt-14 max-w-xl text-center">
+        <div class="panel-title">ITTF laws · LARC · Wikipedia · r/tabletennis</div>
+        <div class="mt-3 text-[28px] font-semibold leading-tight tracking-tight">Ask about table tennis</div>
+        <p class="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-ink-2">Rules and statutes (2018–2026), authorised rubbers, players, tournaments and community advice. Every answer cites its sources; follow-ups keep the context.</p>
+        <div id="examples" class="mt-8 grid gap-2 sm:grid-cols-2"></div>
       </div>
-      <div id="thread" class="mx-auto max-w-3xl space-y-6"></div>
+      <div id="thread" class="mx-auto max-w-3xl space-y-7"></div>
     </section>
 
-    <form id="composer" class="border-t border-slate-800 px-4 py-4 sm:px-8">
-      <div class="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl bg-slate-900 p-2 ring-1 ring-slate-700 focus-within:ring-sky-500/60">
+    <form id="composer" class="border-t border-line px-4 py-4 sm:px-8">
+      <div class="mx-auto flex max-w-3xl items-end gap-2 rounded-[6px] border border-line bg-paper p-2 focus-within:border-ink-3">
         <textarea id="input" rows="1" maxlength="1000" placeholder="Ask a question…" title="Enter to send, Shift+Enter for a new line"
-          class="max-h-40 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none"></textarea>
-        <button id="send" type="submit" class="rounded-xl bg-sky-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-40">Send</button>
+          class="max-h-40 flex-1 resize-none bg-transparent px-2 py-2 text-[14px] text-ink placeholder:text-ink-3 focus:outline-none"></textarea>
+        <button id="send" type="submit" class="rounded-[5px] bg-terra px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-terra-dark disabled:cursor-not-allowed disabled:opacity-40">Send</button>
       </div>
-      <div class="mx-auto mt-1.5 max-w-3xl text-[11px] text-slate-500">Answers come only from the indexed sources and may be incomplete. Each answer costs a fraction of a cent (gpt-4.1-mini).</div>
+      <div class="mx-auto mt-2 flex max-w-3xl flex-wrap items-center justify-between gap-2 text-[11px] text-ink-3">
+        <label id="route-toggle" class="flex cursor-pointer select-none items-center gap-2">
+          <input id="route-jev" type="checkbox" class="peer sr-only">
+          <span class="relative inline-block h-4 w-7 rounded-full border border-line bg-sand transition-colors peer-checked:border-sage peer-checked:bg-sage after:absolute after:left-0.5 after:top-0.5 after:h-2.5 after:w-2.5 after:rounded-full after:bg-ink-3 after:transition-all peer-checked:after:translate-x-3 peer-checked:after:bg-paper"></span>
+          <span class="font-mono">Jev routing <span id="route-state" class="text-ink-2">off</span></span>
+        </label>
+        <span>Answers come only from the indexed sources · gpt-4.1-mini, a fraction of a cent each</span>
+      </div>
     </form>
   </main>
 
   <!-- Pipeline Inspector -->
-  <aside id="inspector" class="scroll-thin w-[400px] max-w-full shrink-0 overflow-y-auto border-l border-slate-800 bg-slate-900/95">
-    <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-slate-900/95 px-4 py-3 backdrop-blur">
+  <aside id="inspector" class="scroll-thin w-[400px] max-w-full shrink-0 overflow-y-auto border-l border-line bg-paper">
+    <div class="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-paper px-4 py-3.5">
       <div>
-        <div class="text-sm font-semibold text-white">Pipeline Inspector</div>
-        <div id="insp-sub" class="text-[11px] text-slate-500">select an answer</div>
+        <div class="text-[15px] font-semibold tracking-tight">Pipeline Inspector</div>
+        <div id="insp-sub" class="font-mono text-[10.5px] text-ink-3">select an answer</div>
       </div>
-      <a id="trace-link" target="_blank" rel="noopener noreferrer" class="hidden rounded-lg bg-violet-500/15 px-2.5 py-1 text-[11px] font-medium text-violet-300 ring-1 ring-violet-400/30 hover:bg-violet-500/25">Langfuse trace ↗</a>
+      <a id="trace-link" target="_blank" rel="noopener noreferrer" class="hidden rounded-[4px] border border-sage/35 px-2.5 py-1 font-mono text-[10.5px] font-medium text-sage hover:bg-sage hover:text-paper">Langfuse trace ↗</a>
     </div>
-    <div id="insp-body" class="space-y-6 px-4 py-4">
-      <p class="text-sm text-slate-500">Each answer's graph path, query rewrite, sources, latency and cost show here. Click an answer to inspect it.</p>
+    <div id="insp-body" class="space-y-7 px-4 py-5">
+      <p class="text-sm text-ink-3">Each answer's graph path, query rewrite, sources, latency and cost show here. Click an answer to inspect it.</p>
     </div>
   </aside>
 </div>
 
 <template id="tpl-user">
-  <div class="flex justify-end"><div class="msg max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-sky-600 px-4 py-2.5 text-sm text-white"></div></div>
+  <div class="flex justify-end"><div class="msg max-w-[85%] whitespace-pre-wrap rounded-[6px] bg-ink px-4 py-2.5 text-[14px] leading-relaxed text-paper"></div></div>
 </template>
 <template id="tpl-bot">
   <div class="group flex gap-3">
-    <div class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-orange-400 to-rose-500 text-[11px] font-bold text-white">TT</div>
+    <div class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-[5px] bg-terra font-mono text-[10.5px] font-medium text-paper">TT</div>
     <div class="min-w-0 flex-1">
-      <div class="bubble cursor-pointer rounded-2xl rounded-tl-md bg-slate-900 px-4 py-3 ring-1 ring-slate-800 transition hover:ring-slate-600">
-        <div class="rewrite mb-2 hidden rounded-lg bg-amber-500/10 px-2.5 py-1.5 text-[12px] text-amber-200 ring-1 ring-amber-400/20"></div>
-        <div class="msg whitespace-pre-wrap text-sm leading-relaxed text-slate-100"></div>
-        <div class="meta mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500"></div>
+      <div class="bubble card cursor-pointer px-4 py-3 transition-colors hover:border-ink-3">
+        <div class="rewrite mb-2 hidden rounded-[4px] border border-ochre/35 bg-ochre/10 px-2.5 py-1.5 text-[12.5px] text-ink-2"></div>
+        <div class="msg whitespace-pre-wrap text-[14px] leading-relaxed text-ink"></div>
+        <div class="meta mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10.5px] text-ink-3"></div>
       </div>
     </div>
   </div>
@@ -159,14 +192,15 @@ async function health() {
     const res = await fetch("/health");
     const h = await res.json();
     state.tracing = !!h.tracing;
-    const dot = h.status === "ok" ? "bg-emerald-400" : h.status === "degraded" ? "bg-amber-400" : "bg-rose-400";
+    const dot = h.status === "ok" ? "bg-sage" : h.status === "degraded" ? "bg-ochre" : "bg-terra";
     box.replaceChildren();
     const row = el("div", "flex items-center gap-2");
-    row.append(el("span", `h-2 w-2 rounded-full ${dot}`), el("span", "text-slate-300", `${h.status} · ${h.backend}`));
+    row.append(el("span", `h-2 w-2 rounded-full ${dot}`), el("span", "text-ink-2", `${h.status} · ${h.backend}`));
     box.append(row, el("div", "mt-1", `${h.config?.reranker ?? ""} · ${h.config?.gen_model ?? ""}`),
       el("div", "", `memory: ${h.config?.checkpointer ?? "?"} · tracing: ${h.tracing ? "on" : "off"}`),
-      el("div", "", `routing: ${h.config?.route === "jev" ? `jev ≥ ${h.config.route_threshold}` : "off"}`));
-    if (!h.llm_configured) box.append(el("div", "mt-1 text-amber-300", "no OPENAI_API_KEY: /ask is unavailable"));
+      el("div", "", `routing: ${h.routing?.default ?? "off"}${h.routing?.selectable ? " · jev selectable" : ""} · dedupe: ${h.config?.dedupe ?? "?"}`));
+    if (!h.llm_configured) box.append(el("div", "mt-1 text-terra", "no OPENAI_API_KEY: /ask is unavailable"));
+    setRouteToggle(h.routing || {});
   } catch {
     box.textContent = "server unreachable";
   }
@@ -179,14 +213,14 @@ function renderThreads() {
   const nav = $("#thread-list");
   nav.replaceChildren();
   const list = threads().sort((a, b) => b.updated - a.updated);
-  if (!list.length) nav.append(el("div", "px-2 py-2 text-xs text-slate-500", "No conversations yet"));
+  if (!list.length) nav.append(el("div", "px-2 py-2 text-xs text-ink-3", "No conversations yet"));
   for (const t of list) {
     const active = t.id === state.thread;
-    const row = el("div", `group flex items-center rounded-lg ${active ? "bg-white/10" : "hover:bg-white/5"}`);
-    const b = el("button", `min-w-0 flex-1 truncate px-2.5 py-2 text-left text-[13px] ${active ? "text-white" : "text-slate-300"}`, t.title);
+    const row = el("div", `group flex items-center rounded-[5px] border ${active ? "border-line bg-paper" : "border-transparent hover:bg-sand-2/60"}`);
+    const b = el("button", `min-w-0 flex-1 truncate px-2.5 py-2 text-left text-[13px] ${active ? "font-medium text-ink" : "text-ink-2"}`, t.title);
     b.title = t.title;
     b.onclick = () => openThread(t.id);
-    const del = el("button", "mr-1 hidden rounded px-1.5 text-slate-500 hover:text-rose-300 group-hover:block", "×");
+    const del = el("button", "mr-1 hidden rounded px-1.5 text-ink-3 hover:text-terra group-hover:block", "×");
     del.title = "Remove from this list (the server keeps the thread)";
     del.onclick = (e) => { e.stopPropagation(); forget(t.id); };
     row.append(b, del);
@@ -288,7 +322,8 @@ function addBot(resp) {
   else {
     meta.append(el("span", "", ms(resp.latency.total_ms)), el("span", "", usd(resp.cost_usd)),
       el("span", "", `${resp.citations.length} source${resp.citations.length === 1 ? "" : "s"} cited`));
-    if (resp.invalid_citations?.length) meta.append(el("span", "text-rose-300", `invalid: ${resp.invalid_citations.join(", ")}`));
+    if (resp.route?.applied) meta.append(el("span", "text-sage", `jev: ${Object.values(resp.route.filters).join(" ")}`));
+    if (resp.invalid_citations?.length) meta.append(el("span", "text-terra", `invalid: ${resp.invalid_citations.join(", ")}`));
   }
   n.querySelector(".bubble").onclick = () => select(resp, n);
   $("#thread").append(n);
@@ -299,8 +334,9 @@ function addBot(resp) {
 function addPending() {
   const n = $("#tpl-bot").content.firstElementChild.cloneNode(true);
   const msg = n.querySelector(".msg");
-  msg.className = "msg flex items-center gap-2 text-sm text-slate-400";
-  msg.append(el("span", "inline-block h-2 w-2 animate-pulse rounded-full bg-sky-400"), el("span", "", "contextualize → route → retrieve → rerank → generate…"));
+  msg.className = "msg flex items-center gap-2 font-mono text-[12px] text-ink-3";
+  msg.append(el("span", "inline-block h-2 w-2 animate-pulse rounded-full bg-terra"),
+    el("span", "", `contextualize → ${routeOn() ? "route → " : ""}retrieve → rerank → generate…`));
   $("#thread").append(n);
   scrollDown();
   return n;
@@ -312,11 +348,12 @@ const FRIENDLY = {
   llm_not_configured: "No OpenAI key configured",
   busy: "Server busy",
   timeout: "Timed out",
+  route_unavailable: "Jev routing isn't available on this server",
 };
 function showError(e) {
   const title = FRIENDLY[e.code];
   const warn = e.code === "llm_quota_exhausted" || e.code === "llm_rate_limited";
-  const n = el("div", `rounded-lg px-3 py-2 text-sm ring-1 ${warn ? "bg-amber-500/10 text-amber-100 ring-amber-400/30" : "bg-rose-500/10 text-rose-200 ring-rose-400/20"}`);
+  const n = el("div", `rounded-[6px] border px-3 py-2 text-sm text-ink ${warn ? "border-ochre/40 bg-ochre/10" : "border-terra/40 bg-terra/10"}`);
   if (title) n.append(el("div", "font-semibold", title), el("div", "mt-0.5 text-[13px] opacity-90", e.detail));
   else n.textContent = `Request failed: ${e.message}`;
   $("#thread").append(n);
@@ -333,7 +370,7 @@ async function send(question) {
   addUser(question);
   const pending = addPending();
   try {
-    const resp = await api("/ask", { method: "POST", body: JSON.stringify({ question, thread_id: state.thread, include_text: true }) });
+    const resp = await api("/ask", { method: "POST", body: JSON.stringify({ question, thread_id: state.thread, include_text: true, ...(routeOn() ? { route: "jev" } : {}) }) });
     pending.remove();
     const turns = load(TURNS(state.thread), []);
     turns.push(resp);
@@ -354,8 +391,8 @@ async function send(question) {
 
 // ------------------------------------------------------------------ inspector
 function select(resp, node) {
-  document.querySelectorAll("#thread .bubble").forEach((b) => b.classList.remove("ring-sky-500/60"));
-  node?.querySelector(".bubble")?.classList.add("ring-sky-500/60");
+  document.querySelectorAll("#thread .bubble").forEach((b) => b.classList.remove("!border-terra"));
+  node?.querySelector(".bubble")?.classList.add("!border-terra");
   state.selected = resp;
   renderInspector(resp);
 }
@@ -364,8 +401,8 @@ function flashSource(label) {
   const card = document.getElementById(`src-${label}`);
   if (!card) return;
   card.scrollIntoView({ behavior: "smooth", block: "center" });
-  card.classList.add("ring-sky-400");
-  setTimeout(() => card.classList.remove("ring-sky-400"), 1200);
+  card.classList.add("!border-terra");
+  setTimeout(() => card.classList.remove("!border-terra"), 1200);
 }
 
 function section(title, ...children) {
@@ -375,28 +412,29 @@ function section(title, ...children) {
 }
 
 function graphPath(resp) {
-  const steps = ["contextualize", ...(resp.route ? ["route_filters"] : []), "retrieve", "rerank", "generate"];
+  const steps = ["contextualize", "route_filters", "retrieve", "rerank", "generate"];
   const ran = new Set([...(resp.graph_path || []), "rerank"]);  // rerank runs inside the retrieve node
   const row = el("div", "flex flex-wrap items-center gap-1.5");
   steps.forEach((s, i) => {
     const on = ran.has(s);
     const label = s === "rerank" ? "rerank (in retrieve)" : s;
-    row.append(el("span", `chip ${on ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30" : "bg-slate-800 text-slate-500 line-through"}`, label));
-    if (i < steps.length - 1) row.append(el("span", "text-slate-600", "→"));
+    row.append(el("span", `chip ${on ? "chip-sage" : "chip-off"}`, label));
+    if (i < steps.length - 1) row.append(el("span", "font-mono text-[11px] text-ink-3", "→"));
   });
-  const note = el("div", "text-[12px] text-slate-400",
-    ran.has("contextualize") ? "Follow-up in a thread: rewritten into a standalone question before the search."
-      : "First turn: no history, so the graph skips contextualize.");
+  const note = el("div", "text-[12.5px] leading-relaxed text-ink-2",
+    (ran.has("contextualize") ? "Follow-up in a thread: rewritten into a standalone question before the search. "
+      : "First turn: no history, so the graph skips contextualize. ")
+    + (resp.route ? "Jev routing was on for this turn." : "Jev routing off (the default)."));
   return [row, note];
 }
 
 function rewriteBlock(resp) {
-  const box = el("div", "space-y-1.5 rounded-lg bg-slate-950/60 p-3 text-[12.5px] ring-1 ring-slate-800");
-  const line = (k, v, cls) => { const d = el("div", ""); d.append(el("span", "text-slate-500", `${k}  `), el("span", cls, v)); return d; };
-  box.append(line("asked", resp.question, "text-slate-200"));
-  box.append(line("searched", resp.search_query, resp.rewritten ? "text-amber-200" : "text-slate-200"));
+  const box = el("div", "card space-y-1.5 p-3 text-[13px]");
+  const line = (k, v, cls) => { const d = el("div", ""); d.append(el("span", "font-mono text-[10.5px] uppercase tracking-wider text-ink-3", `${k}  `), el("span", cls, v)); return d; };
+  box.append(line("asked", resp.question, "text-ink"));
+  box.append(line("searched", resp.search_query, resp.rewritten ? "font-medium text-ochre" : "text-ink"));
   const err = (resp.llm_calls || []).find((c) => c.node === "contextualize" && c.error);
-  if (err) box.append(el("div", "text-rose-300", `rewrite failed (${err.error}); searched the message as typed`));
+  if (err) box.append(el("div", "text-terra", `rewrite failed (${err.error}); searched the message as typed`));
   return box;
 }
 
@@ -405,11 +443,11 @@ function probBars(probs, top = 6) {
   const entries = Object.entries(probs || {}).sort((a, b) => b[1] - a[1]).slice(0, top);
   for (const [label, p] of entries) {
     const row = el("div", "flex items-center gap-2 text-[11.5px]");
-    const bar = el("div", "h-1.5 flex-1 overflow-hidden rounded bg-slate-800");
-    const fill = el("div", `h-full rounded ${p >= (state.selected?.route?.threshold ?? 0.9) ? "bg-emerald-400" : "bg-slate-500"}`);
+    const bar = el("div", "h-1.5 flex-1 overflow-hidden rounded-[2px] bg-sand-2");
+    const fill = el("div", `h-full ${p >= (state.selected?.route?.threshold ?? 0.9) ? "bg-sage" : "bg-stone"}`);
     fill.style.width = `${Math.max(1, 100 * p)}%`;
     bar.append(fill);
-    row.append(el("span", "w-28 truncate font-mono text-slate-300", label), bar, el("span", "w-10 text-right font-mono text-slate-400", p.toFixed(2)));
+    row.append(el("span", "w-28 truncate font-mono text-ink-2", label), bar, el("span", "w-10 text-right font-mono text-ink-3", p.toFixed(2)));
     wrap.append(row);
   }
   return wrap;
@@ -417,26 +455,33 @@ function probBars(probs, top = 6) {
 
 function routeBlock(resp) {
   const r = resp.route;
-  const box = el("div", "space-y-2 rounded-lg bg-slate-950/60 p-3 text-[12.5px] ring-1 ring-slate-800");
+  const box = el("div", "card space-y-2 p-3 text-[13px]");
   const head = el("div", "flex flex-wrap items-center gap-1.5");
   if (r.applied) {
-    head.append(el("span", "text-slate-400", "Filtered by:"));
-    for (const [k, v] of Object.entries(r.filters)) head.append(el("span", "chip bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30", `${k} = ${v}`));
+    head.append(el("span", "text-ink-2", "Filtered by"));
+    for (const [k, v] of Object.entries(r.filters)) head.append(el("span", "chip chip-sage", `${k} = ${v}`));
   } else {
-    head.append(el("span", "chip bg-slate-800 text-slate-300", "No filter"), el("span", "text-slate-400", "searched all sources"));
+    head.append(el("span", "chip chip-plain", "no filter"), el("span", "text-ink-2", "searched all sources"));
   }
-  box.append(head, el("div", "text-[11.5px] text-slate-400", r.reason));
-  if (r.dedupe) box.append(el("div", "text-[11.5px] text-teal-300",
-    r.collapsed?.length ? `Dedupe: collapsed ${r.collapsed.length} duplicate rulebook cop${r.collapsed.length === 1 ? "y" : "ies"} across editions`
-      : "Dedupe on (no edition named): no duplicate rulebook copies found"));
+  box.append(head, el("div", "text-[12px] text-ink-2", r.reason));
   if (r.probabilities?.source && Object.keys(r.probabilities.source).length) {
-    box.append(el("div", "pt-1 text-[11px] text-slate-500", "source probabilities"), probBars(r.probabilities.source, 5));
+    box.append(el("div", "panel-title pt-1", `source · ${r.policy === "edition" ? "advisory" : "may filter"}`), probBars(r.probabilities.source, 5));
   }
   if (r.probabilities?.edition && Object.keys(r.probabilities.edition).length) {
-    box.append(el("div", "pt-1 text-[11px] text-slate-500", "edition probabilities (top 4)"), probBars(r.probabilities.edition, 4));
+    box.append(el("div", "panel-title pt-1", "edition · top 4"), probBars(r.probabilities.edition, 4));
   }
-  box.append(el("div", "pt-1 font-mono text-[10.5px] text-slate-600",
-    `${r.model ?? "jev"} · labels ${r.prompt ?? "?"} · threshold ${r.threshold} · ${ms(r.latency_ms)}${r.cached ? " (cached)" : ""} · ${usd(r.cost_usd)}`));
+  box.append(el("div", "pt-1 font-mono text-[10.5px] text-ink-3",
+    `${r.model ?? "jev"} · labels ${r.prompt ?? "?"} · policy ${r.policy ?? "?"} · ≥ ${r.threshold} · ${ms(r.latency_ms)}${r.cached ? " (cached)" : ""} · ${usd(r.cost_usd)}`));
+  return box;
+}
+
+function dedupeBlock(resp) {
+  const d = resp.dedupe;
+  const box = el("div", "card flex flex-wrap items-center gap-1.5 p-3 text-[12.5px] text-ink-2");
+  const why = { jev: d.on ? "Jev: no edition named" : "Jev: an edition is named, copies kept", auto: d.on ? "no edition or year in the query" : "the query names an edition, year or version", off: "disabled" }[d.by];
+  box.append(el("span", `chip ${d.on ? "chip-sage" : "chip-plain"}`, d.on ? "on" : "off"), el("span", "", why));
+  if (d.on) box.append(el("span", "ml-auto font-mono text-[10.5px] text-ink-3",
+    d.collapsed?.length ? `${d.collapsed.length} cross-edition cop${d.collapsed.length === 1 ? "y" : "ies"} collapsed` : "no copies in the pool"));
   return box;
 }
 
@@ -445,26 +490,26 @@ function sourcesBlock(resp) {
   const max = Math.max(...resp.sources.map((s) => s.score));
   const min = Math.min(...resp.sources.map((s) => s.score));
   for (const s of resp.sources) {
-    const card = el("div", `rounded-lg bg-slate-950/60 p-3 ring-1 transition ${s.cited ? "ring-sky-500/40" : "ring-slate-800"}`);
+    const card = el("div", `rounded-[6px] border bg-sand p-3 transition-colors ${s.cited ? "border-sage/50" : "border-line"}`);
     card.id = `src-${s.label}`;
     const top = el("div", "flex items-center gap-2");
-    top.append(el("span", `chip ${s.cited ? "bg-sky-500/20 text-sky-200" : "bg-slate-800 text-slate-400"}`, s.label),
-      el("span", "chip bg-slate-800 text-slate-300", s.source), s.edition ? el("span", "chip bg-slate-800 text-slate-300", s.edition) : "",
-      el("span", "ml-auto font-mono text-[11px] text-slate-400", `score ${s.score.toFixed(3)}`));
-    const bar = el("div", "mt-2 h-1 overflow-hidden rounded bg-slate-800");
-    const fill = el("div", `h-full rounded ${s.cited ? "bg-sky-400" : "bg-slate-500"}`);
+    top.append(el("span", `chip ${s.cited ? "chip-sage" : "chip-plain"}`, s.label),
+      el("span", "chip chip-plain", s.source), s.edition ? el("span", "chip chip-plain", s.edition) : "",
+      el("span", "ml-auto font-mono text-[10.5px] text-ink-3", `score ${s.score.toFixed(3)}`));
+    const bar = el("div", "mt-2 h-1 overflow-hidden rounded-[2px] bg-sand-2");
+    const fill = el("div", `h-full ${s.cited ? "bg-sage" : "bg-stone"}`);
     fill.style.width = `${max === min ? 100 : 15 + (85 * (s.score - min)) / (max - min)}%`;
     bar.append(fill);
-    card.append(top, el("div", "mt-2 text-[13px] font-medium text-slate-100", s.title));
-    if (s.header) card.append(el("div", "mt-0.5 line-clamp-2 text-[12px] text-slate-400", s.header));
+    card.append(top, el("div", "mt-2 text-[13.5px] font-medium leading-snug text-ink", s.title));
+    if (s.header) card.append(el("div", "mt-0.5 line-clamp-2 text-[12px] text-ink-2", s.header));
     card.append(bar);
     if (s.text) {
-      const d = el("details", "mt-2 text-[12px] text-slate-300");
-      d.append(el("summary", "cursor-pointer select-none text-slate-500 hover:text-slate-300", "chunk text"),
-        el("div", "mt-1.5 max-h-60 overflow-y-auto whitespace-pre-wrap rounded bg-slate-900 p-2 font-mono text-[11.5px] leading-relaxed scroll-thin", s.text));
+      const d = el("details", "mt-2 text-[12px] text-ink-2");
+      d.append(el("summary", "cursor-pointer select-none font-mono text-[10.5px] text-sage hover:underline", "chunk text"),
+        el("div", "scroll-thin mt-1.5 max-h-60 overflow-y-auto whitespace-pre-wrap rounded-[4px] border border-line bg-paper p-2 font-mono text-[11px] leading-relaxed text-ink-2", s.text));
       card.append(d);
     }
-    card.append(el("div", "mt-1.5 truncate font-mono text-[10.5px] text-slate-600", `rank ${s.rank} · ${s.chunk_id}`));
+    card.append(el("div", "mt-1.5 truncate font-mono text-[10px] text-ink-3", `rank ${s.rank} · ${s.chunk_id}`));
     wrap.append(card);
   }
   return wrap;
@@ -472,11 +517,11 @@ function sourcesBlock(resp) {
 
 function latencyBlock(resp) {
   const l = resp.latency;
-  const parts = [["contextualize", l.contextualize_ms, "bg-amber-400"], ...(resp.route ? [["route filters", l.route_ms, "bg-teal-300"]] : []),
-    ["search", l.search_ms, "bg-emerald-400"],
-    ["rerank", l.rerank_ms, "bg-violet-400"], ["generate", l.generate_ms, "bg-sky-400"], ["graph overhead", l.graph_overhead_ms, "bg-slate-500"]];
+  const parts = [["contextualize", l.contextualize_ms, "bg-ochre"], ...(resp.route ? [["route filters", l.route_ms, "bg-plum"]] : []),
+    ["search", l.search_ms, "bg-sage"],
+    ["rerank", l.rerank_ms, "bg-slateblue"], ["generate", l.generate_ms, "bg-terra"], ["graph overhead", l.graph_overhead_ms, "bg-stone"]];
   const total = Math.max(l.total_ms, 1);
-  const bar = el("div", "flex h-2.5 overflow-hidden rounded-full bg-slate-800");
+  const bar = el("div", "flex h-2 overflow-hidden rounded-[2px] bg-sand-2");
   const rows = el("div", "space-y-1 text-[12px]");
   for (const [name, v, color] of parts) {
     const seg = el("div", color);
@@ -484,37 +529,37 @@ function latencyBlock(resp) {
     seg.title = `${name}: ${ms(v)}`;
     bar.append(seg);
     const r = el("div", "flex items-center gap-2");
-    r.append(el("span", `h-2 w-2 rounded-sm ${color}`), el("span", "text-slate-400", name), el("span", "ml-auto font-mono text-slate-200", ms(v)));
+    r.append(el("span", `h-2 w-2 rounded-[2px] ${color}`), el("span", "text-ink-2", name), el("span", "ml-auto font-mono text-[11.5px] text-ink", ms(v)));
     rows.append(r);
   }
-  const tot = el("div", "flex border-t border-slate-800 pt-1 text-[12px]");
-  tot.append(el("span", "text-slate-300", "total in pipeline"), el("span", "ml-auto font-mono text-white", ms(l.total_ms)));
+  const tot = el("div", "flex border-t border-line pt-1.5 text-[12px]");
+  tot.append(el("span", "font-medium text-ink", "total in pipeline"), el("span", "ml-auto font-mono text-[11.5px] font-medium text-ink", ms(l.total_ms)));
   rows.append(tot);
-  if (l.queued_ms > 1) rows.append(el("div", "text-[11px] text-slate-500", `+ ${ms(l.queued_ms)} queued`));
+  if (l.queued_ms > 1) rows.append(el("div", "font-mono text-[10.5px] text-ink-3", `+ ${ms(l.queued_ms)} queued`));
   return [bar, rows];
 }
 
 function costBlock(resp) {
-  const t = el("div", "overflow-hidden rounded-lg ring-1 ring-slate-800");
+  const t = el("div", "overflow-hidden rounded-[6px] border border-line");
   const table = el("table", "w-full text-[12px]");
-  const head = el("tr", "bg-slate-950/60 text-left text-slate-500");
-  ["call", "tokens in / out", "latency", "cost"].forEach((h) => head.append(el("th", "px-2.5 py-1.5 font-medium", h)));
+  const head = el("tr", "bg-sand text-left");
+  ["call", "tokens in / out", "latency", "cost"].forEach((h) => head.append(el("th", "px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-ink-3", h)));
   table.append(head);
   for (const c of resp.llm_calls || []) {
-    const r = el("tr", "border-t border-slate-800 text-slate-300");
+    const r = el("tr", "border-t border-line text-ink-2");
     r.append(el("td", "px-2.5 py-1.5", `${c.node}${c.model ? ` · ${c.model.replace(/-\d{4}-\d{2}-\d{2}$/, "")}` : ""}`),
       el("td", "px-2.5 py-1.5 font-mono", c.error ? c.error : `${c.input_tokens} / ${c.output_tokens}`),
       el("td", "px-2.5 py-1.5 font-mono", ms(c.latency_ms)), el("td", "px-2.5 py-1.5 font-mono", usd(c.cost_usd)));
     table.append(r);
   }
   if (resp.route && resp.route.error !== "not_configured") {
-    const r = el("tr", "border-t border-slate-800 text-slate-300");
+    const r = el("tr", "border-t border-line text-ink-2");
     r.append(el("td", "px-2.5 py-1.5", `route_filters · ${resp.route.model ?? "jev"}`),
       el("td", "px-2.5 py-1.5 font-mono", resp.route.error ? resp.route.error : resp.route.cached ? "cached" : "—"),
       el("td", "px-2.5 py-1.5 font-mono", ms(resp.route.latency_ms)), el("td", "px-2.5 py-1.5 font-mono", usd(resp.route.cost_usd)));
     table.append(r);
   }
-  const tot = el("tr", "border-t border-slate-700 font-semibold text-white");
+  const tot = el("tr", "border-t border-line bg-sand font-medium text-ink");
   tot.append(el("td", "px-2.5 py-1.5", "total"), el("td", ""), el("td", ""), el("td", "px-2.5 py-1.5 font-mono", usd(resp.cost_usd)));
   table.append(tot);
   t.append(table);
@@ -528,13 +573,13 @@ function renderInspector(resp) {
   link.classList.add("hidden");
   if (!resp) {
     $("#insp-sub").textContent = "select an answer";
-    body.append(el("p", "text-sm text-slate-500", "Each answer's graph path, query rewrite, sources, latency and cost show here. Click an answer to inspect it."));
+    body.append(el("p", "text-sm text-ink-3", "Each answer's graph path, query rewrite, sources, latency and cost show here. Click an answer to inspect it."));
     return;
   }
   if (resp.restored) {
     $("#insp-sub").textContent = "restored turn";
     body.append(section("Query", rewriteBlock({ ...resp, llm_calls: [] })),
-      el("p", "text-sm text-slate-500", "This turn was answered in another browser or before a reload cleared it; the server keeps the conversation (so follow-ups still work) but not the sources and timings."));
+      el("p", "text-sm text-ink-3", "This turn was answered in another browser or before a reload cleared it; the server keeps the conversation (so follow-ups still work) but not the sources and timings."));
     return;
   }
   $("#insp-sub").textContent = `request ${resp.request_id} · ${resp.backend}`;
@@ -542,16 +587,34 @@ function renderInspector(resp) {
   body.append(
     section("LangGraph path", ...graphPath(resp)),
     section("Query", rewriteBlock(resp)),
-    ...(resp.route ? [section("Route filters (Jev)", routeBlock(resp))] : []),
+    ...(resp.route ? [section("Route filters · Jev", routeBlock(resp))] : []),
+    ...(resp.dedupe ? [section("Dedupe", dedupeBlock(resp))] : []),
     section(`Sources · top ${resp.sources.length} after MiniLM rerank`, sourcesBlock(resp)),
     section("Latency", ...latencyBlock(resp)),
     section("LLM calls & cost", costBlock(resp)),
   );
-  const tr = el("div", "text-[11px] text-slate-500");
+  const tr = el("div", "font-mono text-[10.5px] text-ink-3");
   tr.textContent = resp.trace_url ? `Langfuse trace ${resp.trace_id}` : state.tracing ? "No trace link for this answer."
     : "Tracing is off. Start the server with RAG_LAB_SET=trace=true and a local Langfuse to get trace links.";
   body.append(tr);
 }
+
+// ------------------------------------------------------------------ routing toggle (H9: off by default)
+const ROUTE_STORE = "rag-lab:route";
+const routeOn = () => $("#route-jev").checked && !$("#route-jev").disabled;
+function setRouteToggle(r) {
+  const box = $("#route-jev");
+  box.disabled = !r.selectable;
+  box.checked = !!r.selectable && (localStorage.getItem(ROUTE_STORE) ?? r.default) === "jev";
+  $("#route-toggle").classList.toggle("opacity-50", !r.selectable);
+  $("#route-toggle").title = r.selectable ? "Off by default (H9): the ~200 ms TypeSafe Jev call adds no measurable gain over dedupe alone"
+    : `Jev routing unavailable: ${r.router ?? "not wired"}`;
+  $("#route-state").textContent = routeOn() ? "on · edition policy" : "off";
+}
+$("#route-jev").addEventListener("change", () => {
+  localStorage.setItem(ROUTE_STORE, $("#route-jev").checked ? "jev" : "off");
+  $("#route-state").textContent = routeOn() ? "on · edition policy" : "off";
+});
 
 // ------------------------------------------------------------------ wiring
 $("#composer").addEventListener("submit", (e) => { e.preventDefault(); const v = $("#input").value; $("#input").value = ""; autosize(); send(v); });
@@ -571,13 +634,13 @@ function applyInspector() {
   i.classList.toggle("inset-y-0", overlay);
   i.classList.toggle("right-0", overlay);
   i.classList.toggle("z-20", overlay);
-  $("#toggle-inspector").classList.toggle("bg-sky-500/20", inspectorOpen);
+  $("#toggle-inspector").classList.toggle("!bg-sand", inspectorOpen);
 }
 $("#toggle-inspector").onclick = () => { inspectorOpen = !inspectorOpen; applyInspector(); };
 window.addEventListener("resize", applyInspector);
 applyInspector();
 for (const q of EXAMPLES) {
-  const b = el("button", "rounded-xl bg-slate-900 px-3 py-2.5 text-left text-[13px] text-slate-300 ring-1 ring-slate-800 transition hover:text-white hover:ring-slate-600", q);
+  const b = el("button", "card px-3.5 py-3 text-left text-[13px] leading-snug text-ink-2 transition-colors hover:border-terra hover:text-ink", q);
   b.onclick = () => send(q);
   $("#examples").append(b);
 }
