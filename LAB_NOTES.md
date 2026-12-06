@@ -2634,3 +2634,43 @@ in the code as `contextualize_prompt="v2"`, off.
     observations: contextualize, retrieve, generate…).
   - With the browser's copy cleared, a reload restored both turns from the SQLite checkpoint.
 - **Follow-up spend:** C2 $0.0182 + UI check ≈ $0.0005.
+
+## v1.2 — Pre-retrieval filters routed by Jev (plan, 2026-12-06, before any code or call)
+
+**Context:** Phase 5 S2 measured source/edition filters on these 92 dev questions. With perfect
+routing and a hard filter: hit@5 86% → 86%, MRR 0.69 → 0.72 (8 better / 2 worse, p = 0.11). With
+an LLM router (79/92 correct): hit@5 78%. Filters weren't adopted. v1.2 tests one new arm only:
+**TypeSafe Jev** (`jev-1.14.0` direct, or `typesafe/jev` on Cloudflare), a hosted decision model that
+returns per-label probabilities. Arms A (rules) and B (local zero-shot) are skipped by decision.
+
+**Router (prompt v1, fixed now):**
+- One Jev call per search query (the rewrite on a follow-up), two `choice` questions:
+  - `source`: `rulebook`, `larc`, `wikipedia`, `reddit`, `mixed` (more than one kind, or unclear).
+  - `edition`: `none` plus one label per indexed edition: `rulebook:2018`, `rulebook:2020` …
+    `rulebook:2026`, `larc:2016B`, `larc:2017A`, `larc:2018B`, `larc:2026-04`. A label maps to
+    (source, payload edition), so the 2026 rulebook (`2026`) and the April 2026 LARC (`2026-04`)
+    can't be confused.
+- **Threshold 0.9, fixed:**
+  - Filter by source only if P(top source) ≥ 0.9 and it isn't `mixed`.
+  - Filter by edition only if the source filter applies, the top edition label belongs to that
+    source, and P(top edition) ≥ 0.9.
+  - Otherwise, or if Jev fails or times out (10 s), search unfiltered.
+- The filter is applied to both Qdrant sub-searches (dense and BM25) before fusion and rerank.
+- No rerank-score fallback: Phase 5 showed top-1 scores can't separate hits from misses.
+
+**Measured on dev v2 (92), retrieval mode, against a same-day C1 run:** hit@5, MRR, ranks
+better/worse (sign test), off-source chunks per question in the top 5 (a chunk whose source
+type isn't one of the question's gold source types), router agreement with the gold source
+type, how often a filter was applied, Jev latency, and cost.
+
+**H8:** Jev routing at 0.9 is adopted as the served default only if **all** of these hold:
+- hit@5 ≥ 86.36%;
+- MRR ≥ 0.6946 + 0.02 = 0.7146;
+- fewer off-source chunks per question in the top 5 than C1.
+
+Otherwise C1 stays the default and `route="jev"` remains an off-by-default toggle.
+- **Expected, from Phase 5:** at most about +0.03 MRR with perfect routing. Clearing +0.02 needs
+  near-perfect precision on the questions where Jev is confident.
+- **Bias:** the threshold and labels are fixed here, before any Jev call; nothing is tuned on dev.
+- **Data:** only dev questions are sent to Jev, never the held-out set.
+- **Expected spend:** about 92 × ~600 input tokens × $0.042/1M ≈ $0.003.
