@@ -2731,3 +2731,39 @@ TypeSafe direct, served model `jev-1.14.0`, 92 uncached calls, Jev latency p50 2
 **Decision:** C1 stays the served system. The `route_filters` node, the Jev client and the
 Inspector view stay in the code, off by default (`RAG_LAB_SET=route=jev`), for experiments.
 Pre-retrieval source routing is closed for this corpus: Phase 5 and v1.2 agree.
+
+### C3b — post-hoc analysis of C3 (2026-12-06, free, no Jev call)
+`c3b_route_variants.py` replays dev v2 from C3's saved Jev answers. A cache miss raises, so no
+API call is possible. It reproduces C3 exactly: 0 rank mismatches for C1 and for the hard
+filter. A first version mis-numbered ranks across lists; it was found and fixed before reading
+any numbers. **All variants were chosen after seeing C3**, so these are leads, not results.
+
+| variant | hit@5 | MRR | off-source / q | better / worse vs C1 | hit@5 lost / gained |
+|---|---|---|---|---|---|
+| C1 | 86.36% | 0.6946 | 0.41 | – | – |
+| hard (C3) | 78.41% | 0.6477 | 0.55 | 6 / 8 | 8 lost / q13 |
+| **edition only** (filter only when an edition is routed) | 86.36% | 0.6999 | 0.37 | 3 / 0 | – / – |
+| structured (only rulebook/LARC routes) | 82.95% | 0.6772 | 0.39 | 5 / 4 | n14, n32, n39, n44 / q13 |
+| union (rerank both pools) | 85.23% | 0.6890 | 0.40 | 0 / 3 | n14 / – |
+| guard (filtered list only if top-1 score ≥ C1's) | 85.23% | 0.6954 | 0.28 | 2 / 1 | n14 / – |
+
+- **Wrong routes, by question type (11):**
+  - Reddit "community fact" questions about players and matches went to Wikipedia (q10, q23,
+    q24, q29, n56, n58). Their answers exist only in Reddit (2026 events, fan stats, couples
+    trivia).
+  - Wikipedia questions about event formats, rules of a specific event, or a variant sport went
+    to the rulebook (n32, n39, n44). The answer is in an event article, not the ITTF laws.
+  - Multi-source questions were never routed `mixed`: n30 went to the rulebook, n62 to Wikipedia.
+  - Jev judges what *kind* of text answers a question, not which source in *this corpus* holds
+    it. All 11 wrong routes were at P ≥ 0.93.
+- **The one right-source regression (n14):** "maximum weight or size for a bat" was filtered to
+  the rulebook with no edition. The pool filled with eight editions' copies of 2.3 THE BALL
+  ("weigh 2.7g"), which the reranker prefers, and the racket law fell from 2 to 6. Filtering a
+  source with 8 near-identical editions amplifies the reranker's confusion; C1 shows the same
+  error, only diluted.
+- **The guard:** the filtered top-1 rerank score drops by a median of −3.15 on wrong routes and
+  0.00 on right ones. The guard rejects 10 of 11 wrong routes, but also 7 of 72 right ones. Among
+  those is q13, whose evidence the filter surfaces at rank 3 with a top-1 score of −1.08: the
+  reranker undervalues it.
+- **Edition-only never hurt here:** 23 routes, 3 better, 0 worse, MRR +0.005. That's not
+  significant, and it's still post-hoc.
