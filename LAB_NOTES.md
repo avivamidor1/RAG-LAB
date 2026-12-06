@@ -2839,3 +2839,47 @@ A new failure here may be fixed, because dev is diagnostic. Any change is logged
 - **Spend:** about 92 + ~50 Jev calls ≈ $0.01; cap $0.05.
 - **Power:** with ~50 questions and small expected effects, this is a non-inferiority decision
   ("never hurts, sometimes helps"), not a significance test.
+
+### H9 amended (2026-12-06, before any v1.3 code or call; supersedes the routing part above)
+Decided with the user: Jev stays an **active four-source router**. v1.3 tests whether
+**corpus-aware label descriptions** fix its source confusions, together with the rulebook dedupe.
+
+**Route prompt v2, `source` question:**
+- `rulebook`: strictly the official ITTF laws of table tennis and equipment regulations (ball,
+  table, racket specs, service rules, scoring, umpiring). It excludes specific tournament
+  formats, qualification rules for a given championship, and casual or variant games (e.g.
+  pingpongo).
+- `larc`: strictly the ITTF List of Authorised Racket Coverings (approval status, brand and model
+  names, approval codes, validity dates).
+- `reddit`: player statistics, specific match details and scores, recent tournament results
+  (especially 2024–2026), fan trivia, equipment recommendations, community discussion.
+- `wikipedia`: player biographies, historical overviews of table tennis, variant sports, and
+  tournament overview pages, including event formats and qualification structures.
+- `mixed`: needs facts from more than one source.
+
+**Route prompt v2, `edition` question:** `none`, `multiple` (names two or more editions), and the
+12 edition labels. The instructions say: an edition only if named explicitly; a year that dates
+an event is `none`.
+
+**Policy v2 (threshold 0.9, fixed):**
+1. If the top edition label is a specific edition with P ≥ 0.9 → filter by that label's source
+   + edition. The edition label wins over the source answer: in C3 these were 24/24 right.
+2. Otherwise, if the top source isn't `mixed` and P ≥ 0.9 → filter by source only.
+   `multiple` never adds an edition filter.
+3. Otherwise → no filter.
+4. **Dedupe** when P(`none`) ≥ 0.9, as registered above: same section header (minus the document
+   title) + word Jaccard ≥ 0.7, applied to the reranked list, keeping the highest-scoring copy.
+
+**Bias, stated plainly:** these descriptions were written from C3's dev failures (pingpongo,
+qualification formats, 2024–2026 results, match details). Step 1 on dev is therefore partly
+in-sample by construction and can't show they generalize. Only the blind set (Step 2) can.
+
+**Step 1 (dev, diagnostic) reports:**
+- Jev source accuracy against the gold source type (multi-source gold = `mixed`), for v1 (C3)
+  and v2.
+- Filter precision.
+- hit@5, MRR, off-source, better/worse and hit@5 lost/gained against same-day C1, for: v1.3,
+  v1.3 without dedupe, and C1 + dedupe.
+- The named questions (q23, q24, n14, n32, n39, n44, n56, n58, n15, n19, n21, q13) one by one.
+
+We review Step 1 together before Step 2. **The H9 gate criteria for Step 2 are unchanged.**
