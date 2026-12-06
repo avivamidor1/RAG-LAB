@@ -1,13 +1,30 @@
-# rag-lab — a table tennis RAG system, built to learn RAG
+# rag-lab: a table tennis RAG system, built as a lab notebook
 
-A hybrid retrieval-augmented generation system over four very different table tennis sources:
-the ITTF rulebooks (8 editions), the equipment list (LARC, 4 editions), ~2,500 Wikipedia articles
-and r/tabletennis threads. It answers with citations and is served over HTTP.
+**What it is.** It answers questions about table tennis with citations. It draws on four very
+different sources:
+- the ITTF rulebooks (8 editions);
+- the authorised-rubber list (LARC, 4 editions);
+- ~2,500 Wikipedia articles;
+- r/tabletennis threads.
 
-It was built one phase at a time with a fixed method: **concept → pre-registered hypotheses →
-build → measure (sign tests; all, blind and per-source subsets) → log**. A blind held-out test
-set is used once per phase, never to choose. Every decision, including the ones that didn't
-work, is in [LAB_NOTES.md](LAB_NOTES.md); the plan is in [ROADMAP.md](ROADMAP.md).
+It is served over HTTP with a web UI and multi-turn memory.
+
+**How it was built.** One phase at a time, with a fixed method:
+- hypotheses written down before the code;
+- build, then measure against the served system with sign tests;
+- adopt only if a pre-registered rule passes.
+
+A blind held-out test set confirms each phase's winner once and never chooses. Every decision,
+including the ones that didn't make it, is in **[LAB_NOTES.md](LAB_NOTES.md)**, which opens with an
+executive summary.
+
+**Where it ended up (v1.3):**
+- dev hit@5 **87.5%** (from 51%) and MRR **0.70** (from 0.38);
+- **82.1%** grounded answers on the held-out test set (measured on the Phase 7 system; v1.3 changes
+  the top 5 on only 2 dev questions);
+- ~0.3 s retrieval, ~3 s per answer, < $0.001 per answer.
+
+![rag-lab web UI: chat with the Pipeline Inspector](docs/web-ui.jpg)
 
 ## Architecture
 
@@ -15,32 +32,38 @@ work, is in [LAB_NOTES.md](LAB_NOTES.md); the plan is in [ROADMAP.md](ROADMAP.md
 flowchart LR
     Q([question + optional thread_id]) --> API[FastAPI<br/>/ask · /search · /threads · /health]
     API --> G{{LangGraph agent<br/>checkpointed per thread}}
-    G -->|follow-up in a thread| C[contextualize<br/>gpt-4.1-mini rewrite]
-    G -->|first turn / stateless| E[bge-small<br/>query embedding]
-    C --> E
-    E --> QD[(Qdrant<br/>dense 384-d + BM25 sparse<br/>server-side RRF k=60)]
-    QD -->|top 50| X[MiniLM cross-encoder<br/>rerank → top 5]
-    X --> LLM[gpt-4.1-mini<br/>answer with S1..S5 citations]
-    LLM --> A([answer + sources + latency + trace id])
-    G -. spans .-> LF[(Langfuse<br/>self-hosted)]
-    G <-. turns .-> CK[(SQLite<br/>checkpoints)]
+    G -->|follow-up| C[contextualize<br/>gpt-4.1-mini rewrite]
+    G -->|first turn| R
+    C --> R[route_filters<br/>TypeSafe Jev · off by default]
+    R --> QD[(Qdrant<br/>bge-small dense + BM25<br/>server-side RRF → top 50)]
+    QD --> X[MiniLM cross-encoder<br/>rerank]
+    X --> D[rulebook dedupe<br/>cross-edition copies]
+    D --> LLM[gpt-4.1-mini<br/>answer citing S1..S5]
+    LLM --> A([answer + sources + latency + trace])
+    G -. spans .-> LF[(Langfuse)]
+    G <-. turns .-> CK[(SQLite)]
 ```
 
-Plain text: question (+ optional `thread_id`) → FastAPI → LangGraph agent [follow-ups in a thread
-only: rewrite into a standalone question from the last 3 turns → query embedding → Qdrant hybrid
-search (dense + BM25 sparse, fused by RRF on the server, top 50) → cross-encoder rerank (top 5) →
-gpt-4.1-mini with numbered citations] → answer. Conversations are checkpointed per thread in SQLite
-(ids only, ~3 KB per turn); every node can be traced to a self-hosted Langfuse.
+This is the path one question takes:
+1. **Contextualize.** A follow-up in a thread is rewritten into a standalone question, from the
+   last 3 turns.
+2. **Route (optional).** Jev can add an edition filter. It's off by default; a request turns it on
+   with `"route": "jev"`.
+3. **Search.** Qdrant runs hybrid dense + BM25 search and returns the top 50.
+4. **Rerank.** The cross-encoder rescores those 50.
+5. **Dedupe.** Copies of the same law from different rulebook editions are collapsed, so the top 5
+   isn't one rule five times. This is skipped when the question names an edition or a year.
+6. **Generate.** gpt-4.1-mini answers with numbered citations.
 
-| layer | choice | why (evidence in LAB_NOTES) |
+| layer | choice | evidence (LAB_NOTES) |
 |---|---|---|
-| chunks | rulebook sections, one chunk per LARC row, Reddit/Wikipedia windows, each with a header (book › chapter › section) | Phase 3: hit@5 59 → 73% on dev v2 |
-| first stage | hybrid: bge-small dense + BM25, RRF (k=60, top 50 each) | Phase 2: ranks better on 38 / worse on 5 dev questions |
-| rerank | ms-marco MiniLM-L-6 cross-encoder over the top 50 | Phase 4: the one change that held on the test set |
-| store | Qdrant (Docker), exact search, server-side RRF, IDF computed live | Phase 6: same top 5 as in-memory search on 91/92, updates without re-indexing |
-| orchestration | LangGraph, Langfuse tracing | Phase 5: 0.7 ms overhead, 0.2 ms with tracing |
-| conversation | LangGraph checkpointer per `thread_id`; follow-ups rewritten (gpt-4.1-mini) before search | Phase 8: follow-up hit@5 43 → 79% on 14 dependent dialogues (oracle 100%); first turns unchanged (92/92) |
-| serving | FastAPI, one pipeline run at a time, queue + request timeouts | Phase 7: CPU-bound, throughput flat at ~3.8 req/s for any concurrency |
+| chunks | rulebook sections, one chunk per LARC row, windows for Reddit/Wikipedia, each with a book › chapter › section header | Phase 3: front-page crowding 57 → 14 slots, hit@5 +9 points |
+| first stage | hybrid bge-small + BM25, RRF k=60 | Phase 2: 38 better / 5 worse (p < 0.001) |
+| rerank | ms-marco MiniLM-L-6 over the top 50 | Phase 4: +13 points hit@5 for ~260 ms; the gain that held on the test set |
+| dedupe | same section + word Jaccard ≥ 0.7 across editions | v1.3: 2 better / 0 worse, no extra latency |
+| store | Qdrant (Docker), exact search, server-side RRF, live IDF | Phase 6: parity with in-memory search, updates without re-indexing |
+| agent | LangGraph + per-thread SQLite checkpoints | Phase 8: follow-up hit@5 43 → 79%; single turn unchanged on 92/92 |
+| serving | FastAPI, one run at a time, queue and request timeouts | Phase 7: CPU-bound, ~3.8 req/s at any concurrency; +1.5 ms API overhead |
 
 ## Results
 
@@ -55,6 +78,7 @@ gpt-4.1-mini with numbered citations] → answer. Conversations are checkpointed
 | 6 | Qdrant in Docker: exact search, server-side RRF, live IDF (C1) | 86% | 0.69 | —<sup>4</sup> | — | 291 ms | —<sup>5</sup> | — | —<sup>5</sup> | — |
 | 7 | Served by FastAPI (`/ask`, `/search`, `/health`) | 86% | 0.69 | —<sup>6</sup> | — | 291 ms | 75% | 0.60 | 82.1% | 98% |
 | 8 | LangGraph agent, per-thread memory; single turn = Phase 7 (G0) | 86% | 0.69 | —<sup>7</sup> | — | 289 ms | —<sup>8</sup> | — | —<sup>8</sup> | — |
+| 9 | v1.3: + cross-edition rulebook dedupe (Jev routing measured, selectable, off) | 88% | 0.70 | —<sup>9</sup> | — | 297 ms | —<sup>10</sup> | — | —<sup>10</sup> | — |
 
 Dev v2: 92 questions (88 with retrievable evidence; 60 written blind). Test: 42 held-out questions (40 with evidence), used once per phase, never for choices. hit@5 / MRR@10 use the union-coverage ruler. Grounded = answer points (correct 1, partial 0.5) only for answers the judge (gpt-4.1) found fully faithful; ʰ = two approved hand-grade corrections applied. p50 = retrieval latency per question, warm, on one laptop (Phase 1–3 re-measured 2026-12-04 with identical results). Generated by `python -m rag_lab.eval.benchmark_table` from `results/`.
 
@@ -65,113 +89,76 @@ Dev v2: 92 questions (88 with retrievable evidence; 60 written blind). Test: 42 
 <sup>5</sup> measured as Phase 7, the served system  
 <sup>6</sup> the API's /search returns this run's top 5 on 92/92 (A0)  
 <sup>7</sup> single turn sends Phase 7's prompt byte for byte on 92/92 (G0), answers not re-run  
-<sup>8</sup> no test use: the single-turn system is unchanged
+<sup>8</sup> no test use: the single-turn system is unchanged  
+<sup>9</sup> top 5 changes on 2 dev questions (n01, n09; C6), answers not re-run  
+<sup>10</sup> gated on the one-shot blind_v3 set instead (H9, C5); the held-out set wasn't used
 <!-- benchmark-table:end -->
 
-## Key findings
-
-1. **The ruler was wrong before the system was.** Multi-row LARC answers ("the four season
-   rubbers") can't fit in one row-sized chunk, so the metric called correct retrievals misses.
-   Counting evidence by *union coverage* of the chunks retrieved so far turned "LARC is the
-   bottleneck (31%)" into "row chunking works (blind LARC 15 → 62%)" and made Phase 3 significant
-   on dev (p = 0.01). *LAB_NOTES: Phase 4 plan, Step 0.*
-2. **Dev gains don't transfer by default.** An audit before Phase 4 found that every variant had
-   been chosen *and* scored on the same 30 questions, and that one "correct" answer came from model
-   memory. On a blind 42-question test set written by an agent that never saw the dev set, dev
-   hit@5 57 → 79% became 68 → 68%. Since then: a 92-question dev set (62 written blind), a grounded
-   score, a closed-book baseline, and the test set used once per phase. *LAB_NOTES: Audit;
-   Held-out test set.*
-3. **Reranking is the change that held.** A MiniLM cross-encoder over the hybrid top 50: dev hit@5
-   73 → 86% (ranks 27 better / 11 worse, p = 0.01), test grounded answers 74 → 82%. Bigger
-   rerankers (bge-m3: 16/15 at 5.8 s per query) and a 100-candidate pool didn't help.
-   *LAB_NOTES: Phase 4.*
-4. **HyDE was rejected because it invents.** A hypothetical answer helped some rulebook lookups
-   but, on trap questions (false premises, unanswerables), the dense search went looking for the
-   invented facts ("37 degrees", "a 1,000 CHF fee"). Multi-query and decomposition hurt Reddit and
-   LARC. *LAB_NOTES: Phase 4, H7.*
-5. **Routing and hard filters cost more than they gain.** An LLM router labelled 79/92 dev
-   questions right; hard-filtering on its guess moved 9 questions up and 11 down (Reddit −6 from
-   misroutes). Even perfect routing gained only 8/2 (p = 0.11) on top of the reranker. An evidence
-   grader with one corrective retry lowered grounded answers 87.0 → 84.8% and created a false
-   abstention. All measured, none adopted. *LAB_NOTES: Phase 5.*
-6. **"Identical results" is a stronger claim than "same quality".** Moving to Qdrant reproduced
-   dense search exactly but reordered 8/92 top-20 lists: BM25 near-ties (|Δ| ≤ 1e-5) between the
-   same text in different editions, broken differently. Top 5 and every metric were identical.
-   Two more surprises came from the data: Qdrant's RRF counts ranks from 0 (so `k + 1` to match
-   k = 60), and HNSW recall at default settings was only 0.955 because near-duplicate editions
-   crowd the graph. Exact search takes ~4 ms at 80k chunks, so HNSW is off. *LAB_NOTES: Phase 6.*
-7. **Correct is not the same as grounded.** A closed-book run (no retrieval) answers 42% of dev
-   questions correctly from memory, sometimes with invented citations, so the headline metric
-   only gives points to answers the judge found fully faithful to the retrieved sources.
-
-## Honest limits
-
-- **Small evaluation sets.** 92 dev / 42 test questions: a sign test rarely reaches p < 0.05, so
-  most "no change" results mean "no change we can detect".
-- **LLM judge.** gpt-4.1 with deterministic rules, calibrated against hand grades; two approved
-  hand corrections are applied on dev (marked ʰ).
-- **Generator variance.** Even at temperature 0 with a seed, only 39/92 dev answers (23/42 test)
-  come back word-for-word identical, so ±1–2 questions between runs is noise.
-- **Latency is one laptop.** CPU torch on macOS, Qdrant in the Docker VM.
+**What the journey shows:**
+- **The fundamentals did the work:** hybrid search, structure-aware chunks, a small cross-encoder.
+- **Every gate before the reranker was measured and turned down:**
+  - LLM routers and hard metadata filters (Phase 5);
+  - an evidence grader with retry (Phase 5);
+  - HyDE and multi-query (Phase 4);
+  - TypeSafe Jev routing (v1.2: hit@5 86 → 78%; v1.3: no measurable gain for +200 ms).
+- **Why:** a wrong hard decision removes evidence the reranker would have found.
+- **The dev gains held up:** on the held-out set, the served system scored 82% grounded answers
+  (Phase 7 measurement).
 
 ## Quickstart
 
 ```bash
 uv sync
-cp .env.example .env                                   # add OPENAI_API_KEY (Langfuse keys optional)
-docker compose up -d qdrant                            # Qdrant v1.20.3 on 127.0.0.1:6333
-uv run python -m rag_lab.ingestion.index  # chunk + embed the corpus (~13 min cold)
-uv run python -m rag_lab.ingestion.qdrant_indexer  # load it into Qdrant (~30 s)
-uv run uvicorn rag_lab.api.app:app --host 127.0.0.1 --port 8000
+cp .env.example .env                                  # add OPENAI_API_KEY (Langfuse, TypeSafe keys optional)
+docker compose up -d qdrant                           # Qdrant on 127.0.0.1:6333
+uv run python -m rag_lab.ingestion.index              # chunk + embed the corpus (~13 min cold)
+uv run python -m rag_lab.ingestion.qdrant_indexer     # load it into Qdrant (~30 s)
+uv run uvicorn rag_lab.api.app:app --port 8000        # web UI at http://localhost:8000/
 ```
 
-Then open **http://localhost:8000/** for the web UI:
-
-![rag-lab web UI: a two-turn chat with the Pipeline Inspector](docs/web-ui.jpg)
-
-- **Chat:** multi-turn, one `thread_id` per conversation. "New chat" starts a new thread; the
-  conversation list stays in the browser, and the server's SQLite memory restores a thread's turns.
-- **Pipeline Inspector** for each answer:
-  - the LangGraph path, and whether `contextualize` ran;
-  - the question as asked vs as searched;
-  - the five sources with reranker scores, metadata and chunk text; cited ones are highlighted,
-    and clicking `[S2]` in the answer jumps to that source;
-  - per-stage latency, tokens and cost per LLM call;
-  - a link to the Langfuse trace, when started with `RAG_LAB_SET=trace=true` and a local Langfuse.
-- **Experimental routing (v1.2, off by default):** `RAG_LAB_SET=route=jev` adds a `route_filters`
-  step. TypeSafe Jev predicts a `source`/`edition` filter for the search, which is applied only at
-  ≥ 0.9 probability. The Inspector shows the filter and the label probabilities. Needs
-  `TYPESAFE_API_KEY`, or `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (see `.env.example`).
-  It becomes the default only if H8 holds (LAB_NOTES).
-- **No build step:** one static file (`src/rag_lab/api/static/index.html`) with Tailwind's Play
-  CDN. The browser loads Tailwind from jsDelivr, so the UI needs internet for styling.
-- Answers, sources and questions are inserted as text, never as HTML.
-
 ```bash
-curl -s localhost:8000/health
+curl -s localhost:8000/ask -H 'content-type: application/json' \
+     -d '{"question": "How high must the ball be tossed in a service?", "thread_id": "demo-1"}'
 curl -s localhost:8000/search -H 'content-type: application/json' \
-     -d '{"question": "How high must the ball be tossed in a service?", "top_k": 3}'
-curl -s localhost:8000/ask -H 'content-type: application/json' \
-     -d '{"question": "How high must the ball be tossed in a service?"}'
+     -d '{"question": "Is Hexer Pips 44 pips-out in LARC 2018B?", "route": "jev"}'   # free, no LLM call
+uv run pytest                                                                     # 249 tests, no network
 ```
 
-`/ask` returns the answer, the citations it used (labels and the chunks they resolve to), the five
-sources (with `cited` flags), per-stage latency, the LLM calls (tokens, cost), the LangGraph
-`graph_path`, and the Langfuse trace id and `trace_url`. `/search` is the
-same without the LLM call (free). OpenAPI docs: `localhost:8000/docs`.
+**Web UI.** A multi-turn chat with a **Pipeline Inspector** for each answer:
+- the LangGraph path;
+- the query as asked vs as searched;
+- Jev's filters and label probabilities, when routing is on;
+- the dedupe decision;
+- the 5 sources with reranker scores (clicking `[S2]` jumps to that source);
+- per-stage latency, tokens and cost;
+- a Langfuse trace link.
 
-Conversations: pass any `thread_id` you choose (`[A-Za-z0-9_-]`, up to 64 characters). The same id
-continues the conversation and survives a restart; a follow-up is rewritten into a standalone
-question first (`search_query` and `rewritten` in the response; one extra gpt-4.1-mini call,
-~1.1 s, ~$0.0002). Without a `thread_id`, `/ask` is a stateless single turn.
+The UI is one static file with no build step (Tailwind and fonts come from a CDN).
 
-```bash
-curl -s localhost:8000/ask -H 'content-type: application/json' \
-     -d '{"question": "Is Hexer Pips 44 on the April 2026 LARC?", "thread_id": "demo-1"}'
-curl -s localhost:8000/ask -H 'content-type: application/json' \
-     -d '{"question": "What about in LARC 2018B: inverted or pips-out?", "thread_id": "demo-1"}'
-curl -s localhost:8000/threads/demo-1
-```
+<details>
+<summary><b>API reference and settings</b></summary>
+
+- **`/ask`** returns:
+  - the answer;
+  - the citations, resolved to chunks;
+  - the 5 sources;
+  - per-stage latency;
+  - the LLM calls (tokens, cost);
+  - `graph_path`, `route`, `dedupe`;
+  - the Langfuse `trace_url`.
+
+  `/search` returns the same without the LLM call. OpenAPI docs are at `localhost:8000/docs`.
+- **`thread_id`** (`[A-Za-z0-9_-]`, ≤ 64 characters) continues a conversation, and it survives a
+  restart. A follow-up is rewritten first, at ~1.1 s and ~$0.0002.
+- **`route`**: `"off"` (default) or `"jev"`. `"jev"` uses prompt v2 and policy `edition`. It needs
+  `TYPESAFE_API_KEY`, or `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`. Without them the server
+  returns `400 route_unavailable`.
+- **Status codes:**
+  - `422` bad input; `401` API key; `400` route unavailable;
+  - `429` OpenAI rate limit;
+  - `502` LLM failed;
+  - `503` busy, Qdrant down, no LLM key, or OpenAI quota exhausted;
+  - `504` timeout.
 
 | setting (env or .env) | default | meaning |
 |---|---|---|
@@ -179,91 +166,69 @@ curl -s localhost:8000/threads/demo-1
 | `RAG_LAB_QUEUE_TIMEOUT_S` | 10 | wait for a slot before `503` + `Retry-After` |
 | `RAG_LAB_REQUEST_TIMEOUT_S` | 30 | longest run before `504` |
 | `RAG_LAB_API_KEY` | unset | if set, `X-API-Key` is required (except `/health`) |
-| `RAG_LAB_SET` | unset | pipeline overrides, e.g. `search=hnsw,hnsw_ef=256` |
-| `RAG_LAB_WARMUP` | 1 | run one search at startup (first request 4.0 s → 0.3 s) |
-| `RAG_LAB_MEMORY` | sqlite | conversation memory: `sqlite` (`data/checkpoints.sqlite`) or `memory` |
+| `RAG_LAB_SET` | unset | pipeline overrides, e.g. `dedupe=off`, `route=jev`, `trace=true` |
+| `RAG_LAB_WARMUP` | 1 | one search at startup (first request 4.0 s → 0.3 s) |
+| `RAG_LAB_MEMORY` | sqlite | conversation memory: `sqlite` or `memory` |
 
-Status codes: `422` bad input, `401` key, `429` OpenAI rate limit (`llm_rate_limited`, with
-`Retry-After`), `502` LLM failed, `503` busy / Qdrant down / no LLM key / OpenAI quota exhausted
-(`llm_quota_exhausted`), `504` timeout. `/health` is `200` (ok, or degraded on the in-memory fallback) or `503`.
-
-Experiment tracking (self-hosted Langfuse on `localhost:3000`, keys in `.env`; refuses any other
+Evaluation and experiment tracking (self-hosted Langfuse on `localhost:3000`; it refuses any other
 host and the held-out set):
 
 ```bash
-uv run python -m rag_lab.eval.langfuse_datasets upload        # dev v2 -> dataset rag-lab-dev-v2 (idempotent)
-uv run python -m rag_lab.eval.run_eval --phase production --mode retrieval \
-       --set trace=true --langfuse-dataset rag-lab-dev-v2 --run-name my-run
-uv run python -m rag_lab.eval.langfuse_datasets backfill      # past phases as imported experiments
-```
-
-Evaluate and regenerate the table:
-
-```bash
-uv run pytest                                                                  # no network, no models
 uv run python -m rag_lab.eval.run_eval --phase production --mode retrieval     # the served agent, free
 uv run python -m rag_lab.eval.run_eval --phase production --mode full          # ~$0.65 on dev v2
 uv run python -m rag_lab.eval.benchmark_table                                  # README table from results/
+uv run python -m rag_lab.eval.langfuse_datasets upload                         # dev v2 as a Langfuse dataset
 ```
+</details>
 
-## Corpus
+## Honest limits
 
-| Source | What | How we get it |
+- **Small evaluation sets.** 92 dev, 42 test and 52 blind-gate questions. Most "no change" results
+  mean "no change we can detect".
+- **LLM judge.** gpt-4.1 plus deterministic rules, calibrated against hand grades. Two approved
+  hand corrections are marked ʰ.
+- **Generator variance.** Even at temperature 0, only ~40% of answers repeat word for word, so
+  ±1–2 questions between runs is noise.
+- **Latency is measured on one laptop.** CPU torch on macOS, with Qdrant in Docker.
+
+<details>
+<summary><b>Corpus, rebuild and code layout</b></summary>
+
+| source | what | how we get it |
 |---|---|---|
-| `rulebook` | ITTF Handbook / Statutes, editions 2018, 2020–2026 | Official ITTF document server, older years from a mirror |
+| `rulebook` | ITTF Handbook / Statutes, 2018, 2020–2026 | official ITTF document server, older years from a mirror |
 | `larc` | List of Authorised Racket Coverings, 4 editions | PDFs republished by national federations |
-| `wikipedia` | ~2,500 articles in the "Table tennis" category tree (depth 3) | PetScan for titles + MediaWiki API for wikitext |
+| `wikipedia` | ~2,500 articles in the "Table tennis" category tree (depth 3) | PetScan + MediaWiki API |
 | `reddit` | r/tabletennis posts (2011→) and comments (2022→) | Arctic Shift archive API |
 
-## Rebuild the corpus
-
 ```bash
-uv sync
 uv run python -m rag_lab.ingestion.sources.download_pdfs
 uv run python -m rag_lab.ingestion.sources.wikipedia --depth 3
 uv run python -m rag_lab.ingestion.sources.reddit posts
 uv run python -m rag_lab.ingestion.sources.reddit comments --after 2022-01-01
 uv run python -m rag_lab.ingestion.sources.normalize
-uv run python -m rag_lab.ingestion.explore
 uv run python -m rag_lab.eval.check_gold
 ```
 
-All downloaders are resumable: re-run them after an interruption and they continue.
-`data/` is git-ignored; raw files live in `data/raw/`, the unified corpus in
-`data/processed/documents.jsonl`.
-
-## Document format
-
-Every line of `documents.jsonl`:
+The downloaders are resumable. `data/` is git-ignored, and the unified corpus is
+`data/processed/documents.jsonl`. Each line is one citable document:
 
 ```json
-{"doc_id": "rulebook:2025", "source": "rulebook", "title": "...", "url": "...",
- "text": "...", "metadata": {"year": 2025, "page_starts": [0, 1834, ...], "...": "..."}}
+{"doc_id": "rulebook:2025", "source": "rulebook", "title": "...", "url": "...", "text": "...", "metadata": {"year": 2025}}
 ```
 
-One document = one thing a person would cite (a rulebook edition, an article, a
-Reddit thread). Chunking happens later, so we can compare chunking strategies on
-the same input.
-
-## Code layout
+Chunking happens later, so chunking strategies can be compared on the same input.
 
 ```
 src/rag_lab/
-  core/              paths, RAGConfig (the served settings), corpus, embeddings (+ sqlite cache), LLM client, types
-  ingestion/         sources/ (download + normalize the corpus), chunking/ (structure-aware chunkers),
-                     index.py (chunk + embed + BM25), qdrant_indexer.py (load Qdrant)
-  retrieval/         bm25, dense, fusion (RRF), backends (NumPy, Qdrant), rerank (cross-encoder), search (the served path)
-  agent/             LangGraph agent: state (ids only), prompts (ChatPromptTemplates), nodes, graph, memory, tracing
-  api/               FastAPI app, service, settings, schemas (the served API)
-  eval/              the same ruler for every phase: metrics, judge, run_eval, compare, rejudge,
-                     closed_book, benchmark_table, registry (pipelines by name)
-  experiments/phases/  every phase frozen as measured; production code never imports it (a test checks)
-    phase1_baseline/ ... phase7_api/   one complete pipeline per phase (old module paths of moved code are aliases)
-    phase8_agent/    G0 parity, dialogue eval (M1/M2), memory experiment (M3)
-eval/                dev questions (v0, v1, v2), dialogues_v1.jsonl, and the held-out test set (eval/holdout/)
-results/             every run: config, per-question retrieval and answers, summary
-tests/               uv run pytest
-docker-compose.yml   Qdrant
+  core/          RAGConfig (the served settings), corpus, embeddings, LLM client, types
+  ingestion/     sources/ (download + normalize), chunking/, index.py, qdrant_indexer.py
+  retrieval/     bm25, dense, fusion (RRF), backends (NumPy, Qdrant), rerank, dedupe, search
+  agent/         LangGraph agent: state, prompts, nodes, graph, routing (Jev), memory, tracing
+  api/           FastAPI app, service, schemas, static/index.html (web UI)
+  eval/          one ruler for every phase: metrics, judge, run_eval, compare, benchmark_table
+  experiments/   every phase frozen as measured (phase1 … phase8_agent); production never imports it
+eval/            dev sets, dialogues, held-out test set (holdout/), blind gate set (blind_v3/)
+results/         every run: config, per-question results, summary
 ```
-
-To see what a phase changed: `diff -ru src/rag_lab/experiments/phases/phase2_hybrid src/rag_lab/experiments/phases/phase3_chunking`.
+</details>

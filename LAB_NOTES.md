@@ -15,7 +15,8 @@ written before the code, measured against the served system, and adopted only if
 
 **Results:**
 - dev v2: hit@5 **87.5%**, MRR **0.698**.
-- Held-out test set: grounded answers **82.1%**.
+- Held-out test set: grounded answers **82.1%** (test use #3, on the Phase 7 system; v1.3 changes
+  the top 5 on only 2 dev questions and wasn't re-run on the test set).
 - Retrieval p50 ≈ 0.3 s; answer p50 ≈ 3 s; ~$0.0008 per answer.
 
 **How to read the numbers:**

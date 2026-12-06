@@ -73,6 +73,9 @@ ROWS = [
     Row(8, "LangGraph agent, per-thread memory; single turn = Phase 7 (G0)",
         Cell("production/G0", None, "single turn sends Phase 7's prompt byte for byte on 92/92 (G0), answers not re-run"),
         Cell(None, None, "no test use: the single-turn system is unchanged")),
+    Row(9, "v1.3: + cross-edition rulebook dedupe (Jev routing measured, selectable, off)",
+        Cell("production/v13-served", None, "top 5 changes on 2 dev questions (n01, n09; C6), answers not re-run"),
+        Cell(None, None, "gated on the one-shot blind_v3 set instead (H9, C5); the held-out set wasn't used")),
 ]
 
 
