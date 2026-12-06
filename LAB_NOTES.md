@@ -2767,3 +2767,75 @@ any numbers. **All variants were chosen after seeing C3**, so these are leads, n
   reranker undervalues it.
 - **Edition-only never hurt here:** 23 routes, 3 better, 0 worse, MRR +0.005. That's not
   significant, and it's still post-hoc.
+
+## v1.3 — Edition-only routing + cross-edition dedupe (plan, 2026-12-06, before any code or call)
+
+**What the saved data says (free, before designing):**
+- **Edition labels are reliable.** In C3, all 24 questions where Jev's top edition label had
+  P ≥ 0.9 were right. That includes q18, which C3 left unfiltered because its source P was 0.76.
+- **Source labels confuse Reddit and Wikipedia** (C3b): all 11 wrong routes, at P ≥ 0.93.
+- **Rulebook duplication:**
+  - 3,171 of 3,726 rulebook chunks share a section header with another edition.
+  - 274 of those sections changed wording between editions.
+  - 206 sections are split into several chunks within one edition.
+- **Word overlap (Jaccard) separates copies from parts:**
+  - Different parts of one section in the same edition never reach 0.7 (0 of 9,009 pairs).
+  - n14's two copies of "2.3 THE BALL" (2026 vs 2020) overlap at 0.75 despite a wording change.
+
+**v1.3 = route policy v2 + rulebook dedupe** (route prompt v2; Jev `jev-1.14.0`, unchanged):
+- **Jev question `source`, for display and logging only (never filters):**
+  - Labels: `rulebook`, `larc`, `community_or_encyclopedia`, `mixed`.
+  - The `community_or_encyclopedia` description says that player stats, match details and
+    analyses, and recent tournament results are found in Reddit posts as well as Wikipedia articles.
+  - Reddit and Wikipedia are never filtered against each other, and community/encyclopedia
+    questions are left unfiltered. A `source IN [reddit, wikipedia]` filter was considered and
+    rejected: it would only remove rulebook/LARC chunks from those questions, for a small gain
+    and a nonzero risk.
+- **Jev question `edition`:**
+  - Labels: `none`, `multiple` (the question names two or more editions, e.g. a comparison),
+    and the 12 edition labels as in v1.
+  - The instructions say: choose an edition only if the question names it explicitly. A year
+    that dates an event, not a rulebook or LARC edition, is `none`.
+- **Filter rule (threshold 0.9, fixed):**
+  - If the top edition label is a specific edition with P ≥ 0.9 → hard filter: that label's
+    source + edition.
+  - Otherwise (`none`, `multiple`, below threshold, Jev error) → no filter.
+- **Dedupe rule:**
+  - Applied only when P(`none`) ≥ 0.9, i.e. the question confidently names no edition.
+  - On the reranked list (the 50 the reranker scores), two rulebook chunks from different
+    editions are copies if they have the same section header (minus the document title) **and**
+    word-set Jaccard ≥ 0.7.
+  - Only the highest-scoring copy is kept, so no chunk ever moves down. Then the top k is cut.
+  - Never with `multiple` or a named edition, so version comparisons keep both editions' text.
+- `route="off"` stays the served default until H9 decides.
+
+**Step 1 — diagnostic on dev v2 (92), not the gate.** Same-day C1 vs v1.3, plus two ablations:
+routing without dedupe, and C1 + dedupe (using the same Jev answers). Expected per question:
+- q23, q24, n56, n58, n32, n39, n44 return to their C1 ranks (no filter on them now);
+- n14 returns to the top 5 through dedupe (predicted, not certain);
+- the edition gains n15, n19, n21 stay;
+- **q13's gain is expected to be lost**: it came from a rulebook filter with no edition;
+- no other question loses its evidence from the top 5.
+
+A new failure here may be fixed, because dev is diagnostic. Any change is logged before Step 2.
+
+**Step 2 — the H9 gate, on a new blind set (`eval/blind_v3/`).**
+- **Build:** written after v1.3 is frozen, with the same procedure as the held-out set:
+  - `eval/holdout/sample.py`, new seed 20261206, excluding the documents of dev v1, dev v2 and
+    the test set;
+  - written by a separate agent that sees only the sample (and the corpus, to verify facts):
+    never LAB_NOTES, results, code, dev or test;
+  - `check_gold` must pass; the file's sha256 is committed before any run on it.
+- **Use:** run once, retrieval mode, same-day C1 vs v1.3. The held-out test set is not touched.
+- **H9 (all must hold to adopt v1.3 as the served default):**
+  1. **zero regressions:** no question with evidence in C1's top 5 loses it;
+  2. ranks: questions ranked worse ≤ questions ranked better;
+  3. MRR ≥ C1;
+  4. off-source chunks per question in the top 5 ≤ C1;
+  5. at least one strict improvement: MRR > C1 or off-source < C1. Without a gain, adding a
+     third-party call (~200 ms, questions sent to TypeSafe) isn't worth it.
+  - Otherwise C1 stays and v1.3 stays a toggle.
+- **Reported, not gating:** the ablations, Jev latency and cost, and how often each rule fired.
+- **Spend:** about 92 + ~50 Jev calls ≈ $0.01; cap $0.05.
+- **Power:** with ~50 questions and small expected effects, this is a non-inferiority decision
+  ("never hurts, sometimes helps"), not a significance test.
