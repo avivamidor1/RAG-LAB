@@ -72,6 +72,8 @@ class RAGConfig:
     # --- conversation (Phase 8) ---------------------------------------------------------------
     contextualize_model: str = "gpt-4.1-mini"  # rewrites a follow-up into a standalone question
     contextualize_prompt: str = "v1"  # "v1" | "v2" (entity-preserving); adopted only if H7 holds
+    dedupe: str = "auto"  # "off" | "auto": collapse cross-edition rulebook copies unless the query names an edition/year (H9 final)
+    route_selectable: bool = False  # build the Jev router even when route="off", so a request can turn it on (the API does)
     route: str = "off"  # "off" | "jev": pre-retrieval source/edition filters (v1.2, H8)
     route_threshold: float = 0.9  # pre-registered in H8; never tuned on dev
     route_model: str = "jev-1.14.0"  # TypeSafe direct; Cloudflare always serves typesafe/jev

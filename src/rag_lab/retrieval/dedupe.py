@@ -19,7 +19,15 @@ import re
 from rag_lab.core.types import RetrievedChunk
 
 JACCARD = 0.7
+# Without Jev (route="off"), dedupe runs unless the query names an edition, a year or a change between
+# versions: there the reader may want a specific copy, or two copies side by side.
+EDITION_CUE = re.compile(r"\b(20(1[6-9]|2[0-9])[AB]?|edition|editions|version|versions|changed?|changes|differ\w*|"
+                         r"compared?|previous|older|newer|amend\w*|updated?)\b", re.I)
 _WORD = re.compile(r"\W+")
+
+
+def names_edition(query: str) -> bool:
+    return bool(EDITION_CUE.search(query or ""))
 
 
 def section_key(chunk) -> str:

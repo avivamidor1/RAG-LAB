@@ -31,6 +31,7 @@ from rag_lab.api.schemas import (THREAD_ID, AskRequest, AskResponse, HealthRespo
                                  ThreadResponse)
 from rag_lab.api.service import BackendUnavailable, LLMNotConfigured, RAGService, UpstreamLLMError, new_request_id
 from rag_lab.api.settings import Settings
+from rag_lab.agent.graph import RouteUnavailable
 
 log = logging.getLogger("rag_lab.api")
 UI_FILE = pathlib.Path(__file__).parent / "static" / "index.html"
@@ -128,6 +129,8 @@ def create_app(settings: Settings | None = None, service: RAGService | None = No
             out, queued_s = await request.app.state.gate.run(fn, *args)
         except BackendUnavailable as e:
             raise ApiError(503, "backend_unavailable", str(e), {"Retry-After": "5"}) from None
+        except RouteUnavailable as e:
+            raise ApiError(400, "route_unavailable", str(e)) from None
         except LLMNotConfigured as e:
             raise ApiError(503, "llm_not_configured", str(e)) from None
         except UpstreamLLMError as e:
@@ -150,13 +153,13 @@ def create_app(settings: Settings | None = None, service: RAGService | None = No
     @app.post("/search", response_model=SearchResponse, dependencies=[Depends(check_key)])
     async def search(body: SearchRequest, request: Request):
         """Retrieval + rerank only. Free: no LLM call."""
-        return await call(request, service.search, body.question, body.top_k, body.include_text)
+        return await call(request, service.search, body.question, body.top_k, body.include_text, body.route)
 
     @app.post("/ask", response_model=AskResponse, dependencies=[Depends(check_key)])
     async def ask(body: AskRequest, request: Request):
         """Full answer with [S1]-style citations mapped to sources (one gpt-4.1-mini call; a follow-up in a
         thread adds one more, to rewrite it into a standalone question)."""
-        return await call(request, service.ask, body.question, body.top_k, body.include_text, body.thread_id)
+        return await call(request, service.ask, body.question, body.top_k, body.include_text, body.thread_id, body.route)
 
     @app.get("/threads/{thread_id}", response_model=ThreadResponse, dependencies=[Depends(check_key)])
     async def thread(request: Request, thread_id: str = Path(pattern=THREAD_ID)):

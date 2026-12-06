@@ -170,19 +170,19 @@ def test_route_off_leaves_the_graph_unchanged(index):
 def test_filter_reaches_retrieval(index):
     client = qdrant_client(index)
     plain = make8(index, client)
-    routed = make8(index, client, router=FixedRouter({"source": "larc"}))
+    routed = make8(index, client, router=FixedRouter({"source": "larc"}), route="jev")
     assert {"route_filters"} <= set(routed.retrieval.get_graph().nodes) and {"route_filters"} <= set(routed.chat.get_graph().nodes)
     chunks, report = routed.search("service toss height", 3)
     assert chunks and {c.chunk.source for c in chunks} == {"larc"} and report["route"]["applied"]
     assert {c.chunk.source for c in plain.search("service toss height", 3)[0]} != {"larc"}  # unfiltered differs
-    unrouted = make8(index, client, router=FixedRouter({}))  # low confidence: same as no routing
+    unrouted = make8(index, client, router=FixedRouter({}), route="jev")  # low confidence: same as no routing
     assert [c.chunk.chunk_id for c in unrouted.search("service toss height", 3)[0]] == \
         [c.chunk.chunk_id for c in plain.search("service toss height", 3)[0]]
 
 
 def test_follow_up_is_routed_on_the_rewrite(index):
     router = FixedRouter({"source": "larc"})
-    agent = make8(index, qdrant_client(index), llm=ConversationLLM(rewrite="tuttle spring rubber"), router=router)
+    agent = make8(index, qdrant_client(index), llm=ConversationLLM(rewrite="tuttle spring rubber"), router=router, route="jev")
     _, thread = agent.ask("service toss height", None)
     ans, _ = agent.ask("and the rubber?", thread)
     assert router.queries == ["service toss height", "tuttle spring rubber"]
@@ -197,7 +197,7 @@ def test_api_reports_the_route(index):
     from rag_lab.api.settings import Settings
 
     s = Settings(memory="memory")
-    svc = RAGService(s, factory=lambda _: make8(index, qdrant_client(index), router=FixedRouter({"source": "larc"})),
+    svc = RAGService(s, factory=lambda _: make8(index, qdrant_client(index), router=FixedRouter({"source": "larc"}), route="jev"),
                      llm_check=lambda: True)
     with TestClient(create_app(s, svc, warmup=False)) as c:
         a = c.post("/ask", json={"question": "service toss height"}).json()
@@ -354,3 +354,63 @@ def test_router_policy_pairing_and_default():
 def test_config_serves_edition_policy_by_default():
     from rag_lab.core.config import RAGConfig
     assert RAGConfig().route_policy == "edition" and RAGConfig().route == "off"
+
+
+# --- H9 final: route off by default, selectable per request; dedupe on by default ("auto") ---------
+
+def test_names_edition_cues():
+    from rag_lab.retrieval.dedupe import names_edition
+    assert names_edition("What did the 2022 Handbook say about towels?")
+    assert names_edition("Is it on the 2017A list?") and names_edition("How did the ball rule change?")
+    assert not names_edition("How high must the service toss be?")
+
+
+def test_route_is_selectable_per_request(index):
+    client = qdrant_client(index)
+    agent = make8(index, client, router=FixedRouter({"source": "larc"}))  # route="off" default, router wired
+    chunks, report = agent.search("service toss height", 3)
+    assert report["route"] == {} and {c.chunk.source for c in chunks} != {"larc"}
+    chunks, report = agent.search("service toss height", 3, route="jev")
+    assert report["route"]["applied"] and {c.chunk.source for c in chunks} == {"larc"}
+
+
+def test_route_jev_without_router_is_refused(index):
+    import pytest
+    from rag_lab.agent.graph import RouteUnavailable
+    with pytest.raises(RouteUnavailable):
+        make8(index, qdrant_client(index)).search("service toss height", 3, route="jev")
+
+
+def test_dedupe_auto_by_default_and_skipped_when_edition_named(index):
+    agent = make8(index, qdrant_client(index))
+    assert agent.search("service toss height", 3)[1]["dedupe"]["by"] == "auto"
+    assert agent.search("service toss height", 3)[1]["dedupe"]["on"]
+    assert not agent.search("service toss height in the 2022 edition", 3)[1]["dedupe"]["on"]
+    off = make8(index, qdrant_client(index), dedupe="off")
+    assert off.search("service toss height", 3)[1]["dedupe"] == {"on": False, "by": "off", "collapsed": []}
+
+
+def test_api_route_toggle_and_dedupe_field(index):
+    from fastapi.testclient import TestClient
+
+    from rag_lab.api.app import create_app
+    from rag_lab.api.service import RAGService
+    from rag_lab.api.settings import Settings
+
+    s = Settings(memory="memory")
+    svc = RAGService(s, factory=lambda _: make8(index, qdrant_client(index), router=FixedRouter({"source": "larc"})),
+                     llm_check=lambda: True)
+    with TestClient(create_app(s, svc, warmup=False)) as c:
+        off = c.post("/search", json={"question": "service toss height"}).json()
+        assert off["route"] is None and off["dedupe"]["by"] == "auto"
+        on = c.post("/search", json={"question": "service toss height", "route": "jev"}).json()
+        assert on["route"]["filters"] == {"source": "larc"} and on["dedupe"]["by"] == "jev"
+        a = c.post("/ask", json={"question": "service toss height", "route": "jev"}).json()
+        assert a["graph_path"] == ["route_filters", "retrieve", "generate"]
+        assert c.post("/search", json={"question": "service toss height", "route": "maybe"}).status_code == 422
+        h = c.get("/health").json()
+        assert h["routing"]["selectable"] and h["routing"]["default"] == "off"
+    bare = RAGService(s, factory=lambda _: make8(index, qdrant_client(index)), llm_check=lambda: True)
+    with TestClient(create_app(s, bare, warmup=False)) as c:
+        r = c.post("/search", json={"question": "service toss height", "route": "jev"})
+        assert r.status_code == 400 and r.json()["error"] == "route_unavailable"

@@ -3083,3 +3083,43 @@ evidence. Jev spend **$0.00237**, median latency 201 ms. Frozen v1.3 = prompt v2
 
 **Status:** `route="off"` stays the served default until the user decides whether to adopt v1.3,
 given a formal pass with no practical gain. blind_v3 is now spent.
+
+### H9 final decision (2026-12-06, with the user): route off, dedupe on, Jev selectable
+**Served default: C1 + dedupe (`dedupe="auto"`, `route="off"`).** This is a latency-vs-gain call:
+- On blind_v3, v1.3 with Jev matched C1 + dedupe on every metric, except one rank (b37 19 → 20).
+- So the ~200 ms TypeSafe call (median 201 ms, every question sent to a third party) buys nothing
+  that dedupe alone doesn't deliver.
+- A formal gate pass (under an amended rule) is not a reason to keep a network hop on the hot path.
+
+**Dedupe without Jev.** `dedupe="auto"` runs on every query unless it names an edition, a year or a
+version change (`dedupe.names_edition`). Those are the cases where the reader may want one
+specific copy, or two copies side by side. It needs no API call, and the reranker scores the
+whole pool anyway, so it adds no latency.
+
+C6 (`results/production/C6-dedupe-default/`, dev v2, free, real served searches; measured after the
+decision as a check):
+
+| arm | hit@5 | MRR | off-source / q | better / worse | changed |
+|---|---|---|---|---|---|
+| C1 (dedupe off) | 86.36% | 0.6946 | 0.41 | – | – |
+| **served: dedupe auto** | 87.50% | 0.6984 | 0.50 | 2 / 0 | n01 4 → 2, n09 6 → 4 (hit@5 gained) |
+
+It fires on 49 of 92 questions and matches the Jev-gated C1 + dedupe of C4b exactly.
+
+**Jev stays wired and selectable.**
+- `/search` and `/ask` take `"route": "off" | "jev"` per request. `"jev"` uses prompt v2 + policy
+  `edition`.
+- The API builds the router at startup (`route_selectable=True`), and `/health` reports
+  `routing.selectable`.
+- The web UI has a toggle in the composer, and the Pipeline Inspector shows the route block and the
+  dedupe line.
+- A server without the router answers `400 route_unavailable`.
+
+**H9, closed:**
+- Corpus-aware labels improved Jev (77 → 80 / 92).
+- Hard source filtering stayed unsafe on dev (3 confident misroutes).
+- The safe policy (edition filter + dedupe) passed the blind gate only under the amended rule 4,
+  and with ~0 gain.
+- The durable win from v1.3 is the **rulebook dedupe**, now on by default.
+- An open lead for a future phase, needing a new blind set: on blind_v3 the replayed hard source
+  filter did best (MRR 0.6936 vs 0.6522).

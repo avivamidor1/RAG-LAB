@@ -24,6 +24,7 @@ from rag_lab.agent.tracing import AgentTracer
 from rag_lab.core.config import RAGConfig
 from rag_lab.core.types import LLMResult, RetrievedChunk
 from rag_lab.retrieval.backends import SearchFilter
+from rag_lab.retrieval.dedupe import names_edition
 from rag_lab.retrieval.search import Retriever
 
 
@@ -96,6 +97,8 @@ class AgentNodes:
 
     def route_filters(self, state: AgentState) -> dict:
         query = state.get("search_query") or state["question"]
+        if (state.get("route_mode") or self.cfg.route) != "jev":  # selectable router, off for this turn
+            return {"search_query": query}
         with self.tracer.generation("route_filters", model=self.cfg.route_model, input=query) as g:
             route = self.router.route(query)
             g.update(output={k: route.get(k) for k in ("filters", "applied", "reason", "probabilities")},
@@ -113,10 +116,16 @@ class AgentNodes:
     def retrieve(self, state: AgentState) -> dict:
         query = state.get("search_query") or state["question"]
         route = state.get("route") or {}
-        res = self.retriever.search(query, state.get("k") or self.cfg.top_k, self.search_filter(route),
-                                    dedupe=bool(route.get("dedupe")))
+        if route:  # Jev decided (P(none) >= threshold)
+            dedupe, by = bool(route.get("dedupe")), "jev"
+        elif self.cfg.dedupe == "auto":
+            dedupe, by = not names_edition(query), "auto"
+        else:
+            dedupe, by = False, "off"
+        res = self.retriever.search(query, state.get("k") or self.cfg.top_k, self.search_filter(route), dedupe=dedupe)
         hits = [Hit(rank=r.rank, chunk_id=r.chunk.chunk_id, score=r.score).model_dump() for r in res.retrieved]
-        out = {"search_query": query, "hits": hits, "pool_size": len(res.pool), "timings": self._timed(state, **res.timings)}
+        out = {"search_query": query, "hits": hits, "pool_size": len(res.pool), "timings": self._timed(state, **res.timings),
+               "dedupe": {"on": dedupe, "by": by, "collapsed": res.collapsed}}
         if route:
             out["route"] = {**route, "collapsed": res.collapsed}
         return out

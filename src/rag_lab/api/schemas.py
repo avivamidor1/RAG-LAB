@@ -7,10 +7,14 @@ from pydantic import BaseModel, Field
 THREAD_ID = r"^[A-Za-z0-9_-]{1,64}$"  # chosen by the client; no user accounts here
 
 
+RouteMode = Literal["off", "jev"]
+
+
 class SearchRequest(BaseModel):
     question: str = Field(min_length=3, max_length=1000)
     top_k: int = Field(default=5, ge=1, le=20)
     include_text: bool = False
+    route: RouteMode | None = None  # None: the server default (off); "jev": TypeSafe Jev, policy "edition"
 
 
 class AskRequest(BaseModel):
@@ -20,6 +24,7 @@ class AskRequest(BaseModel):
     # Optional. Absent: a stateless single turn. Present: the conversation with that id is continued
     # (or started, if new); follow-ups are rewritten into standalone questions before the search.
     thread_id: str | None = Field(default=None, pattern=THREAD_ID)
+    route: RouteMode | None = None  # as in SearchRequest
 
 
 class Source(BaseModel):
@@ -61,6 +66,13 @@ class Route(BaseModel):
     collapsed: list[str] = []  # chunk ids removed as copies
 
 
+class Dedupe(BaseModel):
+    """Cross-edition rulebook copies collapsed before the top k (H9 final: on by default)."""
+    on: bool
+    by: Literal["jev", "auto", "off"]  # jev: P(no edition) >= 0.9; auto: the query names no edition/year
+    collapsed: list[str] = []
+
+
 class Timings(BaseModel):
     contextualize_ms: float = 0.0  # follow-up rewrite (0 on first turns and stateless calls)
     route_ms: float = 0.0  # route_filters (0 when routing is off)
@@ -89,6 +101,7 @@ class SearchResponse(BaseModel):
     latency: Timings
     backend: str
     route: Route | None = None  # None when routing is off
+    dedupe: Dedupe | None = None
 
 
 class AskResponse(SearchResponse):
@@ -132,6 +145,7 @@ class HealthResponse(BaseModel):
     config: dict
     git: str | None = None
     tracing: bool = False
+    routing: dict = {}  # {"default": "off", "selectable": bool, "router": reason, "policy": "edition"}
 
 
 class ErrorResponse(BaseModel):

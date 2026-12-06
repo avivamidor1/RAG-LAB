@@ -86,7 +86,7 @@ def git_sha() -> str | None:
 
 
 def config_for(settings: Settings) -> RAGConfig:
-    cfg = RAGConfig(checkpointer=settings.memory)
+    cfg = RAGConfig(checkpointer=settings.memory, route_selectable=True)  # the UI can switch Jev on per request
     return apply_overrides(cfg, settings.overrides) if settings.overrides else cfg
 
 
@@ -162,23 +162,25 @@ class RAGService:
         return "qdrant" if isinstance(self.agent.backend, QdrantBackend) else "numpy"
 
     # ------------------------------------------------------------------ requests (run in worker threads)
-    def search(self, question: str, k: int, include_text: bool = False) -> dict:
+    def search(self, question: str, k: int, include_text: bool = False, route: str | None = None) -> dict:
         t0 = time.perf_counter()
         try:
-            retrieved, report = self.agent.search(question, k)
+            retrieved, report = self.agent.search(question, k, route)
         except Exception as e:
             if _is_backend_error(e):
                 raise BackendUnavailable(f"search backend failed: {type(e).__name__}") from e
             raise
         report["wall_s"] = time.perf_counter() - t0
         return {"question": question, "sources": [source_dict(i, r, set(), include_text) for i, r in enumerate(retrieved, 1)],
-                "latency": timings(report), "backend": self.backend_name, "route": route_out(report.get("route"))}
+                "latency": timings(report), "backend": self.backend_name, "route": route_out(report.get("route")),
+                "dedupe": report.get("dedupe") or None}
 
-    def ask(self, question: str, k: int, include_text: bool = False, thread_id: str | None = None) -> dict:
+    def ask(self, question: str, k: int, include_text: bool = False, thread_id: str | None = None,
+            route: str | None = None) -> dict:
         if not self.llm_ok:
             raise LLMNotConfigured("OPENAI_API_KEY is not set; /search works without it")
         try:
-            ans = self.agent.ask(question, thread_id, k)[0] if thread_id else self.agent.answer(question, k)
+            ans = self.agent.ask(question, thread_id, k, route)[0] if thread_id else self.agent.answer(question, k, route)
         except Exception as e:
             if _is_backend_error(e):
                 raise BackendUnavailable(f"search backend failed: {type(e).__name__}") from e
@@ -195,7 +197,7 @@ class RAGService:
                 "latency": timings({**info, "generate_s": ans.llm.latency_s}), "backend": self.backend_name,
                 "model": ans.llm.model, "cost_usd": round(ans.llm.cost_usd + info["extra_cost_usd"], 6),
                 "trace_id": info.get("trace_id"), "trace_url": self.agent.tracer.trace_url(info.get("trace_id")),
-                "route": route_out(info.get("route")),
+                "route": route_out(info.get("route")), "dedupe": info.get("dedupe") or None,
                 "graph_path": graph_path(info["llm_calls"], bool(info.get("route"))), "llm_calls": [llm_call(c) for c in info["llm_calls"]]}
 
     def thread(self, thread_id: str) -> dict:
@@ -225,7 +227,9 @@ class RAGService:
                 "llm_configured": self.llm_ok, "startup_s": self.startup_s, "warmup_s": self.warmup_s,
                 "config": {k: getattr(cfg, k) for k in ("search", "fusion", "bm25", "reranker", "rerank_depth",
                                                         "gen_model", "contextualize_model", "checkpointer",
-                                                        "route", "route_threshold")} if cfg else {},
+                                                        "route", "route_threshold", "route_policy", "dedupe")} if cfg else {},
+                "routing": {"default": cfg.route, "policy": cfg.route_policy, "selectable": self.agent.router is not None,
+                            "router": self.agent.router.reason if self.agent.router else "off"} if cfg else {},
                 "git": self.git, "tracing": bool(self.ready and self.agent.tracer.active)}
 
 
