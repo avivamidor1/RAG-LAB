@@ -1,0 +1,77 @@
+doc_id: reddit:18ufffz
+title: Question about Hard rubbers
+char_start: 0
+
+# Question about Hard rubbers
+My setup - xiom extreme s, battle 2 provincial orange sponge for fh 40 degrees Shore A, which I've been using for months. So I am already familiar with the feeling this rubber gives. 
+
+loki arthur europe for bh. overall  setup feels heavy.
+
+Using basic robot, top spin at 6 or 7 spin.
+
+Tested bloom power, 47 degrees Shore A on my paddle. Didn't like it, throw angle is too low. I get a dead feeling on it, ball already bounces before I can try to manipulate it to lift/impart spin. So lots of net, I need to do more effort to really get the ball across the net.
+
+Borrowed my brother's racket.
+
+loki arthur w81 pro, with loki arthur china for fhn49 degrees Shore A, so like harder than 729 bloom power. loki rxton 3 pink on bh.  
+
+This is my first time to try a rubber with high throw angle on fh. It gave better results than bloom power, but the difference with his loki arthur china to my Battle 2 is that I get less power and/or spin from his setup. 
+
+I like the lighter feeling of the paddle though as I feel I can accelerate the swing more from elbow to follow through.
+
+So I tested my Battle 2 on his paddle and it felt weaker on his paddle.
+
+Then I tested his arthur china on my xiom, got way better results many balls going across net cos of rubber's high throw angle than bloom power but still I can feel  less power compared to my battle 2.
+
+Battle 2 on my xiom extreme s, ball sinks on sponge.
+
+arthur china, bloom power on my extreme s, I never get the feeling the ball sinks. It's like they bounce right away before I can even manipulate the ball.
+
+My Battle 2 on his loki arthur w81 pro, felt less power compared to when it was on my xiom blad.
+
+My question is, 
+
+1. Why do I feel less power on 47 & 49 degrees Shore A rubbers on my xiom? They all gave me the feeling they bounce away before I can manipulate the ball, like they don't sink on sponge like they do on my battle 2 40 degrees Shorea A? Is the ball sinking on sponge of my Battle 2 the one you guys call "engaging the sponge" ?
+2. Why does my battle 2 feel less powerful on my bro's loki arthur w81 pro ?
+3. Later on when I plan to go to 5+2 blades, can you suggest the best among the cheapest price paddles and also good options from mid range priced paddles that give the same feeling with my xiom extreme s 7 ply allwood?
+
+[comment, score 4] 1. Its impossible for those two rubbers to be shore A. Chinese manufacturers usually use their own scale, but both Bloom power and loki china use the esn scale. So the B2 is still way harder, being about 53 degrees. 
+2. I dont know this blade, but it might be because it has a softer outerply, and is way less flexible than your extreme S. Its way easier to get power with chinese rubbers on hard flex blades, than on soft stiff blades, as the hard outerply makes it easier to engage the sponge, and the flex provides the power when you hit hard enough. 
+3. I generally wouldnt do it, as the blade in my opinion matters quite a bit with chinese rubbers. If you really need to though, try an inner carbon blade.
+
+[comment, score 2] 1. You need to take into consideration not only the hardness, but the density of the rubbers as well. It might seem to be the same, but you can have a soft rubber that is dense, as well as a hard rubber that is not dense. I mean for example take a look at 729 FX rubbers. The 42-44 variant is way harder than donic barracuda, despite being the same hardness, which suggests that the barracuda is more open pored, has more air in it's sponge than the fx, which has basically a tire rubber for the sponge.
+
+[comment, score 2] And the bloom power is really 47 shore o. It just needs a bit of breaking in. After that, it feels softer, but still harder than your typical 47 ESN because of it being denser.
+
+[comment, score 2] Yeah, it's very confusing. I haven't tried all those rubbers myself either, just talking based on what I've read online.
+
+[comment, score 1] 1. Oh sorry I got the hardness mixed up.
+
+I'm using Shore A cos I'm used to my Battle 2 Shore A 40, which I've been using for months. The Bloom Power I have is 47 as shown on sticker at the back, so at 59 at ESN / Shore O. Other forums have confirmed 729/Friendship uses Shore A.
+
+Loki Arthur China is Shore A 40 according to this pic - [https://www.tabletennisdaily.com/forum/attachments/360067526\_1317380875542823\_764618815258452575\_n-jpg.25857/](https://www.tabletennisdaily.com/forum/attachments/360067526_1317380875542823_764618815258452575_n-jpg.25857/) 
+
+it can't be ESN as it would be 28 on Shore A. 
+
+I just got confused cos it felt harder than my Battle 2.
+
+So both battle 2 and loki china are Shore A 40 or Shore O 53 
+
+2. [http://www.princett.com/EN/USD/product/LOKI-Arthur-Pro-W81-Table-Tennis-Blade-5-wood-2-SALExternal-structure-422.html](http://www.princett.com/EN/USD/product/LOKI-Arthur-Pro-W81-Table-Tennis-Blade-5-wood-2-SALExternal-structure-422.html)
+
+ 5 wood 2 Super AL (External structure)  
+Limba , S.AL carbon 
+
+seems you're right, that it's the outer ply
+
+[comment, score 1] oh yeah, forgot the sponge's density. thanks.
+
+[comment, score 1] thanks.
+
+based on this - 
+
+[https://www.tabletennisdaily.com/forum/topics/bloom-power-still-available.28595/](https://www.tabletennisdaily.com/forum/topics/bloom-power-still-available.28595/)
+
+ The Bloom 47 is like a DHS 40/41. 
+
+gd dmmit. confusing. 729 uses different scales on their rubbers. their germany made esn use esn scale. their battle 2 uses dhs scale +-1

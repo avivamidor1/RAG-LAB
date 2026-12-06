@@ -1,0 +1,72 @@
+doc_id: rulebook:2023
+title: ITTF Handbook / Statutes 2023
+char_start: 333469
+
+If a Provisional Suspension is imposed based on an A Sample Adverse
+Analytical Finding and a subsequent B Sample analysis (if requested by the
+Athlete or ITTF) does not confirm the A Sample analysis, then the Athlete shall
+not be subject to any further Provisional Suspension on account of a violation
+of Article 5.2.1. In circumstances where the Athlete (or the Athlete's Doubles
+Pair or Athlete’s team has been removed from an Event based on a violation
+of Article 5.2.1 and the subsequent B Sample analysis does not confirm the A
+Sample finding, then, if it is still possible for the Athlete or Doubles Pair or team
+to be reinserted, without otherwise affecting the Event, the Athlete or Doubles
+Pair or team may continue to take part in the Event.
+5.7.5 Results Management Decisions
+Results Management decisions or adjudications by ITTF must not purport to be
+limited to a particular geographic area or the ITTF’s sport and shall address and
+determine without limitation the following issues: (i) whether an anti-doping rule
+violation was committed or a Provisional Suspension should be imposed, the factual
+basis for such determination, and the specific Articles that have been violated, and
+(ii) all Consequences flowing from the anti-doping rule violation(s), including
+applicable Disqualifications under Articles 5.9 and 5.10.10, any forfeiture of medals
+or prizes, any period of Ineligibility (and the date it begins to run) and any Financial
+Consequences.34
+5.7.6 Notification of Results Management Decisions
+ITTF shall notify Athletes, other Persons, Signatories and WADA of Results
+Management decisions as provided in Article 5.14.2 and in the International Standard
+for Results Management.
+5.7.7 Retirement from Sport35
+If an Athlete or other Person retires while the ITTF’s Results Management process is
+underway, ITTF retains authority to complete its Results Management process. If an
+Athlete or other Person retires before any Results Management process has begun,
+and ITTF would have had Results Management authority over the Athlete or other
+Person at the time the Athlete or other Person committed an anti-doping rule violation,
+ITTF has authority to conduct Results Management.
+34  [Comment to Article 5.7.5: Results Management decisions include Provisional Suspensions.
+Each decision by ITTF should address whether an anti-doping rule violation was committed and all Consequences flowing from the
+violation, including any Disqualifications other than Disqualification under Article 5.10.1 (which is left to the ruling body for an Event).
+Pursuant to Article 5.15, such decision and its imposition of Consequences shall have automatic effect in every sport in every country.
+For example, for a determination that an Athlete committed an anti-doping rule violation based on an Adverse Analytical Finding for a
+Sample taken In-Competition, the Athlete’s results obtained in the Competition would be Disqualified under Article 5.9 and all other
+competitive results obtained by the Athlete from the date the Sample was collected through the duration of the period of Ineligibility
+are also Disqualified under Article 5.10.10; if the Adverse Analytical Finding resulted from Testing at an Event, it would be the Major
+Event Organization’s responsibility to decide whether the Athlete’s other individual results in the Event prior to Sample collection are
+also Disqualified under Article 5.10.1.]
+35  [Comment to Article 5.7.7: Conduct by an Athlete or other Person before the Athlete or other Person was subject to the authority of
+any Anti-Doping Organization would not constitute an anti-doping rule violation but could be a legitimate basis for denying the Athlete
+or other Person membership in a sports organization.]
+
+5: ITTF Anti-Doping Rules
+ARTICLE 5.8
+RESULTS MANAGEMENT: RIGHT TO A FAIR HEARING AND
+NOTICE OF HEARING DECISION
+For any Person who is asserted to have committed an anti-doping rule violation, ITTF shall
+provide a fair hearing within a reasonable time by a fair, impartial and Operationally
+Independent hearing panel in compliance with the Code and the International Standard for
+Results Management.
+5.8.1 Fair Hearings
+Fair, Impartial and Operationally Independent Hearing Panel
+ITTF has delegated its Article 5.8 responsibilities (first instance hearings,
+waiver of hearings and decisions) to the CAS Anti-Doping Division (CAS ADD)
+as an appropriate independent forum. The procedural rules of the arbitration
+shall be governed by the rules of the CAS ADD. CAS ADD will always ensure
+that the Athlete or other Person is provided with a fair hearing within a
+reasonable time by a fair, impartial and Operationally Independent hearing
+panel in compliance with the Code and the International Standard for Results
+Management.
+Hearing Process
+5.8.1.2.1
+When ITTF sends a notice to an Athlete or other Person notifying them of a
+potential anti-doping rule violation, and the Athlete or other Person does not
+waive a hearing in accordance with Article 5.8.3.1 or Arti

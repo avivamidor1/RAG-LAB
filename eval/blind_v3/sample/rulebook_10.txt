@@ -1,0 +1,75 @@
+doc_id: rulebook:2023
+title: ITTF Handbook / Statutes 2023
+char_start: 417401
+
+Person) is valid and current, such as by verifying that it is the email address
+directly provided by the Athlete or other Person (e.g. through the DCF
+related to the Sample that is the subject of the notification or any other
+recent correspondence), or via the Athlete or other Person’s member
+federation. ITTF shall also request a delivery receipt when sending the
+email and, if possible, and depending on the recipient email, a “read
+receipt”.
+ARTICLE 5.15
+IMPLEMENTATION OF DECISIONS
+5.15.1 Automatic Binding Effect of Decisions by Signatory Anti-Doping Organizations
+A decision of an anti-doping rule violation made by a Signatory Anti-Doping
+Organization, an appellate body (Article 13.2.2 of the Code) or CAS shall, after
+the parties to the proceeding are notified, automatically be binding beyond the
+parties to the proceeding upon ITTF and its Member Associations, as well as
+every Signatory in every sport with the effects described below:
+5.15.1.1.1
+A decision by any of the above-described bodies imposing a Provisional
+Suspension (after a Provisional Hearing has occurred or the Athlete or other
+Person has either accepted the Provisional Suspension or has waived the right
+to a Provisional Hearing, expedited hearing or expedited appeal offered in
+
+5: ITTF Anti-Doping Rules
+accordance with Article 5.7.4.3) automatically prohibits the Athlete or other
+Person from participation (as described in Article 5.10.14.1) in all sports within
+the authority of any Signatory during the Provisional Suspension.
+5.15.1.1.2
+A decision by any of the above-described bodies imposing a period of
+Ineligibility (after a hearing has occurred or been waived) automatically
+prohibits the Athlete or other Person from participation (as described in Article
+5.10.14.1) in all sports within the authority of any Signatory for the period of
+Ineligibility.
+5.15.1.1.3
+A decision by any of the above-described bodies accepting an anti-doping rule
+violation automatically binds all Signatories.
+5.15.1.1.4
+A decision by any of the above-described bodies to Disqualify results under
+Article 5.10.10 for a specified period automatically Disqualifies all results
+obtained within the authority of any Signatory during the specified period.
+ITTF and its Member Associations shall recognize and implement a decision
+and its effects as required by Article 5.15.1.1, without any further action
+required, on the earlier of the date ITTF receives actual notice of the decision
+or the date the decision is placed into ADAMS.
+A decision by an Anti-Doping Organization, a national appellate body or CAS
+to suspend, or lift, Consequences shall be binding upon ITTF and its Member
+Associations without any further action required, on the earlier of the date ITTF
+receives actual notice of the decision or the date the decision is placed into
+ADAMS.
+Notwithstanding any provision in Article 5.15.1.1, however, a decision of an
+anti-doping rule violation by a Major Event Organization made in an expedited
+process during an Event shall not be binding on ITTF or its Member
+Associations unless the rules of the Major Event Organization provide the
+Athlete or other Person with an opportunity to an appeal under non-expedited
+procedures.70
+Implementation of Other Decisions by Anti-Doping Organizations
+ITTF and its Member Associations may decide to implement other anti-doping
+decisions rendered by Anti-Doping Organizations not described in Article
+5.15.1.1 above, such as a Provisional Suspension prior to a Provisional
+Hearing or acceptance by the Athlete or other Person.71
+5.15.3 Implementation of Decisions by Body that is not a Signatory
+70  [Comment to Article 5.15.1.4: By way of example, where the rules of the Major Event Organization give the Athlete or other Person
+the option of choosing an expedited CAS appeal or a CAS appeal under normal CAS procedure, the final decision or adjudication by
+the Major Event Organization is binding on other Signatories regardless of whether the Athlete or other Person chooses the expedited
+appeal option.]
+71  [Comment to Articles 5.15.1 and 5.15.2: Anti-Doping Organization decisions under Article 5.15.1 are implemented automatically by
+other Signatories without the requirement of any decision or further action on the Signatories’ part. For example, when a National Anti-
+Doping Organization decides to Provisionally Suspend an Athlete, that decision is given automatic effect at the International Federation
+level. To be clear, the “decision” is the one made by the National Anti-Doping Organization, there is not a separate decision to be
+made by the International Federation. Thus, any claim by the Athlete that the Provisional Suspension was improperly imposed can
+only be asserted against the National Anti-Doping Organization. Implementation of Anti-Doping Organizations’ decisions under Article
+5.15.2 is subject to each Signatory’s discretion. A Signatory’s implementation of a decision under Article 5.15.1 or Article 5.15.2 is not
+appealable separately from any app

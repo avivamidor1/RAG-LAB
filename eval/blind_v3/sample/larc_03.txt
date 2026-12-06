@@ -1,0 +1,131 @@
+doc_id: larc:2016B
+title: ITTF List of Authorised Racket Coverings 2016B
+char_start: 12868
+
+048 Slice 40/CD             In
+ó                                In
+óó                             In
+óóó                          In
+Akkadi L2                 Long
+Akkadi Taichi               In
+Alpha-Slick                   In
+Baxster                      Out
+Coppa                          In
+Coppa JO Gold              In
+Coppa JO Silver            In
+Coppa Tagora               In
+Coppa Tenero               In
+Desto F1                      In
+Desto F2                      In
+Desto F3                      In
+Duo                             In
+Easy-Slick                    In
+Liga                             In
+Piranja FD TEC          Long
+Quattro                        In
+Quattro A’Conda           In
+Quattro Formula           In
+Slice 40                        In
+Solo                             In
+Sonex JP Gold               In
+Twingo                         In
+Vari-Slick                     In
+Vario                            In
+Vario Soft                     In
+22) DONIER
+Max                             In
+Max Attack                   In
+Versus                         In
+23) DOUBLE FISH
+001 A One                    In
+002 FA213                   In
+003 FC218                 In
+004 FS232
+005 FL233
+006 8338
+007 8484
+008 1615
+   Long
+009 815
+010 820 A
+011 830
+012 Volant
+013 Volant 2
+014 Volant 3
+015 Athlon 1                 In
+016 Athlon 2                 In
+017 Qiji                        In
+820A                        Out
+1615                        Long
+F.A. 213                       In
+FC218                          In
+F.L. 233                        In
+FS232                          In
+Volant                          In
+24) DOUBLE
+HAPPINESS / DHS
+001 Hurricane               In
+002 Hurricane II          In
+003 Skyline                  In
+004 PF4                      In
+005 Skyline II               In
+006 Skyline III              In
+008 Memo                    In
+009 Memo II                In
+010 Memo III            In
+011 TNT                       In
+012 TNT II                   In
+013 6512                     In
+014 PF4-1
+015 G555                     In
+016 G666                     In
+017 G777                     In
+018 G888
+019 TNT III                  In
+020 Magician                In
+021 Magician II             In
+“CHAMPION” is used as
+part of a brand name for
+“SCHILDKRÖT”.
+
+022 Magician III           In
+023 Dipper                   In
+024 Dipper II                In
+025 Dipper III              In
+026 C7                       Out
+027 C8
+   Long
+028 Cloud & Fog II    Long
+029 Cloud & Fog III   Long
+030 651                     Out
+031 652                     Out
+032 874                     Out
+033 Dragonow            Out
+034 Sharping              Out
+035 Nittaku Hurricane II  In
+036 Nittaku Hurricane III  In
+037 Nittaku
+       Hurricane Pro II           In
+038 Nittaku
+       Hurricane Pro III          In
+043 Sharping Nittaku  Out
+044 Nittaku C7           Out
+045 Tin Arc                   In
+046 Tin Arc II               In
+047 Tin Arc III              In
+048 Gold Arc               In
+049 Gold Arc II             In
+050 Gold Arc III            In
+051 Tin Arc 5                In
+052 Nittaku Tin Arc 5    In
+053 Cloud & Fog       Long
+054 Hurricane 8            In
+055 Hurricane 9            In
+056 Gold Arc 5           In
+057 Gold Arc 8           In
+108 Hurricane III          In
+651                           Out
+652                           Out
+874                           Out
+C7                             Out
+C - 8                   

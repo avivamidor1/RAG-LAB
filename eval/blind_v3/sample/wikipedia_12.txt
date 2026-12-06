@@ -1,0 +1,44 @@
+doc_id: wikipedia:39360841
+title: 2013 World Table Tennis Championships – Women's doubles
+char_start: 0
+
+The 2013 World Table Tennis Championships women's doubles was the 51st edition of the women's doubles championship.
+
+Guo Yue and Li Xiaoxia are the defending champions.
+Guo Yue and Li Xiaoxia defeated Ding Ning and Liu Shiwen 5–11, 11–5, 11–7, 11–5, 11–7 in the final to win the title.
+
+## Seeds
+Doubles matches will be best of 5 games in qualification matches and best of 7 games in the 64-player sized main draw.
+
+CHN Guo Yue / CHN Li Xiaoxia (champions)
+CHN Ding Ning / CHN Liu Shiwen (finals)
+CHN Chen Meng / CHN Zhu Yuling (semifinals)
+SIN Feng Tianwei / SIN Yu Mengyu (semifinals)
+HKG Jiang Huajun / HKG Lee Ho Ching (quarterfinals)
+JPN Hiroko Fujii / JPN Misako Wakamiya (quarterfinals)
+KOR Park Young-Sook / KOR Yang Ha-Eun (quarterfinals)
+PRK Kim Hye-Song / PRK Kim Jong (third round)
+JPN Kasumi Ishikawa / JPN Misaki Morizono (third round)
+TPE Cheng I-ching / TPE Huang Yi-hua (third round)
+ROU Daniela Dodean / ROU Elizabeta Samara (second round)
+HUN Georgina Póta / HUN Krisztina Tóth (third round)
+JPN Ai Fukuhara / JPN Sayaka Hirano (quarterfinals)
+GER Kristin Silbereisen / GER Wu Jiaduo (third round)
+PRK Ri Mi-Gyong / PRK Ri Myong-Sun (third round)
+GER Petrissa Solja / GER Sabine Winter (second round)
+POL Katarzyna Grzybowska / POL Natalia Partyka (third round)
+CZE Dana Čechová / CZE Renáta Štrbíková (second round)
+ESP Galia Dvorak / ESP Sara Ramírez (first round)
+CZE Katerina Pěnkavová / CZE Iveta Vacenovská (second round)
+GER Zhenqi Barthel / GER Irene Ivancan (second round)
+KOR Park Seong-Hye / KOR Seok Ha-Jung (second round)
+UKR Tetyana Bilenko / UKR Ganna Gaponova (second round)
+HUN Petra Lovas / HUN Szandra Pergel (second round)
+BLR Alina Arlouskaya / BLR Viktoria Pavlovich (second round)
+HKG Guan Mengyuan / HKG Ng Wing Nam (third round)
+HKG Doo Hoi Kem / HKG Li Ching Wan (first round)
+USA Ariel Hsing / USA Lily Zhang (first round)
+FRA Laura Gasnier / FRA Xian Yi Fang (second round)
+ROU Camelia Postoaca / ROU Bernadette Szőcs (second round)
+TPE Chen Szu-yu / TPE Liu Hsing-yin (second round)
+FRA Alice Abbat / FRA Carole Grundisch (second round)

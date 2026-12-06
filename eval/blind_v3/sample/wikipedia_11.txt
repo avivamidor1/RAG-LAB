@@ -1,0 +1,36 @@
+doc_id: wikipedia:71614515
+title: 2022 World Team Table Tennis Championships
+char_start: 0
+
+The 2022 World Team Table Tennis Championships were held in Chengdu, China from 30 September to 9 October 2022. The World Team Championships were originally scheduled in April and pushed back to September due to the COVID-19 pandemic.
+
+## Format
+The teams were drawn in groups of five teams in principle. After a round robin in each group, the top two teams in groups and the highest-ranked (world team ranking) third-placed teams qualified for a 16-team knockout stage. Two losing semi-finalists received bronze medals in the absence of a third-place match.
+
+### Team match system
+A team consisted of three members playing best of five singles. Each singles match was a best of five games. The order of play was:
+A vs X
+B vs Y
+C vs Z
+A vs Y
+B vs X
+
+### Tie-breaking criteria for group play
+A finished team match brought two points for a win, one point for a loss. No points were given for a loss in an unplayed or unfinished match. The ranking of teams in the group stage were determined as follows:
+Points obtained in all group matches;
+Points obtained in the matches played between the teams in question;
+Ratios of wins to losses in the singles matches played between the teams in question;
+Ratios of wins to losses in the games played between the teams in question;
+Ratios of wins to losses in the points played between the teams in question;
+Drawing of lots.
+
+## Qualification
+Qualified teams were announced in June 2022. Number of teams eligible to compete for the trophy in each team event is expanded to 40, compared to the previous 24 teams in 2018. However, only 32 men's teams and 28 women's teams arrived in Chengdu with differences from the original list.
+QualificationMen's teamWomen's teamHost CHN CHN Africa (5)2021 African Championships EGY NGR (absence) ALG (absence) TOG (absence) TUN (absence) EGY NGR (absence) TUN (absence) MRI (absence) ALG (absence)addition: RSA Americas (7)2021 Pan American Table Tennis Championships BRA CHI (absence) ARG (absence) USA CAN PUR PER (absence) BRA CAN USA CHI (absence) PUR ARG (absence) GUA (absence)Asia (11)2021 Asian Championships KOR TPE IND JPN IRI SGP HKG KAZ KSA THA UZB JPN KOR HKG SGP IND THA TPE KAZ (absence) IRI UZB INA (absence)addition: MAS Europe (12)2021 European Championships (8) and world team ranking (4) GER RUS (suspension) SWE DEN ENG AUT (absence) CZE ROU POR FRA CRO SLO addition: HUN POL SVK GER ROU FRA POR AUT (absence) UKR (absence) POL LUX HUN RUS (suspension) NED (absence) SWE addition: CZE ITA SVK Oceania (3)world team ranking AUS NZL (absence) VAN (absence) AUS (absence) VAN (absence) FIJ (absence)Intercontinental quota (1)world team ranking BEL PRK (absence)
+
+## Schedule
+The draw took place on 28 September. Group phase commences on 30 September and knockout stage starts on 5 October, with the women's and men's finals taking place on 8 and 9 October respectively.
+Event↓/Date → Fri 30 Sat 1 Sun 2 Mon 3 Tue 4 Wed 5 Thu 6 Fri 7 Sat 8 Sun 9 Men's team Group 1/8 F QF SF F Women's team Group 1/8 F QF SF F
+
+### Medalists
+Men's team CHN Fan ZhendongMa LongLiang JingkunWang ChuqinLin Gaoyuan GER Dang QiuBenedikt DudaRicardo WaltherFanbo MengKay Stumper JPN Tomokazu HarimotoShunsuke TogamiMizuki OikawaJo Yokotani KOR Jang Woo-jinAn Jae-hyunCho Seung-minCho Dae-seongHwang Min-haWomen's team CHN Sun YingshaChen MengWang ManyuWang YidiChen Xingtong JPN Hina HayataMima ItoMiyuu KiharaMiyu NagasakiHitomi Sato TPE Chen Szu-yuCheng I-chingLiu Hsing-yinLi Yu-jhunHuang Yi-hua GER Han YingNina MittelhamShan XiaonaSabine WinterAnnett Kaufmann

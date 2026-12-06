@@ -1,0 +1,429 @@
+{
+ "seed": 20261206,
+ "excluded": [
+  "eval/questions_v2.jsonl",
+  "eval/holdout/questions_test.jsonl"
+ ],
+ "excerpts": [
+  {
+   "file": "rulebook_01.txt",
+   "doc_id": "rulebook:2020",
+   "char_start": 397143,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_02.txt",
+   "doc_id": "rulebook:2023",
+   "char_start": 333469,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_03.txt",
+   "doc_id": "rulebook:2024",
+   "char_start": 406854,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_04.txt",
+   "doc_id": "rulebook:2022",
+   "char_start": 24479,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_05.txt",
+   "doc_id": "rulebook:2026",
+   "char_start": 664074,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_06.txt",
+   "doc_id": "rulebook:2023",
+   "char_start": 61680,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_07.txt",
+   "doc_id": "rulebook:2026",
+   "char_start": 524045,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_08.txt",
+   "doc_id": "rulebook:2024",
+   "char_start": 662916,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_09.txt",
+   "doc_id": "rulebook:2021",
+   "char_start": 422130,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_10.txt",
+   "doc_id": "rulebook:2023",
+   "char_start": 417401,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_11.txt",
+   "doc_id": "rulebook:2022",
+   "char_start": 213070,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_12.txt",
+   "doc_id": "rulebook:2021",
+   "char_start": 79641,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_13.txt",
+   "doc_id": "rulebook:2023",
+   "char_start": 142211,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_14.txt",
+   "doc_id": "rulebook:2025",
+   "char_start": 685106,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_15.txt",
+   "doc_id": "rulebook:2024",
+   "char_start": 550942,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_16.txt",
+   "doc_id": "rulebook:2018",
+   "char_start": 252003,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_17.txt",
+   "doc_id": "rulebook:2018",
+   "char_start": 383702,
+   "chars": 5000
+  },
+  {
+   "file": "rulebook_18.txt",
+   "doc_id": "rulebook:2022",
+   "char_start": 194350,
+   "chars": 5000
+  },
+  {
+   "file": "larc_01.txt",
+   "doc_id": "larc:2018B",
+   "char_start": 33781,
+   "chars": 3500
+  },
+  {
+   "file": "larc_02.txt",
+   "doc_id": "larc:2017A",
+   "char_start": 19278,
+   "chars": 3500
+  },
+  {
+   "file": "larc_03.txt",
+   "doc_id": "larc:2016B",
+   "char_start": 12868,
+   "chars": 3500
+  },
+  {
+   "file": "larc_04.txt",
+   "doc_id": "larc:2026-04",
+   "char_start": 59,
+   "chars": 3500
+  },
+  {
+   "file": "larc_05.txt",
+   "doc_id": "larc:2016B",
+   "char_start": 45289,
+   "chars": 3500
+  },
+  {
+   "file": "larc_06.txt",
+   "doc_id": "larc:2016B",
+   "char_start": 28152,
+   "chars": 3500
+  },
+  {
+   "file": "larc_07.txt",
+   "doc_id": "larc:2016B",
+   "char_start": 19530,
+   "chars": 3500
+  },
+  {
+   "file": "larc_08.txt",
+   "doc_id": "larc:2026-04",
+   "char_start": 812,
+   "chars": 3500
+  },
+  {
+   "file": "larc_09.txt",
+   "doc_id": "larc:2026-04",
+   "char_start": 776,
+   "chars": 3500
+  },
+  {
+   "file": "larc_10.txt",
+   "doc_id": "larc:2017A",
+   "char_start": 1262,
+   "chars": 3500
+  },
+  {
+   "file": "larc_11.txt",
+   "doc_id": "larc:2016B",
+   "char_start": 9901,
+   "chars": 3500
+  },
+  {
+   "file": "larc_12.txt",
+   "doc_id": "larc:2016B",
+   "char_start": 3498,
+   "chars": 3500
+  },
+  {
+   "file": "wikipedia_01.txt",
+   "doc_id": "wikipedia:15927012",
+   "char_start": 0,
+   "chars": 2811
+  },
+  {
+   "file": "wikipedia_02.txt",
+   "doc_id": "wikipedia:38863399",
+   "char_start": 0,
+   "chars": 4038
+  },
+  {
+   "file": "wikipedia_03.txt",
+   "doc_id": "wikipedia:60403649",
+   "char_start": 0,
+   "chars": 2550
+  },
+  {
+   "file": "wikipedia_04.txt",
+   "doc_id": "wikipedia:36877956",
+   "char_start": 0,
+   "chars": 1798
+  },
+  {
+   "file": "wikipedia_05.txt",
+   "doc_id": "wikipedia:43087639",
+   "char_start": 0,
+   "chars": 4758
+  },
+  {
+   "file": "wikipedia_06.txt",
+   "doc_id": "wikipedia:36876050",
+   "char_start": 0,
+   "chars": 1949
+  },
+  {
+   "file": "wikipedia_07.txt",
+   "doc_id": "wikipedia:58542540",
+   "char_start": 0,
+   "chars": 7000
+  },
+  {
+   "file": "wikipedia_08.txt",
+   "doc_id": "wikipedia:23533653",
+   "char_start": 0,
+   "chars": 5351
+  },
+  {
+   "file": "wikipedia_09.txt",
+   "doc_id": "wikipedia:79157178",
+   "char_start": 0,
+   "chars": 3019
+  },
+  {
+   "file": "wikipedia_10.txt",
+   "doc_id": "wikipedia:42337590",
+   "char_start": 0,
+   "chars": 2043
+  },
+  {
+   "file": "wikipedia_11.txt",
+   "doc_id": "wikipedia:71614515",
+   "char_start": 0,
+   "chars": 3535
+  },
+  {
+   "file": "wikipedia_12.txt",
+   "doc_id": "wikipedia:39360841",
+   "char_start": 0,
+   "chars": 2084
+  },
+  {
+   "file": "wikipedia_13.txt",
+   "doc_id": "wikipedia:61725837",
+   "char_start": 0,
+   "chars": 2363
+  },
+  {
+   "file": "wikipedia_14.txt",
+   "doc_id": "wikipedia:73490270",
+   "char_start": 0,
+   "chars": 7000
+  },
+  {
+   "file": "wikipedia_15.txt",
+   "doc_id": "wikipedia:71332457",
+   "char_start": 0,
+   "chars": 3336
+  },
+  {
+   "file": "wikipedia_16.txt",
+   "doc_id": "wikipedia:57088293",
+   "char_start": 0,
+   "chars": 1746
+  },
+  {
+   "file": "wikipedia_17.txt",
+   "doc_id": "wikipedia:31673461",
+   "char_start": 0,
+   "chars": 1901
+  },
+  {
+   "file": "wikipedia_18.txt",
+   "doc_id": "wikipedia:31663615",
+   "char_start": 0,
+   "chars": 3050
+  },
+  {
+   "file": "reddit_01.txt",
+   "doc_id": "reddit:1ph5mmw",
+   "char_start": 0,
+   "chars": 2207
+  },
+  {
+   "file": "reddit_02.txt",
+   "doc_id": "reddit:1tvxaba",
+   "char_start": 0,
+   "chars": 4948
+  },
+  {
+   "file": "reddit_03.txt",
+   "doc_id": "reddit:1ab55zm",
+   "char_start": 0,
+   "chars": 6492
+  },
+  {
+   "file": "reddit_04.txt",
+   "doc_id": "reddit:14f5dl4",
+   "char_start": 0,
+   "chars": 2095
+  },
+  {
+   "file": "reddit_05.txt",
+   "doc_id": "reddit:1hvaiyv",
+   "char_start": 0,
+   "chars": 7000
+  },
+  {
+   "file": "reddit_06.txt",
+   "doc_id": "reddit:1ayx9w6",
+   "char_start": 0,
+   "chars": 2025
+  },
+  {
+   "file": "reddit_07.txt",
+   "doc_id": "reddit:1vzsgd5",
+   "char_start": 0,
+   "chars": 1595
+  },
+  {
+   "file": "reddit_08.txt",
+   "doc_id": "reddit:1gwqczj",
+   "char_start": 0,
+   "chars": 6661
+  },
+  {
+   "file": "reddit_09.txt",
+   "doc_id": "reddit:1tkookd",
+   "char_start": 0,
+   "chars": 1633
+  },
+  {
+   "file": "reddit_10.txt",
+   "doc_id": "reddit:1p2xdqw",
+   "char_start": 0,
+   "chars": 3736
+  },
+  {
+   "file": "reddit_11.txt",
+   "doc_id": "reddit:1f3u9tt",
+   "char_start": 0,
+   "chars": 7000
+  },
+  {
+   "file": "reddit_12.txt",
+   "doc_id": "reddit:1kikssl",
+   "char_start": 0,
+   "chars": 7000
+  },
+  {
+   "file": "reddit_13.txt",
+   "doc_id": "reddit:122uog1",
+   "char_start": 0,
+   "chars": 5776
+  },
+  {
+   "file": "reddit_14.txt",
+   "doc_id": "reddit:17f1nqy",
+   "char_start": 0,
+   "chars": 2772
+  },
+  {
+   "file": "reddit_15.txt",
+   "doc_id": "reddit:1kpsged",
+   "char_start": 0,
+   "chars": 1729
+  },
+  {
+   "file": "reddit_16.txt",
+   "doc_id": "reddit:1avozr1",
+   "char_start": 0,
+   "chars": 1923
+  },
+  {
+   "file": "reddit_17.txt",
+   "doc_id": "reddit:1gc7uqd",
+   "char_start": 0,
+   "chars": 2946
+  },
+  {
+   "file": "reddit_18.txt",
+   "doc_id": "reddit:1mn99dc",
+   "char_start": 0,
+   "chars": 1716
+  },
+  {
+   "file": "reddit_19.txt",
+   "doc_id": "reddit:17wswxm",
+   "char_start": 0,
+   "chars": 4496
+  },
+  {
+   "file": "reddit_20.txt",
+   "doc_id": "reddit:s9e2ix",
+   "char_start": 0,
+   "chars": 2039
+  },
+  {
+   "file": "reddit_21.txt",
+   "doc_id": "reddit:18ufffz",
+   "char_start": 0,
+   "chars": 5481
+  },
+  {
+   "file": "reddit_22.txt",
+   "doc_id": "reddit:1jfzib2",
+   "char_start": 0,
+   "chars": 4539
+  }
+ ]
+}

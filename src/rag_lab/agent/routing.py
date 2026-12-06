@@ -221,15 +221,33 @@ def decide_v2(answers: dict, threshold: float) -> dict:
     return out | {"reason": why + ed_note}
 
 
+def decide_edition(answers: dict, threshold: float) -> dict:
+    """Policy "edition" (v1.3 as frozen for the H9 gate, after C4/C4b): only a confident edition label filters
+    (source + edition); the source answer is reported but never filters; dedupe when P(none) >= threshold."""
+    out = decide_v2(answers, threshold)
+    if out["applied"] and "edition" not in out["filters"]:
+        out = out | {"filters": {}, "applied": False, "reason": out["reason"] + "; source is advisory (policy edition)"}
+    return out
+
+
+POLICIES = {"v1": decide, "v2": decide_v2, "edition": decide_edition}
+
+
 class JevRouter:
     """route(query) -> route dict for the state/API. Optional JSON-lines cache (eval reruns are free).
-    prompt "v1" (C3, policy v1) or "v2" (v1.3, policy v2); the default stays v1 so C3 replays unchanged."""
+    prompt "v1" (C3, policy v1) or "v2" (v1.3 labels). policy defaults to the prompt's own ("v1" / "v2");
+    "edition" is v1.3 as frozen for the H9 gate. The cache key depends on the prompt only, so a policy change
+    replays saved answers for free."""
 
     def __init__(self, threshold: float = 0.9, model: str = "jev-1.14.0", provider: str = "auto",
-                 cache_path: str | Path | None = None, client: JevClient | None = None, prompt: str = "v1"):
+                 cache_path: str | Path | None = None, client: JevClient | None = None, prompt: str = "v1",
+                 policy: str | None = None):
         if prompt not in PROMPTS:
             raise ValueError(f"prompt={prompt!r}; options: {sorted(PROMPTS)}")
-        self.threshold, self.prompt = threshold, prompt
+        policy = policy or prompt
+        if policy not in POLICIES or (prompt == "v1") != (policy == "v1"):
+            raise ValueError(f"policy={policy!r} with prompt={prompt!r}; v1 pairs with v1, v2 labels with v2 or edition")
+        self.threshold, self.prompt, self.policy = threshold, prompt, policy
         name = client.provider if client else provider_from_env(provider)
         self.client = client or (JevClient(name, model) if name else None)
         self.reason = f"jev via {self.client.provider} ({self.client.model})" if self.client else \
@@ -247,7 +265,7 @@ class JevRouter:
         return hashlib.sha256(f"{model}|{self.prompt}|{query}".encode()).hexdigest()[:24]
 
     def route(self, query: str) -> dict:
-        base = {"method": "jev", "threshold": self.threshold, "prompt": self.prompt, "cost_usd": 0.0, "dedupe": False,
+        base = {"method": "jev", "threshold": self.threshold, "prompt": self.prompt, "policy": self.policy, "cost_usd": 0.0, "dedupe": False,
                 "latency_s": 0.0, "cached": False, "model": self.client.model if self.client else None}
         if not self.client:
             return base | {"filters": {}, "applied": False, "probabilities": {}, "choice": {},
@@ -268,7 +286,6 @@ class JevRouter:
                 with open(self.cache_path, "a") as f:
                     f.write(json.dumps({"key": k, "query": query, "response": resp}) + "\n")
         tokens = (resp.get("usage") or {}).get("input_tokens", 0)
-        rule = decide if self.prompt == "v1" else decide_v2
-        return base | rule(resp.get("answers") or {}, self.threshold) | {
+        return base | POLICIES[self.policy](resp.get("answers") or {}, self.threshold) | {
             "latency_s": time.perf_counter() - t0, "cached": bool(cached), "served_model": resp.get("model"),
             "input_tokens": tokens, "cost_usd": 0.0 if cached else tokens * PRICE_PER_INPUT_TOKEN}

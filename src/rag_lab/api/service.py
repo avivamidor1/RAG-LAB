@@ -126,7 +126,7 @@ def route_out(route: dict | None) -> dict | None:
         return None
     return {k: route.get(k) for k in ("method", "reason", "threshold", "model", "error")} | {
         "applied": bool(route.get("applied")), "cached": bool(route.get("cached")),
-        "prompt": route.get("prompt"), "dedupe": bool(route.get("dedupe")), "collapsed": route.get("collapsed") or [],
+        "prompt": route.get("prompt"), "policy": route.get("policy"), "dedupe": bool(route.get("dedupe")), "collapsed": route.get("collapsed") or [],
         "filters": route.get("filters") or {}, "probabilities": route.get("probabilities") or {},
         "cost_usd": round(route.get("cost_usd", 0.0), 8), "latency_ms": round(1000 * route.get("latency_s", 0.0), 1)}
 

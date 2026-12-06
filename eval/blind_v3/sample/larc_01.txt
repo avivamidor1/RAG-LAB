@@ -1,0 +1,131 @@
+doc_id: larc:2018B
+title: ITTF List of Authorised Racket Coverings 2018B
+char_start: 33781
+
+004 Power Dragon      Out
+005 Thor’s                    In
+006 Blit’z                      In
+007 The Way                In
+008 Aeolus                   In
+AK47                          In
+Amigo                          In
+CJ8000                       In
+CK531A                    Long
+Drunken Dragon           In
+Emperor Dragon           In
+Hadou                          In
+Hidden Dragon              In
+HK1997                        In
+Macro                          In
+Macro Pro                     In
+Wildish Dragon             In
+WP1013                     Out
+56) PEACE
+Nova                            In
+170) PERIODMAKING
+001 Firedrake               In
+004 Zebra                Long
+163) PIMPLEPARK
+001 Wobbler             Long
+002 Cluster
+003 Epos                      In
+175) PINGBO
+002 Max Bounce           In
+003 Top Lop I               In
+58) PRASIDHA
+001 Apple                     In
+002 Titan                    In
+003 Long 1615         Long
+004 Master                   In
+820                         Out
+Action                        Out
+Frankfurt                      In
+Hamburg                      In
+Long-A                     Long
+Osaka                          In
+Speed - F                   Out
+Tokyo                           In
+Twister 8338                 In
+181) PROIDEAL
+001 Magician I          Long
+002 Magician II         Long
+003 Overlordwring    In
+004 Overlordshot       In
+60) REACTOR
+001 Mirage                Out
+002 Rafale                 Out
+003 Pioneer                Out
+005 Corbor                   In
+006 Tornado                 In
+007 Ckylin                    In
+008 Thunder                 In
+61) RUCANOR
+001 Competition          In
+Mogi Ura                      In
+Orient                          In
+TTB-150                       In
+87) SAN - EI
+001 Taipan                  In
+62) SANWEI
+001 Target                    In
+002 Rings Link              In
+003 Gears                    In
+005 Ghost                 Out
+006 Code                 Long
+007 T88 Taiji                In
+008 T88                       In
+009 T88 - I                   In
+010 T88 - II                 In
+011 T88 - III                In
+015 Target Pro 40+       In
+016 Pistol Racket          In
+130)SAUER&TRÖGER
+001 Hellfire               Long
+002 Secret Flow            In
+003 Easy P               Long
+004 Hass
+005 Zargus
+006 Hipster
+007 Schmerz
+008 Super Stop          Anti
+113) SAVIGA
+001 Turbo                    In
+002 Fantasy              Long
+003 27                     Long
+004 Se7en Swing Sync      Out
+005 Monster 77         Long
+006 Superspeed 777     In
+63) SCHILDKRÖT
+Avantgarde óóó          In
+Champion óóóóó       In
+Elite                             In
+Energy                         In
+Jade                            In
+Prestige                       In
+Spinmax                      In
+133) SKITT
+001 Aconda                  In
+002 Uno
+003 Aconda Power        In
+166) SOULSPIN
+001 Project Sixteen       In
+002 Project Sixteen ST      In
+108) SPINLORD
+001 Marder                  In
+002 Tiger                   In
+003 Adler                     In
+004 Zeitgeist           Long
+005 Stachelfeuer       Long
+006 Dornenglanz       Long
+007 Irbis                      In
+008 Blitzschlag         Long
+009 Degu                   Out
+010 Feuerstich          Long
+011 Waran                 Out
+012 Sternenfall         Long
+013 Agenda              Long
+014 Keiler                  Out
+015 Dornenglanz II   Long
+016 Gipfelsturm          Out
+017 Sandwind            Anti
+018 Ozel

@@ -1,0 +1,68 @@
+doc_id: rulebook:2018
+title: ITTF Handbook / Statutes 2018
+char_start: 252003
+
+violation, the Athlete's individual results in the other Competitions shall not be
+Disqualified unless the Athlete's results in Competitions other than the Competition
+in which the anti-doping rule violation occurred were likely to have been affected by
+the Athlete's anti-doping rule violation.
+
+Ineligibility for Presence, Use or Attempted Use, or Possession of Prohibited
+Substances and Prohibited Methods
+The period of Ineligibility imposed for a violation of Article 5.2.1, Article 5.2.2 or Article
+5.2.6 shall be as follows subject to potential reduction of suspension of sanction
+pursuant to Articles 5.10.4, 5.10.5 or Article 5.10.6:
+5.10.2.1   The period of Ineligibility shall be four (4) years where:
+5.10.2.1.1 The anti-doping rule violation does not involve a Specified Substance, unless the
+Athlete or other Person can establish that the anti-doping rule violation was not
+intentional.
+5.10.2.1.2 The anti-doping rule violation involves a Specified Substance and ITTF can
+establish that the anti-doping rule violation was intentional.
+5.10.2.2   If Article 10.2.1 does not apply, the period of Ineligibility shall be two (2) years.
+5.10.2.3  As used in Articles 5.10.2 and 5.10.3, the term “intentional” is meant to identify
+those Athletes who cheat.  The term therefore requires that the Athlete or other
+Person engaged in conduct which he or she knew constituted an anti-doping rule
+violation or knew that there was a significant risk that the conduct might constitute or
+result in an anti-doping rule violation and manifestly disregarded that risk. An anti-
+doping rule violation resulting from an Adverse Analytical Finding for a substance
+which is only prohibited In-Competition shall be rebuttably presumed to be not
+intentional if the substance is a Specified Substance and the Athlete can establish
+that the Prohibited Substance was Used Out-of-Competition. An anti-doping rule
+violation resulting from an Adverse Analytical Finding for a substance which is only
+prohibited In-Competition shall not be considered intentional if the substance is not
+a Specified Substance and the Athlete can establish that the Prohibited Substance
+was Used Out-of-Competition in a context unrelated to sport performance.
+Ineligibility for Other Anti-Doping Rule Violations
+The period of Ineligibility for anti-doping rule violations other than as provided in Article
+5.10.2 shall be as follows unless Articles 5.10.5 or 5.10.6 are applicable:
+5.10.3.1 For violations of Article 5.2.3 or Article 5.2.5, the Ineligibility period shall be four (4)
+years unless, in the case of failing to submit to Sample collection, the Athlete can
+establish that the commission of the anti-doping rule violation was not intentional (as
+defined in Article 5.10.2.3) in which case the period of Ineligibility shall be two (2)
+years.
+ 5.10.3.2 For violations of Article 5.2.4, the period of Ineligibility shall be two (2) years, subject
+to reduction down to a minimum of one (1) year, depending on the Athlete’s degree
+of Fault.  The flexibility between two (2) years and one (1) year of Ineligibility in this
+Article is not available to Athletes where a pattern of last-minute whereabouts
+
+changes of other conduct raises a serious suspicion that the Athlete was trying to
+avoid being available for Testing.
+ 5.10.3.3 For violations of Articles 5.2.7 or 5.2.8, the period of Ineligibility shall be at a
+minimum four (4) years up to a lifetime Ineligibility depending on the severity of the
+violation. An Article 5.2.7 or 5.2.8 violation involving a Minor shall be considered a
+particularly serious violation and, if committed by Athlete Support Personnel for
+violations other than for Specified Substances shall result in a lifetime Ineligibility for
+Athlete Support Personnel.  In addition, significant violations of Articles 5.2.7 or
+5.2.8 which may also violate non-sport laws and regulations, shall be reported to the
+competent administrative, professional or judicial authorities.
+[Comment to Article 5.10.3.3:  Those who are involved in doping Athletes or covering up doping should be
+subject to sanctions which are more severe than the Athletes who test positive.  Since the authority of sport
+organisations is generally limited to Ineligibility for accreditation, membership and other sport benefits,
+reporting Athlete Support Personnel to competent authorities is an important step in the deterrence of doping.]
+5.10.3.4  For violations of Article 5.2.9, the period of Ineligibility shall be a minimum of two (2)
+years, up to four years, depending on the seriousness of the violation.
+5.10.3.5 For violations of Article 5.2.10, the period of Ineligibility shall be two (2) years, subject
+to reduction down to a minimum of one (1) year depending on the Athlete or other
+Person’s degree of Fault and other circumstances of the case.
+[Comment to Article 5.10.3.5:  Where the “other Person” referenced in Article 5.2.10 is an entity and not an
+individual, that entity may be disciplined as provided in Article 

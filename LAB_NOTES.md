@@ -3004,3 +3004,41 @@ saved Jev v2 answers with no API calls. Post-hoc on dev, so it picks a candidate
 - Which policy to freeze.
 - Whether rule 4 stays as written. Any change to it would be made after seeing dev, and must be
   stated as such.
+
+### H9 locked for Step 2 (2026-12-06, decided with the user before the blind set exists)
+**Frozen v1.3 = Jev prompt v2 + policy `edition` + rulebook dedupe** (`route="jev"`,
+`route_prompt="v2"`, `route_policy="edition"`, threshold 0.9).
+- A confident edition label (P ≥ 0.9) → hard filter source + edition. `multiple` → no filter.
+- The source label is **advisory only**: it is shown in the route block and logged, and never
+  filters or boosts.
+- Dedupe (same section key + Jaccard ≥ 0.7, cross-edition) when P(`none`) ≥ 0.9.
+- **Why this policy:** in C4b on dev it was 5 better / 0 worse with no hit@5 loss. Every source
+  filter or boost tested either lost misrouted questions or did nothing. The ×1.10 RRF boost gave
+  identical results, so it is dropped as dead weight.
+
+**Gate rule 4: transparent amendment (post-hoc, made after seeing dev C4/C4b):**
+- *Original:* off-source chunks per question in the top 5 ≤ C1.
+- *Amended:* off-source chunks per question in the top 5 ≤ **same-day C1 + dedupe**.
+- *Reason:*
+  - Dedupe removes duplicate copies of the same rulebook law. The freed top-5 slots go to the
+    next-best chunks, which often come from another source. The original rule counts that as
+    harm, even when the duplicates carried no new evidence.
+  - On dev, dedupe alone was 2 better / 0 worse with no hit@5 loss, while its off-source went
+    0.41 → 0.50.
+  - The amended rule still forbids routing from adding off-source chunks beyond what dedupe adds.
+- *Disclosure:* this rule was changed after seeing that the chosen policy would fail the original
+  (0.47 > 0.41 on dev). Step 2 reports the verdict under **both** rule 4s. If v1.3 passes only
+  the amended rule, that is stated in the verdict.
+
+Rules 1, 2, 3 and 5 are unchanged, and all are measured against same-day C1:
+- 1: zero hit@5 regressions.
+- 2: worse ≤ better.
+- 3: MRR ≥ C1.
+- 5: MRR > C1 or off-source < C1.
+
+**Step 2 procedure** (as pre-registered):
+- `eval/blind_v3/` is sampled with seed 20261206, excluding the documents of dev v1, dev v2 and
+  the test set.
+- A separate agent writes the questions. It sees only the sample and the corpus.
+- `check_gold` must pass, and the sha256 is committed before the single run.
+- The held-out test set is not touched.

@@ -74,7 +74,8 @@ class RAGAgent:
         self._llm, self._fake = llm, fake_llm
         if router is None and self.cfg.route == "jev":
             router = JevRouter(self.cfg.route_threshold, self.cfg.route_model, self.cfg.route_provider,
-                               self.cfg.route_cache or None, prompt=self.cfg.route_prompt)
+                               self.cfg.route_cache or None, prompt=self.cfg.route_prompt,
+                               policy=self.cfg.route_policy if self.cfg.route_prompt != "v1" else "v1")
         elif self.cfg.route not in ("off", "jev"):
             raise ValueError(f"route={self.cfg.route!r}; options: off, jev")
         self.router = router

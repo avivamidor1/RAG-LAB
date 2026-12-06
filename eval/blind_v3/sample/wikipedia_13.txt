@@ -1,0 +1,49 @@
+doc_id: wikipedia:61725837
+title: 2019 Asian Table Tennis Championships
+char_start: 0
+
+The 2019 Asian Table Tennis Championships were held in Yogyakarta, Indonesia from 15 to 22 September 2019. Around 128 men and 100 women table tennis players competed in the singles, doubles and team events.
+
+## Schedule
+Five individual and two team events were contested.
+
+ Rounds in main draw Finals
+
+Date 15September16September17September18September19September20September21September22SeptemberMen's singles R1 R2 R3 R4 R5 QF SF FWomen's singles R1 R2 R3 R4 QF SF F Men's doubles R1 R2 R3 QF SF F Women's doubles R1 R2 R3 QF SF FMixed doubles R1 R2 R3 QF SF F Men's team GS QF POS QF POS POSSF F Women's team GS QF POS QFPOSSF F POS
+
+### Participating nations
+AFG Afghanistan (3)
+BAN Bangladesh (6)
+BHN Bahrain (4)
+CHN China (10)
+HKG Hong Kong (10)
+INA Indonesia (10)
+IND India (10)
+IRN Iran (8)
+IRQ Iraq (3)
+JOR Jordan (7)
+JPN Japan (10)
+KAZ Kazakhstan (6)
+KUW Kuwait (4)
+KGZ Kyrgyzstan (3)
+LBN Lebanon (6)
+MAC Macau (8)
+MAS Malaysia (8)
+MDV Maldives (4)
+MGL Mongolia (9)
+NEP Nepal (6)
+PRK North Korea (9)
+PSE Palestine (3)
+PHI Philippines (10)
+KSA Saudi Arabia (4)
+SIN Singapore (10)
+KOR South Korea (10)
+SRI Sri Lanka (8)
+THA Thailand (9)
+TKM Turkmenistan (7)
+TPE Chinese Taipei (11)
+UAE United Arab Emirates (4)
+UZB Uzbekistan (8)
+
+### Events
+Men's singles CHN Xu Xin CHN Lin Gaoyuan JPN Tomokazu Harimoto CHN Fan ZhendongWomen's singles CHN Sun Yingsha CHN Liu Shiwen CHN Chen Meng CHN Ding NingMen's doubles CHN Liang Jingkun CHN Lin Gaoyuan CHN Fan Zhendong CHN Xu Xin JPN Maharu Yoshimura JPN Shunsuke Togami HKG Lam Siu Hang HKG Ng Pak NamWomen's doubles CHN Ding Ning CHN Zhu Yuling CHN Chen Meng CHN Wang Manyu JPN Miu Hirano JPN Kasumi Ishikawa JPN Saki Shibata JPN Hitomi SatoMixed doubles CHN Xu Xin CHN Liu Shiwen CHN Wang Chuqin CHN Sun Yingsha KOR Lee Sang-su KOR Jeon Ji-hee HKG Wong Chun Ting HKG Doo Hoi KemMen's team CHN Liang JingkunXu XinWang ChuqinFan ZhendongLin Gaoyuan KOR Jang Woo-jinAn Jae-hyunKim Min-hyeokJeoung Young-sikLee Sang-su TPE Liao Cheng-tingPeng Wang-weiHung Tzu-hsiangChen Chien-anWang Tai-wei JPN Takuya JinKazuhiro YoshimuraMaharu YoshimuraTomokazu HarimotoYukiya UdaWomen's team CHN Wang ManyuSun YingshaLiu ShiwenChen MengDing Ning JPN Saki ShibataKasumi IshikawaMiu HiranoHitomi SatoMiyu Kato TPE Chen Szu-yuCheng Hsien-tzuCheng I-chingLiu Hsing-yinSu Pei-ling SGP Feng TianweiLin YeWong XinruYu MengyuGoi Rui Xuan

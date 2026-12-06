@@ -1,0 +1,81 @@
+doc_id: rulebook:2024
+title: ITTF Handbook / Statutes 2024
+char_start: 550942
+
+Tribunal. This Article 8.24.2 shall not apply if the Claimant is the ITTF Integrity Unit
+or ITTF.
+8.24.3 If the Claimant fails to pay the Administrative Fees in accordance to R8.24.2, the ITTF
+Tribunal may not proceed with the claim.
+8.24.4 If the ITTF Tribunal Chair determines that the requirements set out in R8.24.1 and
+R8.24.2 are satisfied, they shall communicate to the Respondent the request to
+commence the proceedings and to file its answer (the “Answer”) to the request to
+commence the proceedings. The ITTF Tribunal Chair shall provide the parties with
+the link on ITTF’s website where the ITTF Tribunal Regulations may be accessed.
+8.24.5 Unless the procedure is otherwise specified in the applicable regulation, the
+Respondent shall file its Answer with the ITTF Tribunal, with a copy to the Claimant,
+within a period determined by the ITTF Tribunal containing:
+8.24.5.1 a copy of the Request for Proceedings;
+8.24.5.2 its response admitting or denying the alleged infringement;
+8.24.5.3 a statement of defence;
+8.24.5.4 any defence of the ITTF Tribunal’s lack of jurisdiction;
+8.24.5.5 any counterclaim; and
+
+8: ITTF Tribunal Regulations
+8.24.5.6 all exhibits and specification of other evidence upon which the Respondent
+intends to rely; the Respondent shall specify the name(s) of any witnesses,
+including a brief summary of their expected testimony, and the name(s) of any
+experts, stating their area of expertise, it intends to call and state any other
+evidentiary measure which it requests. The witness statements, if any, shall be
+filed together with the Answer, unless the Hearing Panel decides otherwise.
+8.24.6 If the Respondent does not file an Answer, the Hearing Panel may nevertheless
+proceed with the proceedings and deliver its decision.
+8.24.7 The parties shall not be authorised to supplement or amend their requests or their
+argument, to produce new exhibits, or to specify further evidence on which they
+intend to rely after the submission of the Request for Proceedings and of the Answer.
+8.25 FORMATION OF THE HEARING PANEL
+8.25.1 On the receipt of the Answer, the ITTF Tribunal Chair shall, at their sole discretion,
+appoint either one or three members of the ITTF Tribunal to hear and determine the
+alleged infringement set out in the Request for Proceedings as the Hearing Panel,
+subject to R8.25.3.
+8.25.2 If the Hearing Panel consists of one ITTF Tribunal member, that member shall serve
+as the Hearing Panel Chair. If the Hearing Panel consists of three ITTF Tribunal
+Members, the ITTF Tribunal Chair shall nominate one of those three members as the
+Hearing Panel Chair.
+8.25.3 No ITTF Tribunal member may sit on the Hearing Panel of the proceedings where:
+8.25.3.1 they have any personal connection or interest, whether directly or indirectly, with
+any party or witness;
+8.25.3.2 they have had any prior involvement with any matter or any facts arising in the
+proceedings (except if the involvement is a decision to impose an interim relief or
+a separate proceeding where some or all of the same facts are relevant);
+8.25.3.3 they have the same nationality as any party involved in the proceedings, unless
+agreed by the parties;
+8.25.3.4 they have a conflict of interest in any matter arising from the proceedings,
+according to the ITTF Code Ethics; or
+8.25.3.5 their independence or impartiality could reasonably be disputed (as determined
+by the ITTF Tribunal Chair).
+8.25.4 Upon their appointment to a Hearing Panel, each Hearing Panel member shall within
+reasonable time provide a written declaration to the parties, disclosing any facts or
+circumstances they know that may lead to their independence or impartiality being
+doubted legitimately. If any such facts or circumstances arise after the written
+declaration was made, the Hearing Panel member must provide an updated
+
+8: ITTF Tribunal Regulations
+declaration to the parties. The Hearing Panel members’ declarations shall be
+supplied to the parties.
+8.26 OBJECTION TO A HEARING PANEL MEMBER
+8.26.1 Any party to the proceedings may object to the appointment of an ITTF Tribunal
+member to the Hearing Panel by notifying the ITTF Tribunal Chair the facts or
+circumstances giving rise to the objection within seven days of:
+8.26.1.1 receiving the written declaration specified in R.8.25.4, or
+8.26.1.2 otherwise being aware of the facts or circumstances leading to the objection.
+8.26.2 A failure to make an objection according to R8.26.1 shall be deemed a waiver of that
+objection.
+8.26.3 The ITTF Tribunal Chair shall rule on any objection made according to R8.26.1 and
+their ruling is final and not subject to any appeal.
+8.27 REPLACEMENT OF A HEARING PANEL MEMBER
+8.27.1 If for any reason a Hearing Panel member is unable or unwilling to hear or continue
+hearing or to decide the proceeding, the ITTF Tribunal Chair may at their sole
+discretion appoint another ITTF Tribunal member to replace that member in that
+proceeding.
+8.28 POWERS OF THE HEARING PANEL
+8.28.1 The Hearing Panel (and in urgen

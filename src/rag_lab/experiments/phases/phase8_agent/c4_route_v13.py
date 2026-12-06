@@ -55,7 +55,7 @@ def run(args, out):
     if router.client is None:
         raise SystemExit(f"Jev is {router.reason}")
     agent = RAGAgent(RAGConfig())
-    served = RAGAgent(RAGConfig(route="jev", route_prompt="v2"), router=router)
+    served = RAGAgent(RAGConfig(route="jev", route_prompt="v2", route_policy="v2"), router=router)
     ret, cfg = agent.retriever, agent.cfg
     ret.search(questions[0]["question"], 5)  # warm-up
     v1 = {r["id"]: r for r in map(json.loads, open(C3_ROWS))}

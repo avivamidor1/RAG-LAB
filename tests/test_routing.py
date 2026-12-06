@@ -310,3 +310,47 @@ def test_search_dedupe_flag_reaches_retrieval(index):
     deduped = agent.retriever.search("service toss height", 3, dedupe=True)
     assert plain.collapsed == [] and len(deduped.retrieved) <= 3
     assert [r.rank for r in deduped.retrieved] == list(range(1, len(deduped.retrieved) + 1))
+
+
+# --- policy "edition" (v1.3 frozen for the H9 gate) -------------------------------------------
+
+def _answers(src, ed):
+    return {"source": {"probabilities": src}, "edition": {"probabilities": ed}}
+
+
+def test_edition_policy_never_filters_on_source_alone():
+    from rag_lab.agent.routing import decide_edition
+    out = decide_edition(_answers({"wikipedia": 0.99, "reddit": 0.01}, {"none": 0.97}), 0.9)
+    assert out["filters"] == {} and not out["applied"] and out["dedupe"]
+    assert "advisory" in out["reason"]
+
+
+def test_edition_policy_keeps_confident_edition_filter():
+    from rag_lab.agent.routing import decide_edition
+    out = decide_edition(_answers({"rulebook": 0.6, "wikipedia": 0.4}, {"rulebook:2022": 0.95, "none": 0.05}), 0.9)
+    assert out["filters"] == {"source": "rulebook", "edition": "2022"} and out["applied"] and not out["dedupe"]
+
+
+def test_edition_policy_multiple_is_unfiltered():
+    from rag_lab.agent.routing import decide_edition
+    out = decide_edition(_answers({"rulebook": 0.99}, {"multiple": 0.96}), 0.9)
+    assert out["filters"] == {} and not out["dedupe"]
+
+
+def test_router_policy_pairing_and_default():
+    import pytest
+    from rag_lab.agent.routing import JevRouter
+
+    class C:
+        provider, model = "typesafe", "jev-1.14.0"
+    assert JevRouter(client=C(), prompt="v2").policy == "v2"
+    assert JevRouter(client=C(), prompt="v2", policy="edition").policy == "edition"
+    with pytest.raises(ValueError):
+        JevRouter(client=C(), prompt="v1", policy="edition")
+    r = JevRouter(client=C(), prompt="v2", policy="edition")
+    assert r.key("q") == JevRouter(client=C(), prompt="v2").key("q")  # saved answers replay across policies
+
+
+def test_config_serves_edition_policy_by_default():
+    from rag_lab.core.config import RAGConfig
+    assert RAGConfig().route_policy == "edition" and RAGConfig().route == "off"

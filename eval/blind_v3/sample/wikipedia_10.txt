@@ -1,0 +1,50 @@
+doc_id: wikipedia:42337590
+title: 2014 European Table Tennis Championships
+char_start: 0
+
+The 2014 European Table Tennis Championships were held in Lisbon, Portugal from 24–28 September 2014. The venue for the competition was MEO Arena. The competition only had team events for men and women. The competition also served as qualification event for the 2015 European Games. The Portuguese team won the Championship for the first time.
+
+## Participating teams
+Division groupings were based on placements in the 2013 European Championships.
+DivisionMen's teamWomen's teamChampionships division GER GRE BLR RUS SWE CRO POR FRA
+
+AUT ESP POL CZE ITA ROU SVK HUN GER ROU CZE RUS HUN BLR AUT POL
+
+FRA ESP UKR NED TUR SWE LUX POR Challenge division
+
+UKR SLO ENG SRB TUR BEL DEN BUL
+
+SUI LTU LUX EST FIN NOR IRL LAT ENG CRO SRB SVK ITA SLO LTU GRE
+
+BUL WAL DEN SUI EST FIN NOR SCO Standard division
+
+ISR NED WAL MNE AZE CYP
+
+ISL SCO MLT SMR JEY ISR BEL MNE Kosovo MLT
+
+## Medal summary
+Men's team POR Tiago ApolóniaDiogo ChenMarcos FreitasJoão GeraldoJoão Monteiro GER Patrick BaumTimo BollPatrick FranziskaSteffen MengelDimitrij Ovtcharov SWE Harald AnderssonPär GerellKristian KarlssonJens LundqvistJon Persson CRO Andrej GaćinaFrane Tomislav KojićTomislav KolarekTomislav PucarTan RuiwuWomen's team GER Han YingIrene IvancanShan XiaonaPetrissa SoljaSabine Winter AUT Li QiangbingLiu JiaSofia PolcanovaAmelie Solja SWE Linda BergströmMatilda EkholmLi FenDaniela Moskovits POL Katarzyna GrzybowskaLi QianNatalia PartykaKinga Stefanska
+
+##### Group A
+TeamPldWLGWGLPts GER 330926 POR 312562 AUT 312672 HUN 312382
+
+##### Group B
+TeamPldWLGWGLPts ESP 321754 FRA 321744 GRE 321654 SVK 303390
+
+##### Group C
+TeamPldWLGWGLPts BLR 330946 SWE 321734 ITA 312482 POL 303490
+
+##### Group D
+TeamPldWLGWGLPts RUS 330946 CRO 321844 ROU 312682 CZE 303290
+
+##### Group A
+TeamPldWLGWGLPts GER 330916 AUT 321634 FRA 312362 TUR 303190
+
+##### Group B
+TeamPldWLGWGLPts POL 330926 ROU 321644 POR 312672 ESP 303190
+
+##### Group C
+TeamPldWLGWGLPts HUN 321754 NED 321744 RUS 321764 LUX 303390
+
+##### Group D
+TeamPldWLGWGLPts SWE 321864 BLR 321754 CZE 321774 UKR 303000

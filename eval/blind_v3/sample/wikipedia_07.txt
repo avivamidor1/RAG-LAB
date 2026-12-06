@@ -1,0 +1,67 @@
+doc_id: wikipedia:58542540
+title: 2019 ITTF World Tour
+char_start: 0
+
+The 2019 ITTF World Tour was the 24th season of the International Table Tennis Federation's professional table tennis world tour.
+
+## Schedule
+The tournaments in the 2019 tour have been split into two tiers: World Tour Platinum and World Tour. The Platinum events offer higher prize money and more points towards the ITTF World Tour standings, which determine the qualifiers for the ITTF World Tour Grand Finals in December.
+
+Below is the 2019 schedule announced by the International Table Tennis Federation:
+
+Key
+Grand FinalsWorld Tour PlatinumWorld Tour
+
+No.DateTournamentLocationVenuePrize (USD)ReportRef.117–20 January HUN Hungarian OpenBudapestBudapest Olympic Hall170,000Report228–31 March QAT Qatar OpenDohaAli Bin Hamad al-Attiyah Arena300,000Report330 May–2 June CHN China OpenShenzhenBao'an District Sports Center400,000Report46–9 June HKG Hong Kong OpenHong KongQueen Elizabeth Stadium175,000Report514–16 June JPN Japan OpenSapporoHokkai Kitayell270,000Report64–7 July KOR Korea OpenBusanSajik Indoor Gymnasium150,000Report711–14 July AUS Australian OpenGeelongGeelong Arena332,000Report815–18 August BUL Bulgaria OpenPanagyurishteArena Asarel190,000Report922–25 August CZE Czech OpenOlomoucOMEGA Sport Center190,000Report103–6 October SWE Swedish OpenStockholmEriksdalshallen170,000Report1110–13 October GER German OpenBremenÖVB Arena270,000Report1214–17 November AUT Austrian OpenLinzTipsArena Linz260,000Report1312–15 December CHN Grand FinalsZhengzhouZhengzhou Olympic Sports Center1,001,000Report
+
+## Results
+DateTournamentChampionsRunners-up17–20 JanuaryHungarian Open
+Location: Budapest, Hungary
+Venue: Budapest Olympic Hall
+Category: World Tour
+Prize: $170,000
+Draws: 32MS/32WS/16MD/16WD/16XD
+Singles: Men / Women
+Doubles: Men / Women / Mixed CHN Lin Gaoyuan CHN Wang Chuqin Score: 4–0 (13–11, 12–10, 11–8, 11–9) CHN Chen Meng CHN Zhu Yuling Score: 4–2 (9–11, 11–7, 11–13, 13–11, 11–4, 11–5) CHN Liang Jingkun CHN Xu Xin CHN Fan Zhendong CHN Lin Gaoyuan Score: 3–2 (11–5, 9–11, 11–7, 5–11, 11–8) CHN Wang Manyu CHN Zhu Yuling CHN Chen Meng CHN Sun Yingsha Score: 3–1 (8–11, 11–7, 15–13, 11–2) CHN Xu Xin CHN Liu Shiwen HUN Adam Szudi HUN Szandra Pergel Score: 3–0 (11–3, 11–6, 11–5)28–31 MarchQatar Open
+Location: Doha, Qatar
+Venue: Ali Bin Hamad al-Attiyah Arena
+Category: World Tour Platinum
+Prize: $300,000
+Draws: 32MS/32WS/16MD/16WD/16XD
+Singles: Men / Women
+Doubles: Men / Women / Mixed CHN Ma Long CHN Lin Gaoyuan Score: 4–2 (9–11, 8–11, 11–5, 11–5, 11–9, 11–9) CHN Wang Manyu CHN Liu Shiwen Score: 4–2 (11–3, 10–12, 12–10, 11–6, 5–11, 11–5) HKG Ho Kwan Kit HKG Wong Chun Ting GER Timo Boll GER Patrick Franziska Score: 3–1 (11–4, 7–11, 11–9, 11–9) CHN Sun Yingsha CHN Wang Manyu CHN Ding Ning CHN Wang Yidi Score: 3–2 (12–14, 16–14, 11–6, 11–13, 11–4) CHN Xu Xin CHN Liu Shiwen JPN Masataka Morizono JPN Mima Ito Score: 3–0 (11–5, 11–7, 11–7)30 May–2 JuneChina Open
+Location: Shenzhen, China
+Venue: Bao'an District Sports Center
+Category: World Tour Platinum
+Prize: $400,000
+Draws: 32MS/32WS/16MD/16WD/16XD CHN Ma Long CHN Lin Gaoyuan Score: 4–0 (12–10, 11–6, 11–5, 11–4) CHN Chen Meng CHN Wang Manyu Score: 4–1 (11–3, 8–11, 11–9, 11–9, 11–7) GER Timo Boll GER Patrick Franziska CHN Ma Long CHN Wang Chuqin Score: 3–0 (11–8, 11–7, 11–5) CHN Gu Yuting CHN Liu Shiwen CHN Wang Manyu CHN Zhu Yuling Score: 3–0 (11–7, 12–10, 11–9) TPE Lin Yun-ju TPE Cheng I-ching HKG Wong Chun Ting HKG Doo Hoi Kem Score: 3–1 (10–12, 11–6, 11–1, 11–5)6–9 JuneHong Kong Open
+Location: Hong Kong
+Venue: Queen Elizabeth Stadium
+Category: World Tour
+Prize: $175,000
+Draws: 32MS/32WS/16MD/16WD/16XD CHN Lin Gaoyuan JPN Tomokazu Harimoto Score: 4–2 (11–3, 7–11, 8–11, 11–6, 11–9, 11–7) CHN Wang Yidi JPN Mima Ito Score: 4–0 (11–3, 11–7, 11–5, 11–6) CHN Liang Jingkun CHN Lin Gaoyuan KOR Jang Woo-jin KOR Lim Jong-hoon Score: 3–1 (6–11, 11–6, 12–10, 11–8) CHN Chen Ke CHN Mu Zi KOR Jeon Ji-hee KOR Yoo Eun-chong Score: 3–1 (9–11, 11–1, 11–4, 11–5) TPE Lin Yun-ju TPE Cheng I-ching KOR Lee Sang-su KOR Choi Hyo-joo Score: 3–0 (11–8, 11–3, 11–7)14–16 JuneJapan Open
+Location: Sapporo, Japan
+Venue: Hokkai Kitayell
+Category: World Tour
+Prize: $400,000
+Draws: 32MS/32WS/16MD/16WD/16XD CHN Xu Xin TPE Lin Yun-ju Score: 4–1 (11–9, 14–12, 8–11, 11–3, 11–8) CHN Sun Yingsha CHN Liu Shiwen Score: 4–3 (11–4, 11–9, 4–11, 6–11, 7–11, 11–8, 11–3) CHN Fan Zhendong CHN Xu Xin GER Benedikt Duda GER Qiu Dang Score: 3–0 (12–10, 11–9, 11–7) CHN Chen Meng CHN Liu Shiwen CHN Sun Yingsha CHN Wang Manyu Score: 3–1 (11–9, 11–6, 7–11, 11–9) CHN Xu Xin CHN Zhu Yuling JPN Tomokazu Harimoto JPN Hina Hayata Score: 3–0 (12–10, 11–6, 11–5)4–7 JulyKorea Open
+Location: Busan, South Korea
+Venue: Sajik Indoor Gymnasium
+Category: World Tour
+Prize: $150,000
+Draws: 32MS/32WS/16MD/16WD/16XD CHN Xu Xin CHN Ma Long Score: 4–1 (7–11, 11–6, 11–9, 11–7, 11–8) CHN Chen Meng CHN Ding Ning Score: 4–1 (11–5, 11–6, 11–5, 7–11, 11–9) CHN Fan Zhendong CHN Xu Xin KOR Jeoung Young-sik KOR Lee Sang-su Score: 3–0 (11–9, 11–7, 11–6) CHN Chen Meng CHN Wang Manyu KOR Choi Hyo-joo KOR Yang Ha-eun Score: 3–0 (12–10, 15–13, 11–6) HKG Wong Chun Ting HKG Doo Hoi Kem CHN Xu Xin CHN Liu Shiwen Score: 3–1 (11–9, 11–8, 6–11, 13–11)11–14 JulyAustralian Open
+Location: Geelong, Australia
+Venue: Geelong Arena
+Category: World Tour Platinum
+Prize: $332,000
+Draws: 32MS/32WS/16MD/16WD/16XD CHN Xu Xin CHN Wang Chuqin Score: 4–0 (11–6, 11–8, 11–4, 11–8) CHN Sun Yingsha CHN Ding Ning Score: 4–0 (11–1, 11–9, 11–9, 11–9) KOR Jeoung Young-sik KOR Lee Sang-su CHN Lin Gaoyuan CHN Ma Long Score: 3–0 (11–6, 11–8, 11–6) CHN Chen Meng CHN Wang Manyu KOR Jeon Ji-hee KOR Yang Ha-eun Score: 3–1 (11–6, 11–6, 8–11, 11–6) HKG Wong Chun Ting HKG Doo Hoi Kem JPN Jun Mizutani JPN Mima Ito Score: 3–1 (5–11, 13–11, 11–8, 11–9)15–18 AugustBulgaria Open
+Location: Panagyurishte, Bulgaria
+Venue: Arena Asarel
+Category: World Tour
+Prize: $190,000
+Draws: 32MS/32WS/16MD/16WD/16XD JPN Tomokazu Harimoto CHN Zhao Zihao Score: 4–2 (11–6, 12–14, 11–5, 13–11, 13–15, 11–4) CHN Chen Xingtong CHN He Zhuojia Score: 4–1 (11–4, 7–11, 12–10, 11–6, 11–4) KOR Jeoung Young-sik KOR Lee Sang-su JPN Yukiya Uda JPN Kazuhiro Yoshimura Score: 3–1 (4–11, 11–4, 11–9, 11–8) CHN Gu Yuting CHN Mu Zi JPN Miu Hirano JPN Saki Shibata Score: 3–0 (11–7, 11–6, 11–5) JPN Jun Mizutani JPN Mima Ito CHN Ma Te CHN Wu Yang Score: 3–1 (11–8, 12–10, 9–11, 11–9)22–25 AugustCzech Open
+Location: Olomouc, Czech Republic
+Venue: OMEGA Sport Center
+Category: World Tour
+Prize: $190,000
+Draws: 32MS/32WS/16MD/16WD/16XD TPE Lin Yun-ju GER Dimitrij Ovtcharov Score: 4–1 (11–9, 11–5, 4–11, 11–5, 11–9) CHN Chen Xingtong JPN Miu Hirano Score: 4–3 (11–5, 11–8, 11–7, 8–11, 12–14, 8–11, 11–8) KOR Cho Dae-seong KOR Lee Sang-su TPE Liao Cheng-Ting TPE Lin Yun-ju Score: 3–1 (11–4, 11–8, 7–11, 11–6) CHN Gu Yuting CHN Mu Zi JPN Miu Hirano JPN Saki Shibata Score: 3–1 (9–11, 11–7, 11–6, 11–6) KOR Cho Dae-seong KOR Shin Yu-bin JPN Jun Mizutani JPN Mima Ito Score: 3–2 (6–11, 15–13, 12–10, 16–18, 12–10)3–6 OctoberSwedish

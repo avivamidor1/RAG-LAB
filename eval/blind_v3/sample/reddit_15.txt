@@ -1,0 +1,19 @@
+doc_id: reddit:1kpsged
+title: Why are Honoka Hashimoto and Hitomi Sato not playing at WTTC 2025?
+char_start: 0
+
+# Why are Honoka Hashimoto and Hitomi Sato not playing at WTTC 2025?
+
+[comment, score 6] WTTC has a 5 player limit per country in singles and more importantly here 2 pairs in doubles, so it's pretty hard to make the Japanese team. JTTA always defines selection criteria for events, they don't just pick a lineup. It's not purely based on ttwr, usually involving some internal trial events too. That's how Kenji Matsudaira made his WTTC return after 13 years. If you want to go into details and are fine translating from Japanese they publish their selection criteria here: https://jtta.or.jp/national/selection
+
+[comment, score 6] Similar to other countries, probably mostly because the WTT rankings are very unreliable as a selection criteria as they reflect momentary successes rather than consistent good form.
+
+If you used them then any player that got a single good result could effectively be guaranteed selection for every event for the next 12 months until that ranking points from that one result expired.
+
+[comment, score 3] Yes exactly, if you get to play everything just because you're ahead in ttwr it will also make it easy to stay ahead. 
+
+The methods for WTTC nomination vary quite widely between countries though, it's interesting since there's some confusion every time on why a certain player does or doesn't get to play WTTC. 
+
+Some just let the players go that earned the country the spot (ITTF qualification criteria), some freely nominate their lineup, some define their own criteria (ttwr/internal ranking/performance in specific events/own qualification event etc).
+
+[comment, score -1] https://preview.redd.it/6zhp3e6ajl1f1.jpeg?width=217&format=pjpg&auto=webp&s=992a13af0029e66c310fa4f2f0b07bd53465b143

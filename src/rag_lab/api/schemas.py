@@ -55,7 +55,8 @@ class Route(BaseModel):
     latency_ms: float = 0.0
     cached: bool = False
     error: str | None = None
-    prompt: str | None = None  # Jev labels + policy version
+    prompt: str | None = None  # Jev label version
+    policy: str | None = None  # what the labels may filter: v1 | v2 | edition
     dedupe: bool = False  # v2: no edition named -> cross-edition rulebook copies collapsed
     collapsed: list[str] = []  # chunk ids removed as copies
 

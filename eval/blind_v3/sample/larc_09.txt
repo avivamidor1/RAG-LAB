@@ -1,0 +1,510 @@
+doc_id: larc:2026-04
+title: ITTF List of Authorised Racket Coverings 2026-04
+char_start: 776
+
+Red
+red
+-
+No
+Der Materialspezialist
+Hallucination
+118-044
+Long
+Black
+red
+-
+Yes
+Der Materialspezialist
+Hallucination
+118-044
+Long
+Blue
+red
+-
+Yes
+Der Materialspezialist
+Hallucination
+118-044
+Long
+Green
+red
+-
+Yes
+Der Materialspezialist
+Hallucination
+118-044
+Long
+Red
+red
+-
+Yes
+Der Materialspezialist
+Spinfire Extreme
+118-045
+Out
+Black
+black
+-
+Yes
+Der Materialspezialist
+Spinfire Extreme
+118-045
+Out
+Blue
+black
+-
+Yes
+Der Materialspezialist
+Spinfire Extreme
+118-045
+Out
+Green
+black
+-
+Yes
+Der Materialspezialist
+Spinfire Extreme
+118-045
+Out
+Red
+black
+-
+Yes
+Donic
+Desto F1rst
+21-075
+In
+Black
+purple
+-
+No
+Donic
+Desto F1rst
+21-075
+In
+Red
+purple
+-
+No
+Donic
+Desto N2xt
+21-076
+In
+Black
+purple
+-
+No
+Donic
+Desto N2xt
+21-076
+In
+Red
+purple
+-
+No
+Double Day
+Oten
+266-001
+In
+Black
+blue
+-
+No
+Double Day
+Oten
+266-001
+In
+Red
+red
+-
+No
+Friendship
+Xuan D.
+27-024
+Long
+Black
+red
+-
+Yes
+Friendship
+Xuan D.
+27-024
+Long
+Red
+red
+-
+Yes
+Friendship
+Xtreme
+27-025
+In
+Black
+cream
+-
+No
+Friendship
+Xtreme
+27-025
+In
+Red
+cream
+-
+No
+Guoqiuhui
+Zi
+264-001
+In
+Black
+purple
+-
+No
+Guoqiuhui
+Zi
+264-001
+In
+Red
+purple
+-
+No
+Hypatek
+Catalyst Go
+267-001
+In
+Black
+yellow
+-
+No
+Hypatek
+Catalyst Go
+267-001
+In
+Red
+yellow
+-
+No
+Hypatek
+Catalyst Pro
+267-002
+In
+Black
+yellow
+-
+No
+Hypatek
+Catalyst Pro
+267-002
+In
+Red
+yellow
+-
+No
+Hypatek
+Catalyst X
+267-003
+In
+Black
+yellow
+-
+No
+Hypatek
+Catalyst X
+267-003
+In
+Red
+yellow
+-
+No
+Joola
+Hugo Calderano Trinity Charged
+40-054
+In
+Black
+purple
+-
+No
+Joola
+Hugo Calderano Trinity Charged
+40-054
+In
+Red
+purple
+-
+No
+Joola
+Hugo Calderano Trinity Dynamic
+40-055
+In
+Black
+purple
+-
+No
+Joola
+Hugo Calderano Trinity Dynamic
+40-055
+In
+Red
+purple
+-
+No
+Milky Way / Yinhe
+Moxa HuiChuan
+49-027
+In
+Black
+cream
+-
+No
+Milky Way / Yinhe
+Moxa HuiChuan
+49-027
+In
+Blue
+cream
+-
+No
+Milky Way / Yinhe
+Moxa HuiChuan
+49-027
+In
+Green
+cream
+-
+No
+Milky Way / Yinhe
+Moxa HuiChuan
+49-027
+In
+Red
+cream
+-
+No
+Milky Way / Yinhe
+Moxa Bai YD
+49-030
+In
+Black
+cream
+-
+No
+Milky Way / Yinhe
+Moxa Bai YD
+49-030
+In
+Blue
+cream
+-
+No
+Milky Way / Yinhe
+Moxa Bai YD
+49-030
+In
+Green
+cream
+-
+No
+Milky Way / Yinhe
+Moxa Bai YD
+49-030
+In
+Red
+cream
+-
+No
+Nexy
+Rojeta
+94-008
+In
+Black
+red
+-
+No
+Nexy
+Rojeta
+94-008
+In
+Red
+red
+-
+No
+Nittaku
+Royalcrown
+54-075
+Out
+Black
+red
+-
+No
+Nittaku
+Royalcrown
+54-075
+Out
+Red
+red
+-
+No
+Proideal
+Rubouter V
+181-009
+Long
+Black
+blue/green/orange/pink light/red
+-
+Yes
+Proideal
+Rubouter V
+181-009
+Long
+Green
+blue/green/orange/pink light/red
+-
+Yes
+Proideal
+Rubouter V
+181-009
+Long
+Pink
+orange/pink light/red
+-
+Yes
+Proideal
+Rubouter V
+181-009
+Long
+Red
+blue/green/orange/pink light/red
+-
+Yes
+Proideal
+MagicianBlock II Pro
+181-012
+Long
+Black
+blue/orange/pink light/red
+-
+Yes
+Proideal
+MagicianBlock II Pro
+181-012
+Long
+Green
+blue/orange/pink light/red
+-
+Yes
+Proideal
+MagicianBlock II Pro
+181-012
+Long
+Pink
+orange/pink light/red
+-
+Yes
+Proideal
+MagicianBlock II Pro
+181-012
+Long
+Red
+blue/orange/pink light/red
+-
+Yes
+Sauer & Troeger
+Icon
+130-012
+In
+Black
+oranger ed
+-
+No
+
+Sauer & Troeger
+Icon
+130-012
+In
+Red
+orange red
+-
+No
+Saviga
+Mega Pimples
+113-009
+Out
+Black
+cream
+-
+Yes
+Saviga
+Mega Pimples
+113-009
+Out
+Red
+cream
+-
+Yes
+Spinlab
+Lochness
+195-004
+Long
+Black
+-
+-
+Yes
+Spinlab
+Lochness
+195-004
+Long
+Red
+-
+-
+Yes
+Spinlord
+Hydra X
+108-034
+Long
+Black
+orange
+-
+Yes
+Spinlord
+Hydra X
+108-034
+Long
+Red
+orange
+-
+Yes
+Stiga
+Helix Hybrid Sponge M
+68-085
+In
+Black
+orange
+-
+No
+Stiga
+Helix Hybrid Sponge M
+68-085
+In
+Red
+orange
+-
+No
+Stiga
+Helix Hybrid Sponge H
+68-086
+In
+Black
+orange
+-
+No
+Stiga
+Helix Hybrid Sponge H
+68-086
+In
+Red
+orange
+-
+No
+Stiga
+Helix Hybrid Sponge XH
+68-087
+In
+

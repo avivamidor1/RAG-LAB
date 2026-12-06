@@ -1,0 +1,61 @@
+doc_id: wikipedia:36876050
+title: Table tennis at the 2012 Summer Paralympics – Men's individual – Class 8
+char_start: 0
+
+The Men's individual table tennis – Class 8 tournament at the 2012 Summer Paralympics in London took place from 30 August to 3 September 2012 at ExCeL Exhibition Centre. Classes 6–10 were for athletes with a physical impairment who competed from a standing position; the lower the number, the greater the impact the impairment was on an athlete's ability to compete.
+
+In the preliminary stage, athletes competed in four groups of three. Winners of each group qualified for the quarter-finals, together with four seeded players given byes for the preliminary round.
+
+## Results
+All times are local (BST/UTC+1)
+
+### Preliminary round
+Qualified for the quarter-finals
+
+#### Group A
+Athlete Won Lost Gamesdiff Pointsdiff Richard Csejtey 1 1 +1 +2 Saeed Ali 1 1 0 +4 Piotr Grudzien 1 1 -1 -6
+
+30 August, 09:00
+Richard Csejtey 11 11 11 Saeed Ali 9 9 8
+
+30 August, 18:00
+Saeed Ali 11 12 11 Piotr Grudzien 8 10 5
+
+31 August, 13:40
+Richard Csejtey 11 10 10 8 Piotr Grudzien 9 12 12 11
+
+#### Group B
+Athlete Won Lost Gamesdiff Pointsdiff Sun Churen 2 0 +6 +22 Mathieu Loicq 1 1 -2 -12 Aaron McKibbin 0 2 -4 -10
+
+30 August, 09:00
+Sun Churen 11 11 11 Aaron McKibbin 8 6 9
+
+30 August, 18:00
+Aaron McKibbin 6 10 11 11 9 Mathieu Loicq 11 12 7 6 11
+
+31 August, 13:40
+Sun Churen 11 11 11 Mathieu Loicq 9 5 7
+
+#### Group C
+Athlete Won Lost Gamesdiff Pointsdiff András Csonka 2 0 +4 +21 Fabian Rignell 1 1 -2 -11 Miroslav Jambor 0 2 -2 -10
+
+30 August, 09:00
+András Csonka 11 9 8 11 11 Miroslav Jambor 4 11 11 7 9
+
+30 August, 18:40
+Miroslav Jambor 9 11 12 11 8 Fabian Rignell 11 9 14 8 11
+
+31 August, 13:40
+András Csonka 11 13 11 Fabian Rignell 4 11 7
+
+#### Group D
+Athlete Won Lost Gamesdiff Pointsdiff Marcin Skrzynecki 2 0 +5 +21 Marc Ledoux 1 1 +1 +2 Paulo Salmin 0 2 -6 -23
+
+30 August, 09:00
+Marc Ledoux 11 11 11 Paulo Salmin 9 7 8
+
+30 August, 18:40
+Paulo Salmin 6 8 5 Marcin Skrzynecki 11 11 11
+
+31 August, 13:40
+Marc Ledoux 9 12 6 9 Marcin Skrzynecki 11 10 11 11
