@@ -3042,3 +3042,44 @@ Rules 1, 2, 3 and 5 are unchanged, and all are measured against same-day C1:
 - A separate agent writes the questions. It sees only the sample and the corpus.
 - `check_gold` must pass, and the sha256 is committed before the single run.
 - The held-out test set is not touched.
+
+### C5 / H9 Step 2: the gate on blind_v3 (2026-12-06, run once)
+Run `results/production/C5-h9-gate/`, blind_v3 sha256 `da59027e9ac9`. 52 questions, 50 with
+evidence. Jev spend **$0.00237**, median latency 201 ms. Frozen v1.3 = prompt v2 + policy `edition`
++ dedupe, vs same-day C1. Both are real searches.
+
+| variant | hit@5 | MRR | off-source / q | better / worse vs C1 | hit@5 lost | hit@5 gained |
+|---|---|---|---|---|---|---|
+| C1 | 82.00% | 0.6522 | 0.56 | – | – | – |
+| **v1.3 (gated)** | 82.00% | 0.6531 | 0.60 | 1 / 1 | – | – |
+| C1 + dedupe (replay) | 82.00% | 0.6531 | 0.63 | 1 / 0 | – | – |
+| edition, no dedupe (replay) | 82.00% | 0.6522 | 0.52 | 0 / 0 | – | – |
+| v2 hard source filter (replay, rejected on dev) | 84.00% | 0.6936 | 0.12 | 4 / 1 | – | b04 |
+
+**Gate:**
+- Rules 1, 2, 3, 5 and amended rule 4 pass.
+- The original rule 4 fails (0.60 vs 0.56).
+- **Verdict: PASS, only under the post-hoc amended rule 4.**
+
+**What the pass is worth, plainly: next to nothing.**
+- **The gain is one question.** MRR is +0.0009 from b07 (10 → 7, outside the top 5 either way,
+  via dedupe). The one "worse" is b37 (19 → 20, at the bottom of the top 20).
+- **No hit@5 change at all.**
+- **The edition filter fired on only 2 of 52 questions and changed neither.** The blind writers
+  rarely named an edition.
+- So on this set, v1.3 equals C1 + dedupe, at the price of a ~200 ms third-party call that sends
+  every question to TypeSafe.
+- Rule 5's "strict improvement" is met by 0.0009 MRR, which is not the gain it was written to
+  demand.
+
+**The policy we rejected did best here.**
+- The v2 hard source filter: hit@5 84%, MRR 0.6936, off-source 0.12, 4 better / 1 worse, no loss.
+  Jev's source label was right whenever it was confident on this set. The dev failures (q23, n04,
+  n16) were the kind of questions this set happens not to contain.
+- This is **not** grounds to switch. Choosing it now would be choosing on the blind set, which is
+  then spent.
+- It is a real signal that the C4b choice traded expected gains for safety. A future test of
+  source filtering needs a new blind set.
+
+**Status:** `route="off"` stays the served default until the user decides whether to adopt v1.3,
+given a formal pass with no practical gain. blind_v3 is now spent.

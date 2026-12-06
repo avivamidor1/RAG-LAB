@@ -1,0 +1,62 @@
+{
+  "stats": {
+    "C1": {
+      "hit5": 0.82,
+      "mrr": 0.6522222222222223,
+      "off5": 0.5576923076923077,
+      "better": 0,
+      "worse": 0,
+      "lost": [],
+      "gained": []
+    },
+    "v13": {
+      "hit5": 0.82,
+      "mrr": 0.653079365079365,
+      "off5": 0.5961538461538461,
+      "better": 1,
+      "worse": 1,
+      "lost": [],
+      "gained": []
+    },
+    "C1_dedupe": {
+      "hit5": 0.82,
+      "mrr": 0.653079365079365,
+      "off5": 0.6346153846153846,
+      "better": 1,
+      "worse": 0,
+      "lost": [],
+      "gained": []
+    },
+    "edition_nodedupe": {
+      "hit5": 0.82,
+      "mrr": 0.6522222222222223,
+      "off5": 0.5192307692307693,
+      "better": 0,
+      "worse": 0,
+      "lost": [],
+      "gained": []
+    },
+    "v2_hard": {
+      "hit5": 0.84,
+      "mrr": 0.6935555555555556,
+      "off5": 0.11538461538461539,
+      "better": 4,
+      "worse": 1,
+      "lost": [],
+      "gained": [
+        "b04"
+      ]
+    }
+  },
+  "rules": {
+    "1 zero hit@5 regressions": true,
+    "2 worse <= better": true,
+    "3 MRR >= C1": true,
+    "4 off-source <= C1 + dedupe (amended)": true,
+    "5 MRR > C1 or off-source < C1": true
+  },
+  "original_rule4": false,
+  "pass": true,
+  "spend_usd": 0.002365272,
+  "questions_sha256": "da59027e9ac9303d4adf0ae5f88bd969359c453715fefe102bb6fff7da7635bb"
+}
