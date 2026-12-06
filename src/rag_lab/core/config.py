@@ -76,6 +76,7 @@ class RAGConfig:
     route_threshold: float = 0.9  # pre-registered in H8; never tuned on dev
     route_model: str = "jev-1.14.0"  # TypeSafe direct; Cloudflare always serves typesafe/jev
     route_provider: str = "auto"  # "auto" | "typesafe" | "cloudflare"
+    route_prompt: str = "v2"  # Jev labels + policy: "v1" (C3) | "v2" (v1.3: corpus-aware labels, edition, dedupe)
     route_cache: str = ""  # JSON-lines cache of Jev responses (eval reruns are free); "" = none
     history_turns: int = 3  # earlier turns the rewrite reads (6 messages)
     checkpointer: str = "memory"  # memory: in-process; sqlite: data/checkpoints.sqlite (the API sets it)

@@ -2883,3 +2883,52 @@ in-sample by construction and can't show they generalize. Only the blind set (St
 - The named questions (q23, q24, n14, n32, n39, n44, n56, n58, n15, n19, n21, q13) one by one.
 
 We review Step 1 together before Step 2. **The H9 gate criteria for Step 2 are unchanged.**
+
+### C4 / H9 Step 1 — v1.3 on dev v2 (diagnostic, 2026-12-06)
+Run `results/production/C4-step1-dev/` (script `phase8_agent/c4_route_v13.py`). 92 Jev calls,
+**$0.00419**. Partly in-sample by construction (the v2 descriptions were written from C3's dev failures).
+
+| variant | hit@5 | MRR | off-source / q | better / worse vs C1 | hit@5 lost | hit@5 gained |
+|---|---|---|---|---|---|---|
+| C1 | 86.36% | 0.6946 | 0.41 | – | – | – |
+| v1.3 (filter + dedupe) | 85.23% | 0.6905 | 0.26 | 7 / 4 (p=0.55) | q23, n04, n16 | q13, n09 |
+| v1.3 without dedupe | 82.95% | 0.6829 | 0.26 | 5 / 4 (p=1.00) | q23, n04, n14, n16 | q13 |
+| C1 + dedupe | 87.50% | 0.6984 | 0.50 | 2 / 0 (p=0.50) | – | n09 |
+
+**Jev source accuracy** against the gold type (multi-source = `mixed`): prompt v1 77/92 → v2 80/92.
+**Filters applied** 67/92: 64 right, 3 wrong (P = 0.91, 0.95, 0.99). 20 carried an edition, and
+all 20 were right. Dedupe ran on 63 questions.
+
+**What v2 fixed:** 7 of C3's 11 wrong routes. n32, n39 and q24 dropped below 0.9, so no filter was
+applied and each is back at its C1 rank. n44, n56 and n58 now route to the right source.
+**What it didn't fix, or broke:**
+- **q23** (Fan Zhendong's World Cup titles by 2020, gold reddit): still `wikipedia`, now at 0.91
+  instead of 1.00. Evidence falls out of the top 20.
+- **n04** (World Championships entry limit per association, gold rulebook): **new error, caused by
+  v2's wording.** "Excludes qualification rules for a given championship" sent it to `wikipedia`
+  at 0.95, but the entry limit is in the ITTF regulations.
+- **n16** (Corbillon Cup, gold rulebook): `wikipedia` 0.87 → 0.99. It moved from below the
+  threshold to a confident wrong filter.
+
+So the 3 wrong filters are exactly the 3 hit@5 losses. The errors are still highly confident;
+the threshold can't tell them apart from the 64 right ones.
+
+**Dedupe works and is safe on dev:** n14 6 → 3 under the filter, n01 4 → 2, n09 6 → 4. On its own
+(C1 + dedupe): 2 better, 0 worse, no losses. Its off-source rises 0.41 → 0.50, because removing
+duplicate rulebook copies lets other chunks into the top 5. n09's gold is rulebook, so those
+fillers count as off-source even when they're harmless.
+
+**Against the H9 gate criteria (applied to dev for information only; the gate is Step 2):**
+v1.3 would fail criterion 1 (3 regressions) and criterion 3 (MRR 0.6905 < 0.6946). It passes
+2 (7 better ≥ 4 worse), 4 and 5 (off-source 0.26 < 0.41). C1 + dedupe passes 1, 2, 3 and 5,
+but fails 4 (0.50 > 0.41).
+
+**Parity 85/92, explained:** in all 7 mismatches the first-evidence rank is the same, and the
+lists differ only in their tails. The Qdrant first-stage pool isn't deterministic between two
+identical calls; boundary ties in the server-side RRF reorder. This also happens with no filter
+(n06, a C1-path question). So it is a pre-existing property of first-stage retrieval, not a
+routing bug. Recorded as a caveat for every replayed comparison.
+
+**Open for review with the user (before Step 2):** freezing v1.3 as is would very likely fail the
+gate on criterion 1. The descriptions caused one new confident error (n04) and made another
+confident (n16). Any edit now would also be tuned on dev.

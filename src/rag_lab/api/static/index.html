@@ -426,6 +426,9 @@ function routeBlock(resp) {
     head.append(el("span", "chip bg-slate-800 text-slate-300", "No filter"), el("span", "text-slate-400", "searched all sources"));
   }
   box.append(head, el("div", "text-[11.5px] text-slate-400", r.reason));
+  if (r.dedupe) box.append(el("div", "text-[11.5px] text-teal-300",
+    r.collapsed?.length ? `Dedupe: collapsed ${r.collapsed.length} duplicate rulebook cop${r.collapsed.length === 1 ? "y" : "ies"} across editions`
+      : "Dedupe on (no edition named): no duplicate rulebook copies found"));
   if (r.probabilities?.source && Object.keys(r.probabilities.source).length) {
     box.append(el("div", "pt-1 text-[11px] text-slate-500", "source probabilities"), probBars(r.probabilities.source, 5));
   }
@@ -433,7 +436,7 @@ function routeBlock(resp) {
     box.append(el("div", "pt-1 text-[11px] text-slate-500", "edition probabilities (top 4)"), probBars(r.probabilities.edition, 4));
   }
   box.append(el("div", "pt-1 font-mono text-[10.5px] text-slate-600",
-    `${r.model ?? "jev"} · threshold ${r.threshold} · ${ms(r.latency_ms)}${r.cached ? " (cached)" : ""} · ${usd(r.cost_usd)}`));
+    `${r.model ?? "jev"} · labels ${r.prompt ?? "?"} · threshold ${r.threshold} · ${ms(r.latency_ms)}${r.cached ? " (cached)" : ""} · ${usd(r.cost_usd)}`));
   return box;
 }
 

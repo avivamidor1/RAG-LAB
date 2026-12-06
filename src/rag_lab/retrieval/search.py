@@ -21,6 +21,7 @@ from rag_lab.core.config import RERANKERS, RAGConfig
 from rag_lab.core.embeddings import Embedder
 from rag_lab.core.types import Chunk, RetrievedChunk
 from rag_lab.retrieval.backends import NumpyBackend, SearchFilter, hybrid
+from rag_lab.retrieval.dedupe import dedupe_rulebook
 from rag_lab.retrieval.qdrant import QdrantBackend
 from rag_lab.retrieval.rerank import CrossEncoderReranker
 
@@ -45,6 +46,7 @@ class SearchResult:
     retrieved: list[RetrievedChunk]
     pool: list[int]  # chunk indexes the reranker saw, first-stage order
     timings: dict = field(default_factory=dict)  # embed_s, retrieve_s, rerank_s
+    collapsed: list[str] = field(default_factory=list)  # rulebook copies removed by dedupe (v1.3)
 
 
 class Retriever:
@@ -74,12 +76,17 @@ class Retriever:
         cands = [RetrievedChunk(rank=r + 1, score=0.0, chunk=self.chunks[i]) for r, i in enumerate(pool)]
         return self.reranker.rerank(question, cands, k) if self.reranker else cands[:k]
 
-    def search(self, question: str, k: int, flt: SearchFilter | None = None) -> SearchResult:
+    def search(self, question: str, k: int, flt: SearchFilter | None = None, dedupe: bool = False) -> SearchResult:
         t0 = time.perf_counter()
         qvec = self.embedder.embed_query(question, prefix=self.cfg.query_prefix)
         t1 = time.perf_counter()
         pool = self.first_stage(qvec, question, self.depth(k), flt)
         t2 = time.perf_counter()
-        retrieved = self.rank(question, pool, k)
+        collapsed: list[str] = []
+        if dedupe:  # rank the whole pool, drop cross-edition rulebook copies, then cut
+            retrieved, collapsed = dedupe_rulebook(self.rank(question, pool, len(pool)))
+            retrieved = retrieved[:k]
+        else:
+            retrieved = self.rank(question, pool, k)
         t3 = time.perf_counter()
-        return SearchResult(retrieved, pool, {"embed_s": t1 - t0, "retrieve_s": t2 - t1, "rerank_s": t3 - t2})
+        return SearchResult(retrieved, pool, {"embed_s": t1 - t0, "retrieve_s": t2 - t1, "rerank_s": t3 - t2}, collapsed)

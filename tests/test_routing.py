@@ -224,3 +224,89 @@ def test_c3_summary_applies_h8():
     bad = good + [r("c", 1, None, 0, 5, "wrong", {"source": "reddit"})]
     _, v = c3.summarize(bad, 0.001, 0.9)
     assert not v["h8_holds"] and v["lost_hit5"] == ["c"] and not v["criteria"]["hit5_ge_c1"]
+
+
+# ------------------------------------------------------------------ v1.3: prompt/policy v2 and dedupe
+
+from rag_lab.agent.routing import EDITIONS_V2, QUESTIONS_V2, SOURCES_V2, decide_v2  # noqa: E402
+
+
+def test_v2_labels():
+    assert set(SOURCES_V2) == {"rulebook", "larc", "wikipedia", "reddit", "mixed"}
+    assert "pingpongo" in SOURCES_V2["rulebook"] and "2024-2026" in SOURCES_V2["reddit"]
+    assert {"none", "multiple", "larc:2026-04", "rulebook:2026"} <= set(EDITIONS_V2)
+
+
+@pytest.mark.parametrize("src, ed, filters, dedupe", [
+    ({"larc": 0.6, "reddit": 0.4}, {"larc:2018B": 0.95, "none": 0.05}, {"source": "larc", "edition": "2018B"}, False),  # edition wins
+    ({"rulebook": 0.97, "wikipedia": 0.03}, {"none": 0.98, "multiple": 0.02}, {"source": "rulebook"}, True),
+    ({"rulebook": 0.97, "wikipedia": 0.03}, {"multiple": 0.95, "none": 0.05}, {"source": "rulebook"}, False),  # no edition, no dedupe
+    ({"reddit": 0.95, "wikipedia": 0.05}, {"none": 1.0}, {"source": "reddit"}, True),
+    ({"reddit": 0.85, "wikipedia": 0.15}, {"none": 1.0}, {}, True),
+    ({"mixed": 0.97, "reddit": 0.03}, {"rulebook:2026": 0.6, "none": 0.4}, {}, False),
+])
+def test_decide_v2(src, ed, filters, dedupe):
+    out = decide_v2(answers(src, ed), 0.9)
+    assert out["filters"] == filters and out["applied"] is bool(filters) and out["dedupe"] is dedupe and out["reason"]
+
+
+def test_router_v2_sends_v2_questions_and_keys_by_prompt(tmp_path):
+    seen = []
+
+    class Client(FakeClient):
+        def decide(self, state, questions):
+            seen.append(questions)
+            return jev_response({"rulebook": 0.99, "mixed": 0.01}, {"none": 0.99, "multiple": 0.01})
+
+    c = Client()
+    v1, v2 = JevRouter(client=c), JevRouter(client=c, prompt="v2")
+    assert v1.key("q") != v2.key("q")
+    r = v2.route("q")
+    assert seen[-1] is QUESTIONS_V2 and r["prompt"] == "v2" and r["dedupe"] and r["filters"] == {"source": "rulebook"}
+    with pytest.raises(ValueError):
+        JevRouter(client=c, prompt="v9")
+
+
+def rb(cid, edition, header_tail, text, score):
+    from rag_lab.core.types import Chunk, RetrievedChunk
+
+    title = "ITTF Statutes" if edition == "2026" else "ITTF Handbook"
+    c = Chunk(chunk_id=cid, doc_id=f"rulebook:{edition}", source="rulebook", title=title, text=text, char_start=0,
+              char_end=len(text), n_tokens=10, metadata={"edition": edition, "header": f"{title} {edition} › {header_tail}"})
+    return RetrievedChunk(rank=0, score=score, chunk=c)
+
+
+BALL_2026 = "2.3 THE BALL The ball shall be spherical, with a diameter of 40mm. The ball shall weigh 2.7g. The ball shall be made of plastic material and shall be white or orange, and matt."
+BALL_2020 = "2.3 THE BALL The ball shall be spherical, with a diameter of 40mm. The ball shall weigh 2.7g. The ball shall be made of celluloid or similar plastics material and shall be white or orange, and matt."
+
+
+def test_dedupe_collapses_cross_edition_copies_only():
+    from rag_lab.core.types import Chunk, RetrievedChunk
+    from rag_lab.retrieval.dedupe import dedupe_rulebook
+
+    other = RetrievedChunk(rank=0, score=4.0, chunk=Chunk("wikipedia:1#c0", "wikipedia:1", "wikipedia", "t", BALL_2026, 0, 1, 5, {}))
+    ranked = [rb("rulebook:2026#c124", "2026", "The Laws › 2.3 THE BALL", BALL_2026, 6.0),
+              rb("rulebook:2025#c124", "2025", "The Laws › 2.3 THE BALL", BALL_2026, 5.9),   # identical copy
+              rb("rulebook:2020#c57", "2020", "The Laws › 2.3 THE BALL", BALL_2020, 5.5),    # reworded copy (J ~0.75)
+              other,                                                                         # not rulebook: kept
+              rb("rulebook:2026#c125", "2026", "The Laws › 2.3 THE BALL", "Part two of the section about something else entirely", 5.0),
+              rb("rulebook:2026#c130", "2026", "The Laws › 2.4 THE RACKET", "The racket may be of any size, shape or weight", 4.5)]
+    kept, collapsed = dedupe_rulebook(ranked)
+    assert collapsed == ["rulebook:2025#c124", "rulebook:2020#c57"]
+    assert [r.chunk.chunk_id for r in kept] == ["rulebook:2026#c124", "wikipedia:1#c0", "rulebook:2026#c125", "rulebook:2026#c130"]
+    assert [r.rank for r in kept] == [1, 2, 3, 4] and kept[0].score == 6.0  # best copy kept, nothing moved down
+
+
+def test_dedupe_never_merges_parts_of_one_edition():
+    from rag_lab.retrieval.dedupe import dedupe_rulebook
+
+    same = [rb("rulebook:2026#c1", "2026", "S › 1", BALL_2026, 3.0), rb("rulebook:2026#c2", "2026", "S › 1", BALL_2026, 2.0)]
+    assert dedupe_rulebook(same)[1] == []
+
+
+def test_search_dedupe_flag_reaches_retrieval(index):
+    agent = make8(index, qdrant_client(index))
+    plain = agent.retriever.search("service toss height", 3)
+    deduped = agent.retriever.search("service toss height", 3, dedupe=True)
+    assert plain.collapsed == [] and len(deduped.retrieved) <= 3
+    assert [r.rank for r in deduped.retrieved] == list(range(1, len(deduped.retrieved) + 1))

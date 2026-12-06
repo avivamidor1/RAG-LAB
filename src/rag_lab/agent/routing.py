@@ -65,6 +65,36 @@ QUESTIONS = {
 }
 
 
+# ---------------------------------------------------------------- prompt v2 (v1.3, H9 amended)
+# Corpus-aware descriptions, written from C3's dev failures (see LAB_NOTES): which source in THIS
+# corpus holds the answer, not which kind of text sounds right.
+SOURCES_V2 = {
+    "rulebook": "Strictly the official ITTF laws of table tennis and equipment regulations: ball, table and racket "
+                "specifications, service rules, scoring, umpiring. NOT the format of a specific tournament, NOT the "
+                "qualification rules for a given championship, NOT casual or variant games (such as pingpongo)",
+    "larc": "Strictly the ITTF List of Authorised Racket Coverings: whether a rubber is approved, brand and model names, "
+            "approval codes, pimple types, colours, validity dates",
+    "reddit": "r/tabletennis posts: player statistics, specific match details and scores, recent tournament results "
+              "(especially 2024-2026), fan trivia, equipment recommendations and community discussion",
+    "wikipedia": "Encyclopedia articles: player biographies, historical overviews of table tennis, variant sports, and "
+                 "tournament overview pages including event formats and qualification structures",
+    "mixed": "The question needs facts from more than one of these sources",
+}
+EDITIONS_V2 = {"none": "The question names no edition of the ITTF Handbook/Statutes or of the LARC. A year that dates "
+                       "an event, a match or a season is not an edition",
+               "multiple": "The question names two or more editions, for example to compare them",
+               **{k: v for k, v in EDITIONS.items() if k != "none"}}
+QUESTIONS_V2 = {
+    "source": {"type": "choice", "criteria": SOURCES_V2,
+               "instructions": "This is a question to a search engine over a table tennis collection with four "
+                               "sources. Which source contains the answer?"},
+    "edition": {"type": "choice", "criteria": EDITIONS_V2,
+                "instructions": "Does the question explicitly name an edition of the ITTF Handbook/Statutes or of the "
+                                "LARC? Choose that edition only if it is named."},
+}
+PROMPTS = {"v1": QUESTIONS, "v2": QUESTIONS_V2}
+
+
 class JevError(Exception):
     pass
 
@@ -161,12 +191,45 @@ def decide(answers: dict, threshold: float) -> dict:
     return out | {"filters": filters, "applied": True, "reason": reason}
 
 
+def top_label(probs: dict) -> tuple[str | None, float]:
+    if not probs:
+        return None, 0.0
+    label = max(probs, key=probs.get)
+    return label, probs[label]
+
+
+def decide_v2(answers: dict, threshold: float) -> dict:
+    """Policy v2 (H9 amended): a confident edition label filters source + edition (it wins over the source
+    answer); else a confident non-mixed source filters by source; dedupe when P(none) >= threshold."""
+    src_p = (answers.get("source") or {}).get("probabilities") or {}
+    ed_p = (answers.get("edition") or {}).get("probabilities") or {}
+    out = {"filters": {}, "applied": False, "probabilities": {"source": src_p, "edition": ed_p},
+           "choice": {"source": (answers.get("source") or {}).get("choice"),
+                      "edition": (answers.get("edition") or {}).get("choice")},
+           "dedupe": ed_p.get("none", 0.0) >= threshold}
+    top_ed, p_ed = top_label(ed_p)
+    top_src, p_src = top_label(src_p)
+    if top_ed and ":" in top_ed and p_ed >= threshold:
+        source, edition = top_ed.split(":", 1)
+        note = "" if top_src == source else f" (source answer {top_src} {p_src:.2f} overridden)"
+        return out | {"filters": {"source": source, "edition": edition}, "applied": True,
+                      "reason": f"edition {top_ed} P={p_ed:.2f}{note}"}
+    ed_note = f"; edition {top_ed} P={p_ed:.2f}" if top_ed else ""
+    if top_src in SOURCES_V2 and top_src != "mixed" and p_src >= threshold:
+        return out | {"filters": {"source": top_src}, "applied": True, "reason": f"source {top_src} P={p_src:.2f}{ed_note}"}
+    why = "no source answer" if not top_src else ("mixed" if top_src == "mixed" else f"source {top_src} P={p_src:.2f} < {threshold}")
+    return out | {"reason": why + ed_note}
+
+
 class JevRouter:
-    """route(query) -> route dict for the state/API. Optional JSON-lines cache (eval reruns are free)."""
+    """route(query) -> route dict for the state/API. Optional JSON-lines cache (eval reruns are free).
+    prompt "v1" (C3, policy v1) or "v2" (v1.3, policy v2); the default stays v1 so C3 replays unchanged."""
 
     def __init__(self, threshold: float = 0.9, model: str = "jev-1.14.0", provider: str = "auto",
-                 cache_path: str | Path | None = None, client: JevClient | None = None):
-        self.threshold = threshold
+                 cache_path: str | Path | None = None, client: JevClient | None = None, prompt: str = "v1"):
+        if prompt not in PROMPTS:
+            raise ValueError(f"prompt={prompt!r}; options: {sorted(PROMPTS)}")
+        self.threshold, self.prompt = threshold, prompt
         name = client.provider if client else provider_from_env(provider)
         self.client = client or (JevClient(name, model) if name else None)
         self.reason = f"jev via {self.client.provider} ({self.client.model})" if self.client else \
@@ -181,10 +244,10 @@ class JevRouter:
 
     def key(self, query: str) -> str:
         model = self.client.model if self.client else "none"
-        return hashlib.sha256(f"{model}|{ROUTE_PROMPT_VERSION}|{query}".encode()).hexdigest()[:24]
+        return hashlib.sha256(f"{model}|{self.prompt}|{query}".encode()).hexdigest()[:24]
 
     def route(self, query: str) -> dict:
-        base = {"method": "jev", "threshold": self.threshold, "prompt": ROUTE_PROMPT_VERSION, "cost_usd": 0.0,
+        base = {"method": "jev", "threshold": self.threshold, "prompt": self.prompt, "cost_usd": 0.0, "dedupe": False,
                 "latency_s": 0.0, "cached": False, "model": self.client.model if self.client else None}
         if not self.client:
             return base | {"filters": {}, "applied": False, "probabilities": {}, "choice": {},
@@ -193,7 +256,7 @@ class JevRouter:
         t0 = time.perf_counter()
         cached = self._cache.get(k)
         try:
-            resp = cached or self.client.decide(query, QUESTIONS)
+            resp = cached or self.client.decide(query, PROMPTS[self.prompt])
         except JevError as e:
             return base | {"filters": {}, "applied": False, "probabilities": {}, "choice": {},
                            "reason": f"jev failed ({e}); searched unfiltered", "error": str(e),
@@ -205,6 +268,7 @@ class JevRouter:
                 with open(self.cache_path, "a") as f:
                     f.write(json.dumps({"key": k, "query": query, "response": resp}) + "\n")
         tokens = (resp.get("usage") or {}).get("input_tokens", 0)
-        return base | decide(resp.get("answers") or {}, self.threshold) | {
+        rule = decide if self.prompt == "v1" else decide_v2
+        return base | rule(resp.get("answers") or {}, self.threshold) | {
             "latency_s": time.perf_counter() - t0, "cached": bool(cached), "served_model": resp.get("model"),
             "input_tokens": tokens, "cost_usd": 0.0 if cached else tokens * PRICE_PER_INPUT_TOKEN}

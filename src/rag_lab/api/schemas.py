@@ -55,6 +55,9 @@ class Route(BaseModel):
     latency_ms: float = 0.0
     cached: bool = False
     error: str | None = None
+    prompt: str | None = None  # Jev labels + policy version
+    dedupe: bool = False  # v2: no edition named -> cross-edition rulebook copies collapsed
+    collapsed: list[str] = []  # chunk ids removed as copies
 
 
 class Timings(BaseModel):

@@ -5,6 +5,7 @@ are the only control flow.
                  (gpt-4.1-mini, CONTEXTUALIZE_PROMPT). If the call fails, the raw message is searched.
   route_filters  (route="jev" only) TypeSafe Jev predicts source/edition filters for the search query;
                  applied only above the threshold, else the search is unfiltered (agent.routing).
+                 Policy v2 also sets `dedupe`: retrieve then collapses cross-edition rulebook copies.
   retrieve       hybrid search + MiniLM rerank (retrieval.search.Retriever) for the search query;
                  stores hits as ids and scores.
   generate       resolves the hits to chunks, renders ANSWER_PROMPT, calls the generator, parses the
@@ -111,10 +112,14 @@ class AgentNodes:
 
     def retrieve(self, state: AgentState) -> dict:
         query = state.get("search_query") or state["question"]
-        res = self.retriever.search(query, state.get("k") or self.cfg.top_k, self.search_filter(state.get("route")))
+        route = state.get("route") or {}
+        res = self.retriever.search(query, state.get("k") or self.cfg.top_k, self.search_filter(route),
+                                    dedupe=bool(route.get("dedupe")))
         hits = [Hit(rank=r.rank, chunk_id=r.chunk.chunk_id, score=r.score).model_dump() for r in res.retrieved]
-        return {"search_query": query, "hits": hits, "pool_size": len(res.pool),
-                "timings": self._timed(state, **res.timings)}
+        out = {"search_query": query, "hits": hits, "pool_size": len(res.pool), "timings": self._timed(state, **res.timings)}
+        if route:
+            out["route"] = {**route, "collapsed": res.collapsed}
+        return out
 
     def generate(self, state: AgentState) -> dict:
         query = state.get("search_query") or state["question"]
