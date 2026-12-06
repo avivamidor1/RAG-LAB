@@ -74,11 +74,11 @@ class Retriever:
         cands = [RetrievedChunk(rank=r + 1, score=0.0, chunk=self.chunks[i]) for r, i in enumerate(pool)]
         return self.reranker.rerank(question, cands, k) if self.reranker else cands[:k]
 
-    def search(self, question: str, k: int) -> SearchResult:
+    def search(self, question: str, k: int, flt: SearchFilter | None = None) -> SearchResult:
         t0 = time.perf_counter()
         qvec = self.embedder.embed_query(question, prefix=self.cfg.query_prefix)
         t1 = time.perf_counter()
-        pool = self.first_stage(qvec, question, self.depth(k))
+        pool = self.first_stage(qvec, question, self.depth(k), flt)
         t2 = time.perf_counter()
         retrieved = self.rank(question, pool, k)
         t3 = time.perf_counter()

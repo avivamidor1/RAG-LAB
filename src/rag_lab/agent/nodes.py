@@ -3,6 +3,8 @@ are the only control flow.
 
   contextualize  follow-up turns only: the latest message + recent turns -> one standalone question
                  (gpt-4.1-mini, CONTEXTUALIZE_PROMPT). If the call fails, the raw message is searched.
+  route_filters  (route="jev" only) TypeSafe Jev predicts source/edition filters for the search query;
+                 applied only above the threshold, else the search is unfiltered (agent.routing).
   retrieve       hybrid search + MiniLM rerank (retrieval.search.Retriever) for the search query;
                  stores hits as ids and scores.
   generate       resolves the hits to chunks, renders ANSWER_PROMPT, calls the generator, parses the
@@ -20,6 +22,7 @@ from rag_lab.agent.state import AgentState, Citation, Hit, Turn
 from rag_lab.agent.tracing import AgentTracer
 from rag_lab.core.config import RAGConfig
 from rag_lab.core.types import LLMResult, RetrievedChunk
+from rag_lab.retrieval.backends import SearchFilter
 from rag_lab.retrieval.search import Retriever
 
 
@@ -47,8 +50,8 @@ def call_record(node: str, res: LLMResult) -> dict:
 
 
 class AgentNodes:
-    def __init__(self, cfg: RAGConfig, retriever: Retriever, llm_getter, tracer: AgentTracer):
-        self.cfg, self.retriever, self._llm, self.tracer = cfg, retriever, llm_getter, tracer
+    def __init__(self, cfg: RAGConfig, retriever: Retriever, llm_getter, tracer: AgentTracer, router=None):
+        self.cfg, self.retriever, self._llm, self.tracer, self.router = cfg, retriever, llm_getter, tracer, router
         self._index = {c.chunk_id: i for i, c in enumerate(retriever.chunks)}
 
     # ------------------------------------------------------------------ helpers
@@ -90,9 +93,25 @@ class AgentNodes:
                 "timings": self._timed(state, contextualize_s=time.perf_counter() - t0),
                 "llm_calls": [*(state.get("llm_calls") or []), call_record("contextualize", res)]}
 
+    def route_filters(self, state: AgentState) -> dict:
+        query = state.get("search_query") or state["question"]
+        with self.tracer.generation("route_filters", model=self.cfg.route_model, input=query) as g:
+            route = self.router.route(query)
+            g.update(output={k: route.get(k) for k in ("filters", "applied", "reason", "probabilities")},
+                     cost_details={"total": route.get("cost_usd", 0.0)})
+        return {"search_query": query, "route": route,
+                "timings": self._timed(state, route_s=route.get("latency_s", 0.0))}
+
+    @staticmethod
+    def search_filter(route: dict | None) -> SearchFilter | None:
+        f = (route or {}).get("filters") or {}
+        if not (route or {}).get("applied") or not f.get("source"):
+            return None
+        return SearchFilter(sources=(f["source"],), editions=(f["edition"],) if f.get("edition") else ())
+
     def retrieve(self, state: AgentState) -> dict:
         query = state.get("search_query") or state["question"]
-        res = self.retriever.search(query, state.get("k") or self.cfg.top_k)
+        res = self.retriever.search(query, state.get("k") or self.cfg.top_k, self.search_filter(state.get("route")))
         hits = [Hit(rank=r.rank, chunk_id=r.chunk.chunk_id, score=r.score).model_dump() for r in res.retrieved]
         return {"search_query": query, "hits": hits, "pool_size": len(res.pool),
                 "timings": self._timed(state, **res.timings)}

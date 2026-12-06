@@ -103,21 +103,31 @@ def source_dict(label: int, r: RetrievedChunk, cited: set[str], include_text: bo
 
 def timings(report: dict) -> dict:
     ms = lambda s: round(1000 * (s or 0.0), 2)
-    return {"contextualize_ms": ms(report.get("contextualize_s")),
+    return {"contextualize_ms": ms(report.get("contextualize_s")), "route_ms": ms(report.get("route_s")),
             "search_ms": ms(report.get("embed_s", 0.0) + report.get("retrieve_s", 0.0)),
             "rerank_ms": ms(report.get("rerank_s")), "generate_ms": ms(report.get("generate_s")),
             "graph_overhead_ms": ms(report["graph_overhead_s"]), "total_ms": ms(report["wall_s"])}
 
 
-def graph_path(calls: list[dict]) -> list[str]:
+def graph_path(calls: list[dict], routed: bool = False) -> list[str]:
     """The nodes one /ask ran, from its LLM call records (retrieve makes no LLM call)."""
-    return (["contextualize"] if any(c.get("node") == "contextualize" for c in calls) else []) + ["retrieve", "generate"]
+    return ((["contextualize"] if any(c.get("node") == "contextualize" for c in calls) else [])
+            + (["route_filters"] if routed else []) + ["retrieve", "generate"])
 
 
 def llm_call(c: dict) -> dict:
     return {"node": c.get("node"), "model": c.get("model"), "input_tokens": c.get("in", 0), "output_tokens": c.get("out", 0),
             "cost_usd": c.get("cost_usd", 0.0), "latency_ms": round(1000 * (c.get("latency_s") or 0.0), 1),
             "error": c.get("error")}
+
+
+def route_out(route: dict | None) -> dict | None:
+    if not route:
+        return None
+    return {k: route.get(k) for k in ("method", "reason", "threshold", "model", "error")} | {
+        "applied": bool(route.get("applied")), "cached": bool(route.get("cached")),
+        "filters": route.get("filters") or {}, "probabilities": route.get("probabilities") or {},
+        "cost_usd": round(route.get("cost_usd", 0.0), 8), "latency_ms": round(1000 * route.get("latency_s", 0.0), 1)}
 
 
 class RAGService:
@@ -161,7 +171,7 @@ class RAGService:
             raise
         report["wall_s"] = time.perf_counter() - t0
         return {"question": question, "sources": [source_dict(i, r, set(), include_text) for i, r in enumerate(retrieved, 1)],
-                "latency": timings(report), "backend": self.backend_name}
+                "latency": timings(report), "backend": self.backend_name, "route": route_out(report.get("route"))}
 
     def ask(self, question: str, k: int, include_text: bool = False, thread_id: str | None = None) -> dict:
         if not self.llm_ok:
@@ -184,7 +194,8 @@ class RAGService:
                 "latency": timings({**info, "generate_s": ans.llm.latency_s}), "backend": self.backend_name,
                 "model": ans.llm.model, "cost_usd": round(ans.llm.cost_usd + info["extra_cost_usd"], 6),
                 "trace_id": info.get("trace_id"), "trace_url": self.agent.tracer.trace_url(info.get("trace_id")),
-                "graph_path": graph_path(info["llm_calls"]), "llm_calls": [llm_call(c) for c in info["llm_calls"]]}
+                "route": route_out(info.get("route")),
+                "graph_path": graph_path(info["llm_calls"], bool(info.get("route"))), "llm_calls": [llm_call(c) for c in info["llm_calls"]]}
 
     def thread(self, thread_id: str) -> dict:
         return {"thread_id": thread_id, "turns": self.agent.history(thread_id)}
@@ -212,7 +223,8 @@ class RAGService:
         return {"status": status, "backend": self.backend_name, "qdrant": qdrant, "models_loaded": self.ready,
                 "llm_configured": self.llm_ok, "startup_s": self.startup_s, "warmup_s": self.warmup_s,
                 "config": {k: getattr(cfg, k) for k in ("search", "fusion", "bm25", "reranker", "rerank_depth",
-                                                        "gen_model", "contextualize_model", "checkpointer")} if cfg else {},
+                                                        "gen_model", "contextualize_model", "checkpointer",
+                                                        "route", "route_threshold")} if cfg else {},
                 "git": self.git, "tracing": bool(self.ready and self.agent.tracer.active)}
 
 

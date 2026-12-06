@@ -2,6 +2,8 @@
 
   START --(thread has earlier turns)--> contextualize --> retrieve --> generate --> END
         \\-----------(first turn)-------------------------^
+With route="jev" (v1.2, off by default) a route_filters node runs right before retrieve, in every
+compiled graph: ... --> route_filters --> retrieve. With route="off" the graphs are unchanged.
 
 Compiled three ways from the same nodes:
   chat       with a checkpointer: `ask(question, thread_id)` continues a conversation
@@ -21,6 +23,7 @@ from langgraph.graph import END, START, StateGraph
 from rag_lab.agent.memory import make_checkpointer, thread_config
 from rag_lab.agent.nodes import AgentNodes
 from rag_lab.agent.prompts import answer_messages
+from rag_lab.agent.routing import JevRouter
 from rag_lab.agent.state import AgentState
 from rag_lab.agent.tracing import AgentTracer
 from rag_lab.core.config import RERANKERS, RAGConfig
@@ -29,21 +32,26 @@ from rag_lab.core.types import Answer, LLMResult, RetrievedChunk
 from rag_lab.ingestion import index as index_mod
 from rag_lab.retrieval.search import Retriever, build_backend
 
-TURN_RESET = {"search_query": "", "rewritten": False, "hits": [], "pool_size": 0, "answer": "", "citations": [],
+TURN_RESET = {"search_query": "", "rewritten": False, "route": {}, "hits": [], "pool_size": 0, "answer": "", "citations": [],
               "invalid_citations": [], "llm_calls": [], "timings": {}}
 
 
 def build_graph(nodes: AgentNodes, checkpointer=None, retrieval_only: bool = False):
     g = StateGraph(AgentState)
     g.add_node("retrieve", nodes.retrieve)
+    first = "retrieve"
+    if nodes.router is not None:
+        g.add_node("route_filters", nodes.route_filters)
+        g.add_edge("route_filters", "retrieve")
+        first = "route_filters"
     if retrieval_only:
-        g.add_edge(START, "retrieve")
+        g.add_edge(START, first)
         g.add_edge("retrieve", END)
         return g.compile()
     g.add_node("contextualize", nodes.contextualize)
     g.add_node("generate", nodes.generate)
-    g.add_conditional_edges(START, nodes.after_start, ["contextualize", "retrieve"])
-    g.add_edge("contextualize", "retrieve")
+    g.add_conditional_edges(START, nodes.after_start, {"contextualize": "contextualize", "retrieve": first})
+    g.add_edge("contextualize", first)
     g.add_edge("retrieve", "generate")
     g.add_edge("generate", END)
     return g.compile(checkpointer=checkpointer)
@@ -54,7 +62,8 @@ class RAGAgent:
     config_cls = RAGConfig
 
     def __init__(self, cfg: RAGConfig | None = None, llm=None, fake_llm: bool = False, index=None, index_dir=None,
-                 embedder=None, reranker=None, qdrant_client=None, checkpointer=None, tracer: AgentTracer | None = None):
+                 embedder=None, reranker=None, qdrant_client=None, checkpointer=None, tracer: AgentTracer | None = None,
+                 router=None):
         self.cfg = cfg or RAGConfig()
         if index_dir is not None:
             raise ValueError("the agent serves the configured index only (index_dir is for phase experiments)")
@@ -63,7 +72,13 @@ class RAGAgent:
         self.retriever = Retriever(self.cfg, self.backend, embedder, reranker)
         self.tracer = tracer or AgentTracer(self.cfg.trace)
         self._llm, self._fake = llm, fake_llm
-        self.nodes = AgentNodes(self.cfg, self.retriever, lambda: self.llm, self.tracer)
+        if router is None and self.cfg.route == "jev":
+            router = JevRouter(self.cfg.route_threshold, self.cfg.route_model, self.cfg.route_provider,
+                               self.cfg.route_cache or None)
+        elif self.cfg.route not in ("off", "jev"):
+            raise ValueError(f"route={self.cfg.route!r}; options: off, jev")
+        self.router = router
+        self.nodes = AgentNodes(self.cfg, self.retriever, lambda: self.llm, self.tracer, router)
         self.checkpointer = checkpointer if checkpointer is not None else make_checkpointer(self.cfg.checkpointer)
         self.chat = build_graph(self.nodes, self.checkpointer)
         self.single = build_graph(self.nodes)
@@ -82,16 +97,18 @@ class RAGAgent:
         return {"pipeline": self.name, "index_dir": str(self.cfg.index_dir), "config": self.cfg.to_dict(),
                 "reranker_model": RERANKERS[self.cfg.reranker], "backend": type(self.backend).__name__,
                 "backend_note": self.backend_note, "checkpointer": type(self.checkpointer).__name__,
-                "tracing": self.tracer.reason, "index_manifest": manifest}
+                "tracing": self.tracer.reason, "router": self.router.reason if self.router else "off",
+                "index_manifest": manifest}
 
     @staticmethod
     def report(state: dict, wall_s: float) -> dict:
         t = state.get("timings") or {}
         calls = [c for c in state.get("llm_calls") or [] if "cost_usd" in c]
-        return {"rewritten": state.get("rewritten", False), "search_query": state.get("search_query"),
+        route = state.get("route") or {}
+        return {"rewritten": state.get("rewritten", False), "search_query": state.get("search_query"), "route": route,
                 "pool_size": state.get("pool_size"), **{k: round(v, 6) for k, v in t.items()},
                 "wall_s": wall_s, "graph_overhead_s": max(0.0, wall_s - sum(t.values())),
-                "n_llm_calls": len(calls), "extra_cost_usd": sum(c["cost_usd"] for c in calls if c["node"] != "generate")}
+                "n_llm_calls": len(calls), "extra_cost_usd": sum(c["cost_usd"] for c in calls if c["node"] != "generate") + route.get("cost_usd", 0.0)}
 
     def _config(self, thread_id: str | None = None) -> dict:
         cfg = self.tracer.invoke_config(thread_id)

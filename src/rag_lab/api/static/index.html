@@ -164,7 +164,8 @@ async function health() {
     const row = el("div", "flex items-center gap-2");
     row.append(el("span", `h-2 w-2 rounded-full ${dot}`), el("span", "text-slate-300", `${h.status} · ${h.backend}`));
     box.append(row, el("div", "mt-1", `${h.config?.reranker ?? ""} · ${h.config?.gen_model ?? ""}`),
-      el("div", "", `memory: ${h.config?.checkpointer ?? "?"} · tracing: ${h.tracing ? "on" : "off"}`));
+      el("div", "", `memory: ${h.config?.checkpointer ?? "?"} · tracing: ${h.tracing ? "on" : "off"}`),
+      el("div", "", `routing: ${h.config?.route === "jev" ? `jev ≥ ${h.config.route_threshold}` : "off"}`));
     if (!h.llm_configured) box.append(el("div", "mt-1 text-amber-300", "no OPENAI_API_KEY: /ask is unavailable"));
   } catch {
     box.textContent = "server unreachable";
@@ -299,7 +300,7 @@ function addPending() {
   const n = $("#tpl-bot").content.firstElementChild.cloneNode(true);
   const msg = n.querySelector(".msg");
   msg.className = "msg flex items-center gap-2 text-sm text-slate-400";
-  msg.append(el("span", "inline-block h-2 w-2 animate-pulse rounded-full bg-sky-400"), el("span", "", "contextualize → retrieve → rerank → generate…"));
+  msg.append(el("span", "inline-block h-2 w-2 animate-pulse rounded-full bg-sky-400"), el("span", "", "contextualize → route → retrieve → rerank → generate…"));
   $("#thread").append(n);
   scrollDown();
   return n;
@@ -374,7 +375,7 @@ function section(title, ...children) {
 }
 
 function graphPath(resp) {
-  const steps = ["contextualize", "retrieve", "rerank", "generate"];
+  const steps = ["contextualize", ...(resp.route ? ["route_filters"] : []), "retrieve", "rerank", "generate"];
   const ran = new Set([...(resp.graph_path || []), "rerank"]);  // rerank runs inside the retrieve node
   const row = el("div", "flex flex-wrap items-center gap-1.5");
   steps.forEach((s, i) => {
@@ -396,6 +397,43 @@ function rewriteBlock(resp) {
   box.append(line("searched", resp.search_query, resp.rewritten ? "text-amber-200" : "text-slate-200"));
   const err = (resp.llm_calls || []).find((c) => c.node === "contextualize" && c.error);
   if (err) box.append(el("div", "text-rose-300", `rewrite failed (${err.error}); searched the message as typed`));
+  return box;
+}
+
+function probBars(probs, top = 6) {
+  const wrap = el("div", "space-y-1");
+  const entries = Object.entries(probs || {}).sort((a, b) => b[1] - a[1]).slice(0, top);
+  for (const [label, p] of entries) {
+    const row = el("div", "flex items-center gap-2 text-[11.5px]");
+    const bar = el("div", "h-1.5 flex-1 overflow-hidden rounded bg-slate-800");
+    const fill = el("div", `h-full rounded ${p >= (state.selected?.route?.threshold ?? 0.9) ? "bg-emerald-400" : "bg-slate-500"}`);
+    fill.style.width = `${Math.max(1, 100 * p)}%`;
+    bar.append(fill);
+    row.append(el("span", "w-28 truncate font-mono text-slate-300", label), bar, el("span", "w-10 text-right font-mono text-slate-400", p.toFixed(2)));
+    wrap.append(row);
+  }
+  return wrap;
+}
+
+function routeBlock(resp) {
+  const r = resp.route;
+  const box = el("div", "space-y-2 rounded-lg bg-slate-950/60 p-3 text-[12.5px] ring-1 ring-slate-800");
+  const head = el("div", "flex flex-wrap items-center gap-1.5");
+  if (r.applied) {
+    head.append(el("span", "text-slate-400", "Filtered by:"));
+    for (const [k, v] of Object.entries(r.filters)) head.append(el("span", "chip bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30", `${k} = ${v}`));
+  } else {
+    head.append(el("span", "chip bg-slate-800 text-slate-300", "No filter"), el("span", "text-slate-400", "searched all sources"));
+  }
+  box.append(head, el("div", "text-[11.5px] text-slate-400", r.reason));
+  if (r.probabilities?.source && Object.keys(r.probabilities.source).length) {
+    box.append(el("div", "pt-1 text-[11px] text-slate-500", "source probabilities"), probBars(r.probabilities.source, 5));
+  }
+  if (r.probabilities?.edition && Object.keys(r.probabilities.edition).length) {
+    box.append(el("div", "pt-1 text-[11px] text-slate-500", "edition probabilities (top 4)"), probBars(r.probabilities.edition, 4));
+  }
+  box.append(el("div", "pt-1 font-mono text-[10.5px] text-slate-600",
+    `${r.model ?? "jev"} · threshold ${r.threshold} · ${ms(r.latency_ms)}${r.cached ? " (cached)" : ""} · ${usd(r.cost_usd)}`));
   return box;
 }
 
@@ -431,7 +469,8 @@ function sourcesBlock(resp) {
 
 function latencyBlock(resp) {
   const l = resp.latency;
-  const parts = [["contextualize", l.contextualize_ms, "bg-amber-400"], ["search", l.search_ms, "bg-emerald-400"],
+  const parts = [["contextualize", l.contextualize_ms, "bg-amber-400"], ...(resp.route ? [["route filters", l.route_ms, "bg-teal-300"]] : []),
+    ["search", l.search_ms, "bg-emerald-400"],
     ["rerank", l.rerank_ms, "bg-violet-400"], ["generate", l.generate_ms, "bg-sky-400"], ["graph overhead", l.graph_overhead_ms, "bg-slate-500"]];
   const total = Math.max(l.total_ms, 1);
   const bar = el("div", "flex h-2.5 overflow-hidden rounded-full bg-slate-800");
@@ -465,6 +504,13 @@ function costBlock(resp) {
       el("td", "px-2.5 py-1.5 font-mono", ms(c.latency_ms)), el("td", "px-2.5 py-1.5 font-mono", usd(c.cost_usd)));
     table.append(r);
   }
+  if (resp.route && resp.route.error !== "not_configured") {
+    const r = el("tr", "border-t border-slate-800 text-slate-300");
+    r.append(el("td", "px-2.5 py-1.5", `route_filters · ${resp.route.model ?? "jev"}`),
+      el("td", "px-2.5 py-1.5 font-mono", resp.route.error ? resp.route.error : resp.route.cached ? "cached" : "—"),
+      el("td", "px-2.5 py-1.5 font-mono", ms(resp.route.latency_ms)), el("td", "px-2.5 py-1.5 font-mono", usd(resp.route.cost_usd)));
+    table.append(r);
+  }
   const tot = el("tr", "border-t border-slate-700 font-semibold text-white");
   tot.append(el("td", "px-2.5 py-1.5", "total"), el("td", ""), el("td", ""), el("td", "px-2.5 py-1.5 font-mono", usd(resp.cost_usd)));
   table.append(tot);
@@ -493,6 +539,7 @@ function renderInspector(resp) {
   body.append(
     section("LangGraph path", ...graphPath(resp)),
     section("Query", rewriteBlock(resp)),
+    ...(resp.route ? [section("Route filters (Jev)", routeBlock(resp))] : []),
     section(`Sources · top ${resp.sources.length} after MiniLM rerank`, sourcesBlock(resp)),
     section("Latency", ...latencyBlock(resp)),
     section("LLM calls & cost", costBlock(resp)),

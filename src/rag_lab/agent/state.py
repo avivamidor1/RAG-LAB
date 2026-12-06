@@ -42,6 +42,7 @@ class AgentState(TypedDict, total=False):
     k: int
     search_query: str  # question, or contextualize's rewrite on a follow-up
     rewritten: bool
+    route: dict  # route_filters: filters, applied, probabilities, reason ({} when routing is off)
     hits: list[dict]  # Hit.model_dump() per chunk, best first
     pool_size: int  # candidates the reranker scored
     answer: str

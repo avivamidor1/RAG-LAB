@@ -47,8 +47,8 @@ def qdrant_client(index):
     return client
 
 
-def make8(index, client=None, llm=None, checkpointer=None, tracer=None, **cfg):
-    return RAGAgent(RAGConfig(**{**SMALL, **cfg}), llm=llm or ConversationLLM(), index=index,
+def make8(index, client=None, llm=None, checkpointer=None, tracer=None, router=None, **cfg):
+    return RAGAgent(RAGConfig(**{**SMALL, **cfg}), llm=llm or ConversationLLM(), index=index, router=router,
                     qdrant_client=client, embedder=FakeEmbedder(),
                     reranker=CrossEncoderReranker("fake", model=FakeCrossEncoder()),
                     checkpointer=checkpointer if checkpointer is not None else make_checkpointer("memory"), tracer=tracer)

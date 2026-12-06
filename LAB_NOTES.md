@@ -2674,3 +2674,26 @@ Otherwise C1 stays the default and `route="jev"` remains an off-by-default toggl
 - **Bias:** the threshold and labels are fixed here, before any Jev call; nothing is tuned on dev.
 - **Data:** only dev questions are sent to Jev, never the held-out set.
 - **Expected spend:** about 92 × ~600 input tokens × $0.042/1M ≈ $0.003.
+
+### v1.2 build (2026-12-06, no Jev call yet)
+- **`agent/routing.py`:**
+  - `JevClient` for both providers: TypeSafe direct `POST /v1/systemone` with `jev-1.14.0`, or
+    Cloudflare `POST …/accounts/{id}/ai/run` with `typesafe/jev`. Cloudflare's `result` envelope
+    is unwrapped if present. One retry on 429/5xx; 10 s timeout.
+  - `decide()` is the pre-registered rule, and `JevRouter` adds the fallbacks (not configured,
+    error → unfiltered) and an optional response cache.
+- **Graph:** `route_filters` runs before `retrieve` in the chat, single and retrieval graphs, only
+  when `route="jev"`. With `route="off"` the graphs are unchanged (tested). Follow-ups are routed
+  on their rewrite.
+- **Filter:** `SearchFilter(sources, editions)` goes to both Qdrant sub-searches (and the NumPy
+  fallback). An edition is only ever sent together with its source.
+- **API / UI:**
+  - `/ask` and `/search` add `route`, and `latency.route_ms`; `graph_path` includes
+    `route_filters`. Jev's cost is counted in `cost_usd`.
+  - The Inspector shows "Filtered by: …" or "No filter", the reason, and the source/edition
+    probability bars.
+  - Checked in the browser pane: no console errors. The route section was filled with mock
+    probabilities, because there are no keys yet.
+- **Eval:** `experiments/phases/phase8_agent/c3_route_jev.py` runs C1 and Jev on dev v2 the same day
+  and applies H8. It refuses to start without keys, and its budget cap is $0.05.
+- **Tests:** 228 pass (20 new in `tests/test_routing.py`).

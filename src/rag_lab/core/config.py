@@ -72,6 +72,11 @@ class RAGConfig:
     # --- conversation (Phase 8) ---------------------------------------------------------------
     contextualize_model: str = "gpt-4.1-mini"  # rewrites a follow-up into a standalone question
     contextualize_prompt: str = "v1"  # "v1" | "v2" (entity-preserving); adopted only if H7 holds
+    route: str = "off"  # "off" | "jev": pre-retrieval source/edition filters (v1.2, H8)
+    route_threshold: float = 0.9  # pre-registered in H8; never tuned on dev
+    route_model: str = "jev-1.14.0"  # TypeSafe direct; Cloudflare always serves typesafe/jev
+    route_provider: str = "auto"  # "auto" | "typesafe" | "cloudflare"
+    route_cache: str = ""  # JSON-lines cache of Jev responses (eval reruns are free); "" = none
     history_turns: int = 3  # earlier turns the rewrite reads (6 messages)
     checkpointer: str = "memory"  # memory: in-process; sqlite: data/checkpoints.sqlite (the API sets it)
     # --- observability -------------------------------------------------------------------------

@@ -42,8 +42,24 @@ class Citation(BaseModel):
     chunk_id: str
 
 
+class Route(BaseModel):
+    """route_filters (v1.2): the filters Jev predicted and whether they were applied."""
+    method: str  # "jev"
+    applied: bool  # False: the search ran unfiltered (low confidence, mixed, error, not configured)
+    filters: dict[str, str] = {}  # {"source": "larc", "edition": "2017A"} when applied
+    probabilities: dict[str, dict[str, float]] = {}  # {"source": {...}, "edition": {...}}
+    reason: str
+    threshold: float
+    model: str | None = None
+    cost_usd: float = 0.0
+    latency_ms: float = 0.0
+    cached: bool = False
+    error: str | None = None
+
+
 class Timings(BaseModel):
     contextualize_ms: float = 0.0  # follow-up rewrite (0 on first turns and stateless calls)
+    route_ms: float = 0.0  # route_filters (0 when routing is off)
     search_ms: float  # query embedding + first-stage hybrid search
     rerank_ms: float
     generate_ms: float = 0.0
@@ -68,6 +84,7 @@ class SearchResponse(BaseModel):
     sources: list[Source]
     latency: Timings
     backend: str
+    route: Route | None = None  # None when routing is off
 
 
 class AskResponse(SearchResponse):

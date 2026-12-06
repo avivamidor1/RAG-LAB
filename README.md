@@ -138,6 +138,11 @@ Then open **http://localhost:8000/** for the web UI:
     and clicking `[S2]` in the answer jumps to that source;
   - per-stage latency, tokens and cost per LLM call;
   - a link to the Langfuse trace, when started with `RAG_LAB_SET=trace=true` and a local Langfuse.
+- **Experimental routing (v1.2, off by default):** `RAG_LAB_SET=route=jev` adds a `route_filters`
+  step. TypeSafe Jev predicts a `source`/`edition` filter for the search, which is applied only at
+  ≥ 0.9 probability. The Inspector shows the filter and the label probabilities. Needs
+  `TYPESAFE_API_KEY`, or `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (see `.env.example`).
+  It becomes the default only if H8 holds (LAB_NOTES).
 - **No build step:** one static file (`src/rag_lab/api/static/index.html`) with Tailwind's Play
   CDN. The browser loads Tailwind from jsDelivr, so the UI needs internet for styling.
 - Answers, sources and questions are inserted as text, never as HTML.
