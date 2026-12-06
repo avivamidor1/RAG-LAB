@@ -2697,3 +2697,37 @@ Otherwise C1 stays the default and `route="jev"` remains an off-by-default toggl
 - **Eval:** `experiments/phases/phase8_agent/c3_route_jev.py` runs C1 and Jev on dev v2 the same day
   and applies H8. It refuses to start without keys, and its budget cap is $0.05.
 - **Tests:** 228 pass (20 new in `tests/test_routing.py`).
+
+### C3 result (`results/production/C3-route-jev`, 2026-12-06, spend $0.0039)
+TypeSafe direct, served model `jev-1.14.0`, 92 uncached calls, Jev latency p50 209 ms.
+
+| run | hit@5 | MRR | off-source chunks / q in top 5 |
+|---|---|---|---|
+| C1 (same day; = the stored C1) | 86.36% | 0.6946 | 0.41 |
+| Jev ≥ 0.9 | **78.41%** | **0.6477** | **0.55** |
+
+- **H8 fails on all three criteria.** C1 stays the default; `route="jev"` stays an off toggle.
+- **Ranks vs C1:** 6 better, 8 worse (p = 0.79). hit@5 lost on 8 (q23, q24, n14, n32, n39, n44,
+  n56, n58); gained on 1 (q13: >20 → 3, the same gain perfect routing gave in Phase 5).
+- **Routes:** filters applied on 83/92 (72 right source, 11 wrong or multi-source), 23 with an
+  edition; 9 unfiltered.
+- **The threshold doesn't protect.** All 11 wrong routes had P(source) between 0.93 and 1.00,
+  2 of them at 1.00. By band: [0.90, 0.95) 7/10 right, [0.95, 0.99) 14/18, ≥ 0.99 51/55. For
+  this label set, Jev's probabilities aren't calibrated against our gold source types.
+- **Same confusions as Phase 5's LLM router.** Reddit "community fact" questions about players
+  and matches went to Wikipedia (q10, q23, q24, q29, n56, n58). Wikipedia questions about
+  formats and rules went to the rulebook (n32, n39 pingpongo, n44). Multi-source questions got
+  one source (n30, n62). The labels describe source types the questions don't separate.
+  - That's a property of this corpus: the same fact is often in both Reddit and Wikipedia.
+    It isn't something a better classifier fixes.
+- **When the route is right, filtering helps a little:**
+  - On the 69 right-routed questions with evidence: MRR 0.7043 → 0.7197, 6 better / 1 worse
+    (n14: 2 → 6, rulebook filter), and off-source chunks 0.22 → 0.00.
+  - Edition filters changed 3 ranks, all better (n15 3 → 2, n19 5 → 2, n21 13 → 12).
+- **Even perfect precision wouldn't pass H8.** If every wrong route had been unfiltered, hit@5
+  would be 86.36% and MRR 0.7068, still below 0.7146. That matches Phase 5's ceiling: at this
+  corpus size, source filters are worth about +0.01–0.03 MRR, and the reranker does the rest.
+
+**Decision:** C1 stays the served system. The `route_filters` node, the Jev client and the
+Inspector view stay in the code, off by default (`RAG_LAB_SET=route=jev`), for experiments.
+Pre-retrieval source routing is closed for this corpus: Phase 5 and v1.2 agree.

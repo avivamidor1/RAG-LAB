@@ -1,0 +1,46 @@
+{
+  "threshold": 0.9,
+  "prompt": "v1",
+  "spend_usd": 0.003934938000000003,
+  "n": 92,
+  "n_with_evidence": 88,
+  "hit5": {
+    "c1": 0.8636363636363636,
+    "jev": 0.7840909090909091
+  },
+  "mrr": {
+    "c1": 0.6946338383838384,
+    "jev": 0.6476641414141414
+  },
+  "off_source_top5": {
+    "c1": 0.41304347826086957,
+    "jev": 0.5543478260869565
+  },
+  "better": 6,
+  "worse": 8,
+  "lost_hit5": [
+    "q23",
+    "q24",
+    "n14",
+    "n32",
+    "n39",
+    "n44",
+    "n56",
+    "n58"
+  ],
+  "gained_hit5": [
+    "q13"
+  ],
+  "route_verdicts": {
+    "right": 72,
+    "wrong": 11,
+    "unfiltered": 9
+  },
+  "edition_filters": 23,
+  "criteria": {
+    "hit5_ge_c1": false,
+    "mrr_ge_c1_plus_0.02": false,
+    "fewer_off_source": false
+  },
+  "h8_holds": false
+}
