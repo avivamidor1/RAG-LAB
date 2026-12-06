@@ -1,8 +1,83 @@
 # Lab notes
 
-One section per phase: what we tried, the numbers, what it means for RAG design.
+A table tennis RAG system built as a pre-registered experiment log. Every change is a hypothesis
+written before the code, measured against the served system, and adopted only if it passes its rule.
+
+## Executive summary
+
+**Served today (v1.3):**
+- Structure-aware chunks.
+- bge-small + BM25 hybrid search in Qdrant, fused with server-side RRF.
+- MiniLM cross-encoder rerank of the top 50 → 5.
+- **Cross-edition rulebook dedupe** (new in v1.3).
+- A LangGraph agent with per-thread memory, then gpt-4.1-mini answers with citations.
+- Jev pre-retrieval routing is wired but off; a request can switch it on.
+
+**Results:**
+- dev v2: hit@5 **87.5%**, MRR **0.698**.
+- Held-out test set: grounded answers **82.1%**.
+- Retrieval p50 ≈ 0.3 s; answer p50 ≈ 3 s; ~$0.0008 per answer.
+
+**How to read the numbers:**
+- hit@5 and MRR@10 are evidence retrieval on **dev v2** (92 questions, 88 with evidence) unless
+  marked otherwise.
+- Phases 1–3 are shown on dev v2 with the pre-Phase-4 ruler. Phase 4 changed the ruler to union
+  coverage, which puts Phase 3 at 73% / 0.58.
+- "Test" is the 42-question held-out set. It was used 3 times in total, each time to confirm, never
+  to choose.
+- Hypotheses are numbered **within each phase** (Phase 4's H1–H9, Phase 5's H1–H6, …). The
+  Phase 8 follow-ups continue the Phase 8 series: H7 is contextualize v2, H8 is Jev routing,
+  H9 is v1.3.
+
+| # | phase / experiment | configuration | hit@5 | MRR | latency · cost | verdict, and why | commit |
+|---|---|---|---|---|---|---|---|
+| 1 | **Phase 1** naive baseline | 510-token windows, bge-small dense, top 5, gpt-4.1-mini | 51% (eval v1: 57%) | 0.38 | ~$0.20 per eval run | **baseline.** Answer score 63% on eval v1. Retrieval causes 9 of 12 failures, so retrieval is fixed first | `043263d` |
+| 2 | **Phase 2** hybrid search | BM25 + dense, RRF k=60 | 59% | 0.49 | — | **adopted.** 38 better / 5 worse vs P1 (p<0.001), driven by exact names and codes. Weighted fusion and the codes analyzer were rejected | `043263d` |
+| 3 | **Phase 3** structure-aware chunking | rulebook sections, LARC rows, headers (E2a) | 68% (union ruler 73%) | 0.57 (0.58) | 11 ms | **adopted.** 30 better / 16 worse vs P2. Front-page crowding 57 → 14 slots, −19–26% tokens | `043263d` |
+| — | Audit + held-out test + dev v2 | 42 blind test questions, 62 blind dev additions | — | — | — | **process fix.** Decisions move to dev v2; the test set confirms once per phase (use #1: Phases 1–3) | `9dd4a41` `ba6ca48` `f1f317b` `ccd7f9e` |
+| 4 | **Phase 4** reranking (H1–H9) | MiniLM cross-encoder, top 50 → 5 (R1) | **86%** | **0.69** | p50 273 ms | **adopted.** 27 better / 11 worse (p=0.01). Grounded answers 82 → 88% on dev; test use #2: hit@5 68 → 75%, grounded 74 → 82%. Rejected: bge-base (loses LARC, 1.7 s), bge-m3 (5.8 s, not better), pool of 100 (worse), HyDE, multi-query and decompose (hurt Reddit and LARC) | `d2b100b` `8e63652` |
+| 5 | **Phase 5** routing, filters, grader (H1–H6) | LangGraph pipeline, rules-first router, metadata filters, LARC fetch, evidence grader + retry | = R1 | = R1 | graph +0.7 ms | **only the pipeline adopted.** Filters, rewrite, structured fetch and grader each failed to beat R1: a gate that can remove evidence has a cost the reranker can't undo | `da514e7` `7a4f3fd` |
+| 6 | **Phase 6** Qdrant backend (H1–H6) | Qdrant exact search, server-side RRF, IDF modifier (C1) | 86.4% (76/88) | 0.695 | e2e p50 291 ms | **adopted on parity.** Top 5 identical except one tie. HNSW and int8 stay off at 80k chunks (no gain) | `0adc3e1` |
+| 7 | **Phase 7** FastAPI service (H1–H5) | /search, /ask, /health, concurrency gate, failure drills | = C1 | = C1 | API +1.5 ms; cold start 6.8 s; 3.8 req/s at cap 1 | **shipped.** All 5 hypotheses held. Test use #3: grounded 82.1% (unchanged, as predicted) | `91d388a` (tag `v1.0`) |
+| 8 | **Phase 8** agent + memory + Langfuse (H1–H6) | domain refactor, LangGraph agent, contextualize follow-ups, SQLite checkpoints, Langfuse experiments | single turn = C1 | = C1 | follow-up +1.14 s, $0.00015 | **adopted.** Follow-ups hit@5 43 → 79% (+36 points, p=0.12). Parity, memory isolation and the Langfuse match all held | `16c67a7` `ec83e38` (tag `v1.1`) |
+| 9 | Phase 8 follow-up: contextualize v2 (**H7**) | entity-preserving rewrite prompt | blind dialogues 67% → 67% | — | $0.018 | **rejected.** No gain on the blind dialogues. v1 already matched the oracle there; the misses are retrieval misses | `0e49f77` |
+| 10 | v1.2: Jev pre-retrieval filters (**H8**) | TypeSafe Jev, source + edition filters at P ≥ 0.9 | 78.4% | 0.648 | +209 ms, $0.00004 per query | **rejected.** 11 wrong routes, all at P ≥ 0.93. Reddit and Wikipedia overlap in this corpus, so confidence isn't calibrated | `c960ae8` `80632bd` |
+| 11a | v1.3 Step 1: corpus-aware labels + hard source filter (**H9**, dev) | Jev prompt v2, policy v2, dedupe | 85.2% | 0.691 | +~200 ms | **not frozen.** Accuracy 77 → 80 / 92, but 3 confident misroutes are 3 hit@5 losses | `2f356e3` |
+| 11b | v1.3 soft routing (C4b replay, free) | RRF boost ×1.10–1.25; rerank boost; edition filter only | 87.5% | 0.704 | — | **edition filter + dedupe chosen.** The RRF boost was inert. The rerank boost was fragile | `11a24fe` |
+| 11c | v1.3 Step 2: blind gate (**H9**, blind_v3, 52 q) | Jev edition policy + dedupe vs same-day C1 (82.0% / 0.652) | 82.0% | 0.653 | +201 ms | **formal pass, only under the post-hoc amended rule 4; not served.** One rank of gain; the edition filter fired 2 times of 52 | `cfa5a38` `66e84dd` |
+| 12 | **v1.3 final** (served) | C1 + rulebook dedupe "auto", Jev off but selectable | **87.5%** | **0.698** | +0 ms, $0 | **adopted.** Dedupe alone: 2 better / 0 worse on dev and the same gain as Jev-gated dedupe on blind_v3, without the network hop | `b10c8c4` (tag `v1.3`) |
+
+**What the log shows, in one paragraph.** The big wins came from retrieval fundamentals:
+- hybrid search (+8 points hit@5);
+- chunking that follows the documents' structure (+9);
+- a small cross-encoder (+13 points for ~260 ms).
+
+Every attempt to route or gate before the reranker was measured and rejected, or kept off:
+- LLM routers, metadata filters, graders and Jev.
+
+The reason is the same each time. A wrong hard decision removes evidence the reranker could have
+found. At this corpus size, the reranker already captures most of what routing would add. Each
+"no" was decided by a rule written before the run, and the rules were never tuned on the sets
+that judged them.
+
+### Hypothesis index
+| series | hypotheses | where the verdicts are |
+|---|---|---|
+| Phase 1–3 | predictions per phase | "Phase 1 log — Retrieval baseline › Predictions vs result"; "Phase 2 › Hypotheses vs result"; "Phase 3 log — Retrieval experiments › Hypotheses, checked" |
+| Phase 4 | H1–H9 (reranking, transforms, answer eval) | "Phase 4 log — Retrieval experiments › Hypotheses"; H9 in "Phase 4 log — Answer eval" |
+| Phase 5 | H1–H6 (router, filters, rewrite, fetch, grader) | "Phase 5 log — Retrieval experiments S1–S4 › Hypotheses"; "Phase 5 — Decision" |
+| Phase 6 | H1–H6 (parity, HNSW, RRF, int8, filters, updates) | "Phase 6 log › Hypotheses"; "Phase 6 — Decision" |
+| Phase 7 | H1–H5 (parity, latency, concurrency, failures, test) | "Phase 7 log › Hypotheses" |
+| Phase 8 | H1–H6 (refactor, agent, follow-ups, cost, memory, Langfuse) | "Phase 8 — Summary" |
+| Phase 8 follow-ups | **H7** contextualize v2 · **H8** Jev routing · **H9** v1.3 | "C2 result" · "C3 result", "C3b" · "C4", "C4b", "H9 locked", "C5", "H9 final decision" |
+
+The detailed log follows, in the order it happened. Every number above comes from it.
 
 ---
+
+## Detailed log
+
+One section per phase: what we tried, the numbers, what it means for RAG design.
 
 ## Phase 0 — Data & setup
 
@@ -2575,7 +2650,7 @@ Spend in Phase 8: $0.1236 (M1 + M2). No test-set use.
 rank-50 ties after the Qdrant restart, and the code matches the pre-refactor commit on the same
 Qdrant. L3 is not run. **Phase 8 is complete.**
 
-## Phase 8 follow-up: contextualize prompt v2 (entity-preserving)
+## Phase 8 follow-up (H7): contextualize prompt v2 (entity-preserving)
 
 **Why:** M1's three dependent misses (d06, d13, d14) came from the rewrite dropping or altering a
 named entity. v2 is written from those cases, so d01–d18 can't judge it fairly.
@@ -2635,7 +2710,7 @@ in the code as `contextualize_prompt="v2"`, off.
   - With the browser's copy cleared, a reload restored both turns from the SQLite checkpoint.
 - **Follow-up spend:** C2 $0.0182 + UI check ≈ $0.0005.
 
-## v1.2 — Pre-retrieval filters routed by Jev (plan, 2026-12-06, before any code or call)
+## v1.2 (H8) — Pre-retrieval filters routed by Jev (plan, 2026-12-06, before any code or call)
 
 **Context:** Phase 5 S2 measured source/edition filters on these 92 dev questions. With perfect
 routing and a hard filter: hit@5 86% → 86%, MRR 0.69 → 0.72 (8 better / 2 worse, p = 0.11). With
@@ -2768,7 +2843,7 @@ any numbers. **All variants were chosen after seeing C3**, so these are leads, n
 - **Edition-only never hurt here:** 23 routes, 3 better, 0 worse, MRR +0.005. That's not
   significant, and it's still post-hoc.
 
-## v1.3 — Edition-only routing + cross-edition dedupe (plan, 2026-12-06, before any code or call)
+## v1.3 (H9) — Edition-only routing + cross-edition dedupe (plan, 2026-12-06, before any code or call)
 
 **What the saved data says (free, before designing):**
 - **Edition labels are reliable.** In C3, all 24 questions where Jev's top edition label had
